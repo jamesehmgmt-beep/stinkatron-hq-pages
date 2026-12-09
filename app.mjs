@@ -1645,15 +1645,16 @@ function renderMoqBrandOverview(container, cur, moq) {
     `;
     bindUniversalChecklistEvents(tabBody, cur.slug);
   } else if (state.moqDashTab === "blueprint") {
-    const bust = "v7flush";
+    const bust = "v9canonical";
     const agreePhotos = [
-      { title: "1. Master Flush-Bottom Wall Bar (Zero Exterior Magnet)", sub: "260×112×55 mm pointing straight out from wall · Solid uninterrupted frosted PMMA light lens on bottom (100% hidden internal magnet)", src: `/media/pheeloa/flush-00-master-bar.jpg?v=${bust}` },
-      { title: "2. Internal X-Ray Cutaway (Sealed Above Flush Lens)", sub: "4 copper Hall-PID coils + Ø48 mm N52 passive ring magnet + 5V micro spin blower sealed 100% inside above solid acrylic lens", src: `/media/pheeloa/flush-01-xray-inside.jpg?v=${bust}` },
-      { title: "3. Workshop Step 1 — Layer-by-Layer Internal Build", sub: "Top shell → Rear 12V USB-C + trim dial PCB → Coils + N52 ring + Hall sensor → Solid hole-free frosted bottom diffuser", src: `/media/pheeloa/workshop-01-exploded-build.jpg?v=${bust}` },
-      { title: "4. Workshop Step 3 — How Strength Scales Inside Items", sub: "1 tiny micro-magnet inside plush seam (90g) · 1 coin inside 4×6 frame (240g) · 2–4 snapped coins deep inside sneaker heel (260–750g)", src: `/media/pheeloa/workshop-03-hidden-inside-items.jpg?v=${bust}` },
-      { title: "5. Matte Black & Matte White Flush-Bottom Pair", sub: "Both pointing 260 mm straight out perpendicular from wall · Identical R16 mm rounded enclosure ($0 split-color fee)", src: `/media/pheeloa/flush-03-black-white.jpg?v=${bust}` },
-      { title: "6. +$19 Floating 4×6 Family Photo Block (1 Hidden Coin)", sub: "Double-sided magnetic 4×6 acrylic photo block with 1 hidden N52 coin inside top pocket (~$1.25 BOM -> +$19 upsell · 90% margin)", src: `/media/pheeloa/flush-04-family-photo.jpg?v=${bust}` },
-      { title: "7. Bluetooth RGBIC App + Wireless Remote + Flush Kit", sub: "Full-underside frosted RGBIC light screen + phone app + wireless remote + 4 pre-applied dry 3M strips & 2× #8 auger screws + 6 magnets", src: `/media/pheeloa/flush-06-kit-flatlay.jpg?v=${bust}` }
+      { title: "01. Primary Matte Black Outward Wall Bar (1:1)", sub: "260×112×55 mm pointing straight out perpendicular from wall · Solid uninterrupted frosted PMMA light lens (0 exterior magnet)", src: `/media/pheeloa/01_Hero_Primary_1x1.jpg?v=${bust}` },
+      { title: "02. Matte White Flush Bar + 4×6 Family Photo (1:1)", sub: "Double-sided magnetic 4×6 acrylic photo block with 1 hidden N52 coin inside top pocket (+$19 upsell · 90% margin)", src: `/media/pheeloa/02_Hero_AltColor_1x1.jpg?v=${bust}` },
+      { title: "03. 16M RGBIC Smartphone App + Wireless Remote (1:1)", sub: "Full-underside frosted RGBIC light diffuser controlled via Bluetooth color-wheel app or compact RF remote", src: `/media/pheeloa/03_InRoom_Lifestyle_1x1.jpg?v=${bust}` },
+      { title: "04. How Magnet Strength Adjusts (45g–779g) (1:1)", sub: "1 mini button magnet (90g plush) · 1 coin (220g photo) · 2 coins (350g low-top) · 4 coins in cup (700g high-top)", src: `/media/pheeloa/04_How_Strength_Adjusts_1x1.jpg?v=${bust}` },
+      { title: "05. Internal V5.2 X-Ray Cutaway (1:1)", sub: "Extruded 6063 aluminum spine + OD60 N52 safety ring + coaxial copper coil sealed 100% inside above smooth frosted lens", src: `/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg?v=${bust}` },
+      { title: "06. Complete What's Included Flat-Lay (1:1)", sub: "Flush bar, slide-lock wall cleat, 4× dry 3M VHB strips, screws & auger anchors, heel cup, 6 magnets, remote & USB-C adapter", src: `/media/pheeloa/06_Whats_Included_Flatlay_1x1.jpg?v=${bust}` },
+      { title: "07. 60-Second Slide-Lock Outward Wall Install (1:1)", sub: "Slide rear 112×55 mm face straight down onto compact flush wall cleat + permanent upward power-off safety catch", src: `/media/pheeloa/07_Setup_WallMount_Safety_1x1.jpg?v=${bust}` },
+      { title: "08. Mix & Match Matte Black + Matte White Bundle (1:1)", sub: "Both pointing 260 mm straight out perpendicular from wall · Shared mold geometry ($0 split-color fee)", src: `/media/pheeloa/08_Bundle_Duo_1x1.jpg?v=${bust}` }
     ];
     tabBody.innerHTML = `
       <div class="saas-card" style="margin-bottom:14px;">
@@ -2270,19 +2271,19 @@ function renderMoqBrandOverview(container, cur, moq) {
       { badge: "STORE CONFIG", title: "05 — pheeloa.com Live Production Storefront Config (JSON)", desc: "Exact live pricing, Matte Black/White editions, +$19 4×6 photo frame, +$12 6-magnet quick-swap pack & 16%–30% bundle tiers.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F05-Pheeloa-Live-Storefront-Config.json", download: false },
       { badge: "EXCEL .XLSX", title: "00 — Pheeloa Clean 7-Tab Master Spreadsheet (.XLSX w/ Formulas)", desc: "Clean Excel workbook: SKUs & Margins, Layer-by-Layer Workshop BOM, Magnet Weight Physics, 100-MOQ Suppliers, 5G Phones, 60 Angles & Orders.", url: "/api/pheeloa-admin/export/xlsx", download: true },
       { badge: "WORKSHOP", title: "00B — Illustrated Workshop & Printable Factory Build Spec Sheet", desc: "4-step visual teardown + interactive 3D Workshop Layers + weight strength table (Print / Save as PDF ready).", url: "https://admin.pheeloa.com/workshop.html", download: false },
-      { badge: "CAD SHEET 1", title: "06A — Exploded Internal Layer Build Diagram (100% Flush Bottom)", desc: "Visual showing outer shell, rear 12V USB-C + trim dial PCB, 4 copper coils + Ø48mm N52 safety ring & solid frosted bottom lens.", url: "/media/pheeloa/workshop-01-exploded-build.jpg", download: false },
-      { badge: "CAD SHEET 2", title: "06B — Hidden Magnet Strength Scaling & Zero-Glue Hardware Kit", desc: "Visual showing hidden internal magnets (micro + 1–4 snapped N52 coins), pre-applied dry 3M VHB & 2× #8 auger screws.", url: "/media/pheeloa/flush-06-kit-flatlay.jpg", download: false }
+      { badge: "CAD SHEET 1", title: "06A — Internal V5.2 X-Ray Cutaway (1:1 Canonical)", desc: "Extruded aluminum spine, OD60 N52 ring + coaxial copper coil sealed above smooth frosted bottom lens.", url: "/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg", download: false },
+      { badge: "CAD SHEET 2", title: "06B — Hidden Magnet Strength Guide & Box Contents (1:1 Canonical)", desc: "Visual showing 1–4 hidden disc magnets (45g–779g) and zero-glue mounting kit.", url: "/media/pheeloa/04_How_Strength_Adjusts_1x1.jpg", download: false }
     ];
 
     tabBody.innerHTML = `
       <div class="saas-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
-            <h3 style="margin:0;font-size:15.5px;">&#128193; Signal-Only Important Brand Files &amp; Google Drive Sync (Zero Temp/Log Noise)</h3>
-            <div style="font-size:12px;color:var(--muted);">Backed up live to <strong>jamesehmgmt@gmail.com</strong> Google Drive (<code>Pheeloa-Master-Launch-Pack-V4.zip</code> + <code>01-Pheeloa-Vault-Keys-And-Infra-Recovery.md</code>).</div>
+            <h3 style="margin:0;font-size:15.5px;">&#128193; Signal-Only Important Brand Files &amp; Multi-Folder Canonical Sync (Zero Temp/Log Noise)</h3>
+            <div style="font-size:12px;color:var(--muted);">100% SHA-256 synced across Storefront, Brand Admin, HQ, Foundational Docs &amp; Brand Vault (<code>Pheeloa-Master-Launch-Pack-V5.3.zip</code>).</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-sm btn-emerald" href="/api/command-os/media?source=brandVaults&rel=Pheeloa-Master-Launch-Pack-V4.zip" download>&#11015; Download Full V4 Pack (.ZIP)</a>
+            <a class="btn btn-sm btn-emerald" href="/api/command-os/media?source=brandVaults&rel=Pheeloa-Master-Launch-Pack-V5.3.zip" download>&#11015; Download Full V5.3 Pack (.ZIP)</a>
             <a class="btn btn-sm btn-primary" href="${esc(gdriveUrl)}" target="_blank" rel="noopener">&#9729; Open in Google Drive &nearr;</a>
           </div>
         </div>
