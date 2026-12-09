@@ -1639,32 +1639,50 @@ function renderMoqBrandOverview(container, cur, moq) {
           <div class="kpi-card"><div class="kpi-label">pheeloa.com + SSL</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">Live 24/7 &#10003;</div><div class="kpi-sub">Hostinger DNS + Fastly CDN</div></div>
           <div class="kpi-card"><div class="kpi-label">Google Drive Backup</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">Uploaded &#10003;</div><div class="kpi-sub">Pheeloa-Master-Launch-Pack-V4.zip</div></div>
           <div class="kpi-card"><div class="kpi-label">1688.com Sourcing</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">Signed In &#10003;</div><div class="kpi-sub">Account tb8673791338 active</div></div>
-          <div class="kpi-card"><div class="kpi-label">Stripe &amp; Resend Keys</div><div class="kpi-value" style="font-size:14px;color:#f59e0b;">Vault Slot Ready</div><div class="kpi-sub">Enter via encrypted Vault prompt</div></div>
+          <div class="kpi-card"><div class="kpi-label">Stripe &amp; Resend Keys</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">pheeloa V1.2 Connected &#10003;</div><div class="kpi-sub">Isolated Stripe + Resend in Vault</div></div>
         </div>
       </div>
     `;
     bindUniversalChecklistEvents(tabBody, cur.slug);
   } else if (state.moqDashTab === "blueprint") {
-    const bust = "v20261208out";
+    const bust = "v7flush";
     const agreePhotos = [
-      { title: "1. Master Outward Wall Bar (260×112×55 mm Pointing Out)", sub: "Mounts by 112×55mm narrow rear face & points 260mm straight out from wall · 198mm outer coil clears Size 14 shoes", src: `/api/command-os/media?source=generatedAds&rel=moq-concepts%2Ffloating-wall-pod%2Fagree-00-master-bar.jpg&v=${bust}` },
-      { title: "2. Internal X-Ray Cutaway (How It Works Inside)", sub: "Outer-third 4-quadrant copper Hall-PID coils + central N52 upward power-off safety magnet + rear green PCB", src: `/api/command-os/media?source=generatedAds&rel=moq-concepts%2Ffloating-wall-pod%2Fagree-01-cutaway.jpg&v=${bust}` },
-      { title: "3. V4 6-Magnet Snap-Stack™ + Pre-Applied Dry 3M Plate", sub: "4 stacked N52 discs in cup + spare disc + micro clip + 2 steel washers + 4× pre-applied dry 3M pull-tabs (zero liquid glue)", src: `/api/command-os/media?source=generatedAds&rel=moq-concepts%2Ffloating-wall-pod%2Fagree-06-snap-stack-design.jpg&v=${bust}` },
-      { title: "4. Matte Black & Matte White Outward Pair", sub: "Both pointing straight out 260mm perpendicular from wall · Identical R16mm rounded mold ($0 split fee)", src: `/api/command-os/media?source=generatedAds&rel=moq-concepts%2Ffloating-wall-pod%2Fagree-03-black-white.jpg&v=${bust}` },
-      { title: "5. +$19 Floating 4×6 Family Photo Block (Matte White)", sub: "Crystal-clear double-sided magnetic 4×6 acrylic photo block (~$1.25 BOM -> +$19 upsell · 90% margin)", src: `/api/command-os/media?source=generatedAds&rel=moq-concepts%2Ffloating-wall-pod%2Fagree-04-family-photo.jpg&v=${bust}` },
-      { title: "6. Bluetooth RGBIC Color-Wheel App + Wireless Remote", sub: "Full-underside frosted PMMA RGBIC gradient screen + phone app + wireless remote + pre-applied 3M backplate", src: `/api/command-os/media?source=generatedAds&rel=moq-concepts%2Ffloating-wall-pod%2Fagree-05-app-remote.jpg&v=${bust}` },
-      { title: "7. Factory Production Flat-Lay & Zero-Glue Hardware Sheet", sub: "Outer-third catch pad + rear USB-C & $0.05 fine-trim dial + 4 pre-applied + 4 spare dry 3M strips & 2 screws + 6-magnet EVA tray", src: `/api/command-os/media?source=generatedAds&rel=moq-concepts%2Ffloating-wall-pod%2Fagree-07-factory-cad-sheet.jpg&v=${bust}` }
+      { title: "1. Master Flush-Bottom Wall Bar (Zero Exterior Magnet)", sub: "260×112×55 mm pointing straight out from wall · Solid uninterrupted frosted PMMA light lens on bottom (100% hidden internal magnet)", src: `/media/pheeloa/flush-00-master-bar.jpg?v=${bust}` },
+      { title: "2. Internal X-Ray Cutaway (Sealed Above Flush Lens)", sub: "4 copper Hall-PID coils + Ø48 mm N52 passive ring magnet + 5V micro spin blower sealed 100% inside above solid acrylic lens", src: `/media/pheeloa/flush-01-xray-inside.jpg?v=${bust}` },
+      { title: "3. Workshop Step 1 — Layer-by-Layer Internal Build", sub: "Top shell → Rear 12V USB-C + trim dial PCB → Coils + N52 ring + Hall sensor → Solid hole-free frosted bottom diffuser", src: `/media/pheeloa/workshop-01-exploded-build.jpg?v=${bust}` },
+      { title: "4. Workshop Step 3 — How Strength Scales Inside Items", sub: "1 tiny micro-magnet inside plush seam (90g) · 1 coin inside 4×6 frame (240g) · 2–4 snapped coins deep inside sneaker heel (260–750g)", src: `/media/pheeloa/workshop-03-hidden-inside-items.jpg?v=${bust}` },
+      { title: "5. Matte Black & Matte White Flush-Bottom Pair", sub: "Both pointing 260 mm straight out perpendicular from wall · Identical R16 mm rounded enclosure ($0 split-color fee)", src: `/media/pheeloa/flush-03-black-white.jpg?v=${bust}` },
+      { title: "6. +$19 Floating 4×6 Family Photo Block (1 Hidden Coin)", sub: "Double-sided magnetic 4×6 acrylic photo block with 1 hidden N52 coin inside top pocket (~$1.25 BOM -> +$19 upsell · 90% margin)", src: `/media/pheeloa/flush-04-family-photo.jpg?v=${bust}` },
+      { title: "7. Bluetooth RGBIC App + Wireless Remote + Flush Kit", sub: "Full-underside frosted RGBIC light screen + phone app + wireless remote + 4 pre-applied dry 3M strips & 2× #8 auger screws + 6 magnets", src: `/media/pheeloa/flush-06-kit-flatlay.jpg?v=${bust}` }
     ];
     tabBody.innerHTML = `
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;font-size:15.5px;">&#129482; Interactive 360&deg; Three.js 3D CAD Studio — Pointing Straight Out 260 mm (10.2&Prime;) From Wall</h3>
-            <div style="font-size:12px;color:var(--muted);">Drag to rotate 360&deg;. Toggle <strong>1. Live Wall Float</strong>, <strong>2. Inside X-Ray (4 Copper Coils + Safety Magnet)</strong>, <strong>3. Pre-Applied Dry 3M Wall Plate &amp; 6 Magnets</strong>, <strong>4. Side Spin Clearance</strong>, and <strong>&#9889; Test Power-Off Catch</strong>.</div>
+            <h3 style="margin:0;font-size:15.5px;">&#129482; Interactive 360&deg; Three.js 3D CAD Studio v7 — 100% Hidden Internal Magnet + Live Strength Switcher</h3>
+            <div style="font-size:12px;color:var(--muted);">Drag to rotate 360&deg;. Click <strong>Plush 90g (Mini)</strong> &rarr; <strong>4&times;6 Photo 240g (1 Coin)</strong> &rarr; <strong>Dunk Low 360g (2 Coins)</strong> &rarr; <strong>Jordan 520g (3 Coins)</strong> &rarr; <strong>Size 14 700g (4 Coins)</strong> + drag the <strong>Rear Dial Gap</strong> slider to watch magnet strength scale live!</div>
           </div>
-          <a class="btn btn-sm btn-emerald" href="/cad-3d/pheeloa/studio.html?v=4" target="_blank" rel="noopener">Open Fullscreen 3D CAD &nearr;</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-sm btn-primary" href="https://admin.pheeloa.com/workshop.html" target="_blank" rel="noopener">&#128424; Printable Workshop Spec &nearr;</a>
+            <a class="btn btn-sm btn-emerald" href="/media/pheeloa-3d/studio.html?v=7" target="_blank" rel="noopener">Open Fullscreen 3D CAD &nearr;</a>
+          </div>
         </div>
-        <iframe src="/cad-3d/pheeloa/studio.html?v=4&h=480" title="Pheeloa 3D CAD Interactive Studio" style="width:100%;height:560px;border:1px solid var(--border);border-radius:12px;background:#cbc3b5;display:block;"></iframe>
+        <iframe src="/media/pheeloa-3d/studio.html?v=7&embed=1&h=430" title="Pheeloa 3D CAD Interactive Studio" style="width:100%;height:610px;border:1px solid var(--border);border-radius:12px;background:#cbc3b5;display:block;"></iframe>
+      </div>
+
+      <div class="saas-card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:15px;">&#9889; In Plain English: How Magnet Strength Changes So Light Plushies &amp; Heavy Sneakers Both Float Safely</h3>
+          <span class="badge badge-blue">Zero Overheating (&lt; 38&deg;C) &middot; 40 g to 750 g (0.09 to 1.65 lb)</span>
+        </div>
+        <div style="font-size:12.4px;color:var(--text-soft);margin-bottom:10px;line-height:1.58;">
+          Magnetic pull is a <strong>two-sided handshake</strong> between the permanent magnet sealed inside the wall bar and the hidden coin magnet you slip inside your floating item. Why doesn't a tiny 90 g plushie slam violently upward into a bar strong enough to hold a 700 g Jordan sneaker? Because you scale the pull in <strong>3 simple controls</strong>:
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;font-size:12.2px;color:var(--text-soft);line-height:1.55;">
+          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(52,211,153,0.38);"><strong style="color:#34d399;">1. Big Jumps — Snap 1 to 4 Hidden Coin Magnets Together Inside the Item:</strong> Just like clicking poker chips together, more coins = stronger upward pull. <strong>Light (40–140 g):</strong> tuck in 1 tiny shirt-button magnet (<code>12 mm</code>) for a gentle ~90 g pull. <strong>Medium (140–260 g):</strong> 1 nickel-sized coin (<code>22 mm</code>). <strong>Medium-heavy (260–420 g):</strong> click <strong>2 coins</strong> together (2&times; pull). <strong>Jordan High (420–580 g):</strong> click <strong>3 coins</strong> together (3&times; pull). <strong>Size 14 High (580–750 g):</strong> click <strong>4 coins</strong> together (4&times; pull).</div>
+          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(56,189,248,0.38);"><strong style="color:#38bdf8;">2. In-Between Weights (&plusmn;80 g) — Turn the Rear Thumbwheel Dial on the Bar:</strong> If a shoe weighs 490 g (between 2 and 3 coins), turn the tiny dial on the back of the bar. That shifts the hover height the sensor aims for between <strong>24.0 mm</strong> (slightly lower = gentler pull) and <strong>19.5 mm</strong> (4.5 mm closer = <strong>2.29&times; stronger pull</strong>)—bridging every gram smoothly with <strong>0 Watts</strong> of heat.</div>
+          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(251,191,36,0.38);"><strong style="color:#fbbf24;">3. Automatic Mid-Air Lock (20,000&times;/sec) — 4 Copper Coils Inside the Bar:</strong> Once the coin stack + rear dial carry ~94% of the weight passively, the bottom Hall distance sensor watches the gap <code>20,000</code> times a second and pulses tiny micro-currents into the 4 copper coils—adding a whisper of pull if the item dips <code>0.1 mm</code>, or easing off if it rises—freezing it rock-steady 24/7.</div>
+        </div>
       </div>
 
       <div class="saas-card" style="margin-bottom:14px;">
@@ -1676,21 +1694,6 @@ function renderMoqBrandOverview(container, cur, moq) {
           <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:#fff;">1. Factory Pre-Applied Dry 3M Pull-Tabs (40–420 g Alone):</strong> <code>4&times;</code> genuine dry 3M VHB stretch-release pull-tab foam strips arrive <strong>pre-bonded</strong> onto the <code>108&times;52 mm</code> backplate (+ <code>4&times;</code> spare dry 3M strips in pouch). Holds plushies, PSA slabs, <code>4&times;6</code> photos &amp; Dunk Lows at <code>5.5&times;–12&times;</code> safety with <code>0</code> wall holes &amp; <code>0</code> liquid shipping glue.</div>
           <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(56,189,248,0.35);"><strong style="color:#38bdf8;">2. Best Screw Spec — #8 &times; 1-1/2&Prime; (M4.2&times;38 mm) Pan/Truss-Head 304SS:</strong> Flat-underside <strong>pan/truss head</strong> (<code>&#30424;&#22836;</code>, <em>never</em> countersunk flat-head screws that wedge-crack backplate slots!) in black 304 stainless steel. Long enough to bite <code>22 mm+</code> directly into wood studs through <code>1/2&Prime;</code> drywall.</div>
           <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(16,185,129,0.35);"><strong style="color:#34d399;">3. Best Drywall Anchor — #8 Self-Drilling Threaded Auger (Ø13&times;35 mm):</strong> Spiral-thread nylon/fiberglass auger anchors (E-Z Ancor&reg; style, <code>50 lb</code> shear / <code>28 lb</code> pull-out <em>each</em> = <code>250 N / 56 lbf</code> pair vs <code>53.8 N</code> max cantilever torque pull-out = <strong>&gt;10&times; static &amp; 4.6&times; bump safety</strong>). Twists into hollow drywall with a hand screwdriver—zero power drill, zero cheap conical push-plugs.</div>
-        </div>
-      </div>
-
-      <div class="saas-card" style="margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;font-size:15px;">&#9889; How Object Weight &amp; Strength Changing Works (3-Layer Zero-Heat Maglev Math: 40 g to 750 g / 0.09 to 1.65 lb)</h3>
-          <span class="badge badge-blue">Steady-State Coil Current &asymp; 0 A (&lt; 38&deg;C Cool)</span>
-        </div>
-        <div style="font-size:12.2px;color:var(--text-soft);margin-bottom:10px;">
-          Upward magnetic lift across the <code>22 mm (0.87&Prime;)</code> empty air gap obeys <code>F_lift &prop; (M_bar &times; M_item) / z&#8308;</code>. Inside the top bar, a fixed permanent N52 ring magnet carries <strong>~94% of the dead weight passively using 0 Watts</strong>, while 4 copper Hall-PID coils pulse tiny <code>&plusmn;</code> currents <code>20,000&times;/sec</code> purely to freeze the item in mid-air. If we put a huge shoe magnet inside a 60 g plushie and forced the coils to fight it electronically, the coils would overheat—so we change strength in <strong>3 zero-heat layers</strong>:
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;font-size:12.1px;color:var(--text-soft);">
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:#34d399;">Layer 1 — Coarse Steps (Snap 1 to 4 N52 Discs in Item):</strong> Each <code>&Oslash;22&times;3 mm N52</code> disc adds <code>&mu;_c = +1.32 A&middot;m&sup2;</code> (<code>~145–160 g / 0.33 lb</code> of passive 0-Watt lift). Micro Clip = <code>40–140 g</code>; 1 disc = <code>140–260 g</code>; 2 discs = <code>260–420 g</code>; 3 discs = <code>420–580 g</code>; 4 discs = <code>580–750 g</code>.</div>
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:#38bdf8;">Layer 2 — In-Between Trim (Rear Hall-Gap Dial &plusmn;80 g):</strong> Turning the <code>$0.05</code> rear thumbwheel shifts the Hall sensor's target air-gap setpoint between <code>24.0 mm</code> (lighter end of tier) and <code>19.5 mm</code> (heavier end: <code>(24/19.5)&#8308; = 2.29&times;</code> stronger passive pull!) while keeping DC coil current near <code>0 A</code>.</div>
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:#fbbf24;">Layer 3 — Spin Flywheel (2&times; 20 g 304SS Washers):</strong> Ultra-light <code>40–75 g</code> items (PSA slab, mini figure) lose spin momentum quickly in room air. Adding <code>1–2&times; 20 g</code> non-magnetic steel washers centers weight in the Micro Clip sweet spot and spins smoothly for minutes.</div>
         </div>
       </div>
 
@@ -2253,8 +2256,10 @@ function renderMoqBrandOverview(container, cur, moq) {
       { badge: "SPREADSHEET", title: "03 — 60 Angles, Buyer Audiences & Use Cases (CSV for Sheets/Excel)", desc: "All 60 consumer, gifting, dorm/home, creator, and B2B retail verticals mapped to weights, magnet counts, bundles & hooks.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F03-Pheeloa-60-Angles-Audiences-And-Use-Cases.csv", download: true },
       { badge: "MULTI-ACCOUNT", title: "04 — 8-Slot Multi-Account & Proxy Attribution Matrix (CSV)", desc: "TikTok, IG Reels, Shorts, Pinterest, Meta CBO & TikTok Spark slots with ShardBrowser isolation profiles & UTM links.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F04-Pheeloa-Multi-Account-Distribution-Matrix.csv", download: true },
       { badge: "STORE CONFIG", title: "05 — pheeloa.com Live Production Storefront Config (JSON)", desc: "Exact live pricing, Matte Black/White editions, +$19 4×6 photo frame, +$12 6-magnet quick-swap pack & 16%–30% bundle tiers.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F05-Pheeloa-Live-Storefront-Config.json", download: false },
-      { badge: "CAD SHEET 1", title: "06A — V4 Snap-Stack™ 6-Magnet Exploded Hardware Diagram (4K JPG)", desc: "Reference-locked visual showing 4 stackable Ø22×3mm N52 discs, universal cup, micro plushie clip, spare disc & 2 steel washers.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F06-Agreeing-Design-And-CAD-Visuals%2Fagree-06-snap-stack-design.jpg", download: false },
-      { badge: "CAD SHEET 2", title: "06B — V4 Factory Production Flat-Lay (Trim Dial + Rear USB-C + EVA Foam Tray)", desc: "Reference-locked visual showing underside fine-trim thumbwheel, rear wall USB-C 3M backplate & 6-magnet die-cut foam tray.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F06-Agreeing-Design-And-CAD-Visuals%2Fagree-07-factory-cad-sheet.jpg", download: false }
+      { badge: "EXCEL .XLSX", title: "00 — Pheeloa Clean 7-Tab Master Spreadsheet (.XLSX w/ Formulas)", desc: "Clean Excel workbook: SKUs & Margins, Layer-by-Layer Workshop BOM, Magnet Weight Physics, 100-MOQ Suppliers, 5G Phones, 60 Angles & Orders.", url: "/api/pheeloa-admin/export/xlsx", download: true },
+      { badge: "WORKSHOP", title: "00B — Illustrated Workshop & Printable Factory Build Spec Sheet", desc: "4-step visual teardown + interactive 3D Workshop Layers + weight strength table (Print / Save as PDF ready).", url: "https://admin.pheeloa.com/workshop.html", download: false },
+      { badge: "CAD SHEET 1", title: "06A — Exploded Internal Layer Build Diagram (100% Flush Bottom)", desc: "Visual showing outer shell, rear 12V USB-C + trim dial PCB, 4 copper coils + Ø48mm N52 safety ring & solid frosted bottom lens.", url: "/media/pheeloa/workshop-01-exploded-build.jpg", download: false },
+      { badge: "CAD SHEET 2", title: "06B — Hidden Magnet Strength Scaling & Zero-Glue Hardware Kit", desc: "Visual showing hidden internal magnets (micro + 1–4 snapped N52 coins), pre-applied dry 3M VHB & 2× #8 auger screws.", url: "/media/pheeloa/flush-06-kit-flatlay.jpg", download: false }
     ];
 
     tabBody.innerHTML = `
@@ -4280,7 +4285,7 @@ function renderActiveView() {
     default:
       renderStoreOverview(container);
   }
-  upgradeCrossOriginMediaUrls(container);
+  upgradeCrossOriginMediaUrls(document);
 }
 
 function renderAdminPinGate(container) {
