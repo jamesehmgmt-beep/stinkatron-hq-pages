@@ -96,7 +96,7 @@ const state = {
   storeOrdersCache: {},
   obsidianCurrentPath: "00-Home-And-Storage/Home-Command-OS-MOC.md",
   obsidianEditMode: false,
-  moqDashTab: _urlParams.get("tab") || "blueprint", // 'checklist' | 'blueprint' | 'odm' | 'niches' | 'ads' | 'multi' | 'files'
+  moqDashTab: _urlParams.get("tab") || "automation", // 'checklist' | 'blueprint' | 'odm' | 'niches' | 'ads' | 'multi' | 'files'
   nicheSearch: "",
   nicheCatFilter: "all"
 };
@@ -1608,6 +1608,7 @@ function renderMoqBrandOverview(container, cur, moq) {
 
     <!-- ZERO-NOISE 7-TAB EXECUTIVE BAR -->
     <div class="subtab-bar" style="margin-bottom:14px;">
+      <button class="subtab-btn ${state.moqDashTab === "automation" ? "active" : ""}" type="button" data-moq-tab="automation">&#9889; Live Ad Pipeline &amp; 12 Add-Ons</button>
       <button class="subtab-btn ${state.moqDashTab === "blueprint" ? "active" : ""}" type="button" data-moq-tab="blueprint">&#129522; 1. Design, Screws &amp; Magnet Math</button>
       <button class="subtab-btn ${state.moqDashTab === "ads" ? "active" : ""}" type="button" data-moq-tab="ads">&#127916; 2. Staged Ads (${renderedAds.length} Staged)</button>
       <button class="subtab-btn ${state.moqDashTab === "niches" ? "active" : ""}" type="button" data-moq-tab="niches">&#127757; 3. Angles &amp; Use Cases (${niches.length})</button>
@@ -1622,7 +1623,57 @@ function renderMoqBrandOverview(container, cur, moq) {
 
   const tabBody = document.getElementById("moqCleanTabBody");
 
-  if (state.moqDashTab === "checklist") {
+  if (state.moqDashTab === "automation") {
+    const v13Addons = [{"sku": "PHL-MAXMAG-PRO", "name": "Max-Pull Heavy-Duty N52H Magnet Upgrade Kit", "badge": "Stronger Pull Upgrade · Bar Sold Separately", "price": "$24.00", "shortDesc": "6–8 disc deep stack floats heavy boots & Size-14 high-tops (540–950 g).", "img1": "/media/pheeloa/kit_09_maxmag_heavy_duty_1x1.jpg", "img2": "/media/pheeloa/kit_09b_maxmag_boot_float_1x1.jpg", "url": "https://pheeloa.com/kits/heavy-duty-max-pull-thick-magnet-upgrade-kit/"}, {"sku": "PHL-PHOTO-4X6", "name": "Double-Sided 4×6 Floating Acrylic Photo Block", "badge": "#1 Gifted Add-On · Bar Sold Separately", "price": "$19.00", "shortDesc": "Floats two back-to-back 4×6 family or pet photos rotating 360°.", "img1": "/media/pheeloa/kit_01_photo_frame_1x1.jpg", "img2": "/media/pheeloa-reviews/rev_03_hallway_photo.jpg", "url": "https://pheeloa.com/kits/floating-family-4x6-acrylic-photo-frame/"}, {"sku": "PHL-PHOTO-5X7", "name": "Double-Sided 5×7 Panoramic Floating Photo Frame", "badge": "Large Gallery Format · Bar Sold Separately", "price": "$26.00", "shortDesc": "46% larger 5×7 gallery block with 1 centered flush top N52 magnet.", "img1": "/media/pheeloa/kit_05_photo_5x7_frame_1x1.jpg", "img2": "/media/pheeloa/kit_05b_5x7_floating_inroom_1x1.jpg", "url": "https://pheeloa.com/kits/floating-panoramic-5x7-acrylic-photo-frame/"}, {"sku": "PHL-PRO-3CUP-18M", "name": "3-Item Pro Rotation Pack (3× Cups + 18× Discs)", "badge": "Best-Seller Value Pack · Bar Sold Separately", "price": "$29.00", "shortDesc": "Pre-load 3 sneakers or collectibles for 1-second mid-air swaps.", "img1": "/media/pheeloa/kit_04_pro_3cup_18mag_1x1.jpg", "img2": "/media/pheeloa-reviews/rev_04_snaptube_closeup.jpg", "url": "https://pheeloa.com/kits/pro-3-item-rotation-magnet-cup-18-pack/"}, {"sku": "PHL-SLAB-CASE", "name": "UV-Clear Collector Trading Card Floating Frame", "badge": "TCG & Sports Card Display · Bar Sold Separately", "price": "$22.00", "shortDesc": "Floats 2.5×3.5 in TCG & sports cards spinning 360° under RGBIC light.", "img1": "/media/pheeloa/kit_06_graded_card_slab_1x1.jpg", "img2": "/media/pheeloa/kit_06b_card_floating_rgbic_1x1.jpg", "url": "https://pheeloa.com/kits/floating-collector-trading-card-acrylic-frame/"}, {"sku": "PHL-WATCH-CUFF", "name": "Centered-Top-Magnet Watch Floating Showcase Pod", "badge": "Watch Collector Pod", "price": "$16.00", "shortDesc": "Clear showcase pod + charcoal cushion with 1 centered top magnet (<5 Gauss).", "img1": "/media/pheeloa/kit_07_watch_velvet_cuff_1x1.jpg", "img2": "/media/pheeloa/kit_07b_watch_cuff_floating_1x1.jpg", "url": "https://pheeloa.com/kits/velvet-watch-and-bracelet-floating-cushion-cuff/"}, {"sku": "PHL-CARRIER-KIT", "name": "Extra 2nd-Room 2-Hole Wall Cleat & Cup Kit", "badge": "2nd-Room Mount Kit · Bar Sold Separately", "price": "$24.00", "shortDesc": "Mount a second room wall plate + extra inner cup & 6× N52 discs.", "img1": "/media/pheeloa/kit_02_cleat_mount_pack_1x1.jpg", "img2": "/media/pheeloa-reviews/rev_06_cleat_mount.jpg", "url": "https://pheeloa.com/kits/extra-universal-multi-niche-magnet-carrier-pack/"}, {"sku": "PHL-CORD-HIDE", "name": "Paintable Flush Wall Cord-Concealer Kit", "badge": "Clean-Wall Upgrade · Bar Sold Separately", "price": "$14.00", "shortDesc": "Hides the rear power cord flush against light or dark walls in 30 seconds.", "img1": "/media/pheeloa/kit_08_cord_concealer_1x1.jpg", "img2": "/media/pheeloa/kit_08b_cord_concealer_wall_1x1.jpg", "url": "https://pheeloa.com/kits/paintable-flush-wall-cord-concealer-raceway-kit/"}, {"sku": "PHL-MAGSTACK-6", "name": "Extra Recessed Inner Cup + 6-Magnet Pack", "badge": "Single-Item Quick-Swap · Bar Sold Separately", "price": "$12.00", "shortDesc": "Pre-load one extra sneaker, plushie, or watch for instant swaps.", "img1": "/media/pheeloa/kit_03_magnet_cup_6pack_1x1.jpg", "img2": "/media/pheeloa/step_01_drop_magnets_1x1.jpg", "url": "https://pheeloa.com/kits/extra-6-magnet-snap-stack-quick-swap-pack/"}, {"sku": "PHL-GAME-CRADLE", "name": "Wireless Gaming Controller Floating Top-Arch Cradle", "badge": "Gaming Setup Add-On", "price": "$18.00", "shortDesc": "Balanced center-arch cradle floats wireless controllers dead-level.", "img1": "/media/pheeloa/kit_10_controller_cradle_1x1.jpg", "img2": "/media/pheeloa/kit_10b_controller_floating_1x1.jpg", "url": "https://pheeloa.com/kits/wireless-gaming-controller-floating-top-arch-cradle/"}, {"sku": "PHL-FAITH-PRISM", "name": "3D Crystal-Etched Devotional Nightlight Floating Block", "badge": "Warm 3000K Nightlight", "price": "$24.00", "shortDesc": "3D laser-etched Good Shepherd crystal prism glows under warm 3000K light.", "img1": "/media/pheeloa/kit_11_faith_prism_1x1.jpg", "img2": "/media/pheeloa/kit_11b_faith_prism_floating_1x1.jpg", "url": "https://pheeloa.com/kits/crystal-3d-etched-devotional-floating-nightlight-block/"}, {"sku": "PHL-CUBE-VITRINE", "name": "Crystal-Clear Magnetic Collector Display Cube (Balls & Figurines)", "badge": "Dust-Free Display Cube", "price": "$22.00", "shortDesc": "Dust-proof clear cube floats baseballs, vinyl figures & keepsakes.", "img1": "/media/pheeloa/kit_12_display_cube_1x1.jpg", "img2": "/media/pheeloa/kit_12b_display_cube_floating_1x1.jpg", "url": "https://pheeloa.com/kits/crystal-clear-magnetic-collector-display-vitrine-cube/"}];
+    tabBody.innerHTML = `
+      <div class="saas-card" style="margin-bottom:14px;border:1px solid rgba(52,211,153,0.35);background:linear-gradient(135deg,rgba(16,185,129,0.09),rgba(56,189,248,0.06));">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#34d399;text-transform:uppercase;">HOW THE PHEELOA AD AUTOMATION ENGINE WORKS (ZERO MANUAL TRAINING NEEDED)</div>
+            <h3 style="margin:3px 0 0;font-size:16px;">Visual Pipeline + Fault Inspector + All 12 Physically Balanced Add-Ons</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-sm btn-emerald" href="/automation.html" target="_blank" rel="noopener">&#9889; Open Full-Screen Automation Studio &nearr;</a>
+            <a class="btn btn-sm btn-primary" href="https://pheeloa.com/kits/" target="_blank" rel="noopener">&#129522; Open Live Add-Ons &amp; Weight Slider (pheeloa.com/kits) &nearr;</a>
+          </div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:12px;">
+          <div class="kpi-card"><div class="kpi-label">1. Do I Need to Train It or Add Photos?</div><div style="font-size:12.5px;line-height:1.45;margin-top:4px;"><strong>No.</strong> All 12 product/add-on photos + our locked 9:16 bedroom wall-bar plate (<code>M0</code>) are already wired in as visual reference plates.</div></div>
+          <div class="kpi-card"><div class="kpi-label">2. Why Are 60 Creatives "Queued" Now?</div><div style="font-size:12.5px;line-height:1.45;margin-top:4px;">They are queued waiting for your Wave-1 format picks so we render your favorite hooks first on Google Flow (<code>:4399</code>, 8 keyframes/30s + 1 clip/60s).</div></div>
+          <div class="kpi-card"><div class="kpi-label">3. Where Do Failures &amp; Factory Replies Show?</div><div style="font-size:12.5px;line-height:1.45;margin-top:4px;">Any port drop or quota reroute lights up in the <strong>Failure Inspector</strong> below. Plus an active <strong>30-min OpenBot routine</strong> checks all 7 factories (1688 + Gmail + Resend) automatically.</div></div>
+        </div>
+        <div style="border-radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,0.25);background:#090d16;">
+          <iframe src="/automation.html?embed=1&v=131" title="Pheeloa Live Visual Ad Automation Studio" style="width:100%;height:760px;border:0;display:block;"></iframe>
+        </div>
+      </div>
+
+      <div class="saas-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;font-size:15.5px;">&#129522; All 12 Live Magnetic Add-On SKUs (100% Centered-Top-Magnet Physics Verified · Mobile &amp; Desktop)</h3>
+            <div style="font-size:12px;color:var(--muted);">Includes the redesigned Centered-Top-Magnet Watch Showcase Pod, Gaming Controller Top-Arch Cradle, 3D Crystal Devotional Nightlight Prism, and Clear Collector Display Cube.</div>
+          </div>
+          <a class="btn btn-sm btn-emerald" href="https://pheeloa.com/kits/" target="_blank" rel="noopener">Test Live g/lb Weight Slider &nearr;</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;">
+          ${v13Addons.map((k) => `
+            <a href="${esc(k.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <img src="${esc(k.img1)}?v=131" alt="${esc(k.name)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;">
+                <img src="${esc(k.img2)}?v=131" alt="${esc(k.name)} floating" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span class="badge badge-blue" style="font-size:10px;">${esc(k.badge)}</span>
+                <strong style="color:#34d399;font-size:13.5px;">${esc(k.price)}</strong>
+              </div>
+              <div style="font-weight:700;font-size:12.8px;line-height:1.3;">${esc(k.name)}</div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.38;">${esc(k.shortDesc)}</div>
+            </a>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  } else if (state.moqDashTab === "checklist") {
     tabBody.innerHTML = `
       <div class="saas-card" style="margin-bottom:14px;">
         ${renderUniversalChecklistCardHtml(cur, d)}
@@ -2628,6 +2679,13 @@ function renderAdEngine(container) {
       <button class="btn btn-emerald" type="button" id="openNewFormatModalBtn">+ Reverse-Engineer New Ad Format</button>
     </div>
 
+    <div class="saas-card" style="margin-bottom:14px;border:1px solid rgba(52,211,153,0.35);background:rgba(16,185,129,0.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:.07em;">PHEELOA LIVE 7-STAGE VISUAL AUTOMATION PIPELINE &amp; FAULT INSPECTOR</div>
+        <div style="font-size:13px;margin-top:2px;">See real-time Google Flow (<code>:4399</code>) &amp; Dreamina failover status, 643/643 every-frame video audits, and all 60 daily multi-niche creatives.</div>
+      </div>
+      <a class="btn btn-sm btn-emerald" href="/automation.html" target="_blank" rel="noopener">&#9889; Open Visual Pipeline Studio &nearr;</a>
+    </div>
     <div class="subtab-bar">
       <button class="subtab-btn ${state.adEngineTab === "library" ? "active" : ""}" data-ad-tab="library">Format Library (${formats.length} Reusable Formats)</button>
       <button class="subtab-btn ${state.adEngineTab === "brand_ads" ? "active" : ""}" data-ad-tab="brand_ads">${esc(cur?.brand || "Brand")}'s Ads &amp; Paid Traffic (${cur?.totalAdsCount || 0})</button>
