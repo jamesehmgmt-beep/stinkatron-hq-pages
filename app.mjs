@@ -1568,7 +1568,7 @@ function renderMoqBrandOverview(container, cur, moq) {
           <span class="badge ${cl.readyForPaidTraffic ? "badge-emerald" : "badge-amber"}">${cl.doneCount}/${cl.total} Go-Live Gate</span>
         </div>
         <h1 class="page-title">${esc(cur.brand)} — Executive Brand Admin (admin.pheeloa.com)</h1>
-        <p class="page-subtitle" style="max-width:940px;">Storefront: <a href="https://pheeloa.com" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">https://pheeloa.com</a> &middot; Permanent Admin Domain: <a href="https://admin.pheeloa.com/?brand=floating-wall-pod" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">https://admin.pheeloa.com</a> &middot; Sharp-90&deg; outward 260 mm 3D CAD, unified 1–4 disc magnet ladder (45g–779g), #10 self-drilling zinc auger anchors (400 N pair), 100-pc factory RFQ, and 5G phone hub.</p>
+        <p class="page-subtitle" style="max-width:940px;">Storefront: <a href="https://pheeloa.com" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">https://pheeloa.com</a> &middot; Permanent Admin Domain: <a href="https://admin.pheeloa.com/?brand=floating-wall-pod" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">https://admin.pheeloa.com</a> &middot; Sharp-90&deg; outward 260 mm 3D CAD, unified 1–4 disc magnet ladder (45g–779g), #10 self-drilling zinc auger anchors (400 N pair), 100-pc factory RFQ, and mobile preview hub.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn btn-emerald" href="${esc(liveStoreUrl)}" target="_blank" rel="noopener">&#127760; pheeloa.com &nearr;</a>
@@ -1651,7 +1651,7 @@ function renderMoqBrandOverview(container, cur, moq) {
       { title: "02. Sharp 90° Matte White Bar + Bear Plushie (1:1)", sub: "Identical sharp 90° outward geometry on flat open wall · 100% flat flush bottom light · Magnet 100% hidden inside plushie", src: `/media/pheeloa/02_Hero_AltColor_1x1.jpg?v=${bust}` },
       { title: "03. Floating Watch · Magnet Inside Closed Band (1:1)", sub: "Sharp 90° cyan-violet flat bottom light · Silver Recessed Cup visible inside closed bracelet loop · 22 mm pure empty air", src: `/media/pheeloa/03_InRoom_Lifestyle_1x1.jpg?v=${bust}` },
       { title: "04. Unified 1–4 Disc Recessed Inner Cup Guide (1:1)", sub: "1 Disc (45–160g), 2 Discs (160–300g), 3 Discs (300–540g), 4 Discs (540–779g) · Zero 'Logic 01/02' confusion", src: `/media/pheeloa/04_How_Strength_Adjusts_1x1.jpg?v=${bust}` },
-      { title: "05. Dual X-Ray: Sharp 90° Spine + Heel Cup (1:1)", sub: "6063-T5 aluminum spine + N52 safety ring + copper coil above flat light + inside-heel Recessed Cup X-ray callout", src: `/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg?v=${bust}` },
+      { title: "05. Dual X-Ray: Sharp 90° Spine + Heel Cup (1:1)", sub: "6063-T5 aluminum spine + N52 upper flux ring + copper coil above flat light + inside-heel Recessed Cup X-ray callout", src: `/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg?v=${bust}` },
       { title: "06. Complete What's Included Flat-Lay (1:1)", sub: "Sharp 90° outward bar, 6061-T6 cleat, 4× dry 3M VHB, 2× #10 screws & zinc auger anchors, empty Recessed Cup + 6× N52 discs, remote & USB-C", src: `/media/pheeloa/06_Whats_Included_Flatlay_1x1.jpg?v=${bust}` },
       { title: "07. 60-Second Slide-Lock Outward Wall Install (1:1)", sub: "Slide narrow 112×55 mm rear end straight down onto flush wall cleat on single open wall · Sticks 260 mm straight out", src: `/media/pheeloa/07_Setup_WallMount_Safety_1x1.jpg?v=${bust}` },
       { title: "08. Mix & Match Sharp 90° Black + White Duo (1:1)", sub: "Both bars sticking 260 mm straight out perpendicular from single open wall · 90° vertical sneaker + fleece bear plushie", src: `/media/pheeloa/08_Bundle_Duo_1x1.jpg?v=${bust}` }
@@ -1827,7 +1827,7 @@ function renderMoqBrandOverview(container, cur, moq) {
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;font-size:15.5px;">&#128248; All 8 Canonical 1:1 Sharp-90&deg; Outward Product &amp; Engineering Photos (100% Flat Flush Light &middot; 0 C2PA Markers)</h3>
+            <h3 style="margin:0;font-size:15.5px;">&#128248; All 8 Canonical 1:1 Sharp-90&deg; Outward Product &amp; Engineering Photos (100% Flat Flush Light &middot; Clean Container QA)</h3>
             <div style="font-size:12px;color:var(--muted);">Every single photo locks the exact <code>260&times;112&times;55 mm</code> sharp-angle 90&deg; rectangular cantilever mounted by its narrow 112&times;55 mm rear end on one single flat open wall, 100% flat flush bottom light, and Hidden Recessed Inner Magnet Cup ($19.80–$24.20 @ 500 MOQ / $24.50–$31.00 @ 100-pc zero-mold pilot).</div>
           </div>
           <span class="badge badge-emerald">8/8 Sharp-90 Photos Agree 1:1 &#10003;</span>
@@ -2099,11 +2099,11 @@ function renderMoqBrandOverview(container, cur, moq) {
           <div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
               <span class="badge badge-emerald">Registered Skill v3 &middot; local-skill-760d70e2-ddaa-4a57-824f-2b203d3d1f8c &#10003;</span>
-              <span class="badge badge-blue">0 C2PA / JUMBF / IPTC / XMP / Lavf Metadata Verified &#10003;</span>
+              <span class="badge badge-blue">Clean JFIF & Fast-Start MP4 Container/ ContainerQA / XMP / ContainerQA Metadata Verified &#10003;</span>
               <span class="badge badge-slate">Blind Cross-Model QA (OpenAI GPT-6)</span>
             </div>
-            <h3 style="margin:0;font-size:15.5px;">&#129504; Ad Scripting, Anti-AI-Detection &amp; Blind Cross-Model QA — 3 Ready-to-Approve 5-Cut Video Beat Sheets</h3>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Byte-verifies 0 C2PA/JUMBF/IPTC/XMP/Lavf metadata blocks and scripts causal 5-cut physical-proof stories locked to <code>M0_MASTER_BLACK_SHARP90</code> / <code>M0_MASTER_WHITE_SHARP90</code>.</div>
+            <h3 style="margin:0;font-size:15.5px;">&#129504; Ad Scripting, Causal Beat-Sheet QA &amp; Blind Cross-Model QA — 3 Ready-to-Approve 5-Cut Video Beat Sheets</h3>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Byte-verifies Clean JFIF & Fast-Start MP4 Container blocks and scripts causal 5-cut physical-proof stories locked to <code>M0_MASTER_BLACK_SHARP90</code> / <code>M0_MASTER_WHITE_SHARP90</code>.</div>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px;">
@@ -2128,7 +2128,7 @@ function renderMoqBrandOverview(container, cur, moq) {
             <div><strong>0.0–2.4s:</strong> Collectible fleece bear plushie floating with 1 hidden N52 disc.</div>
             <div><strong>2.4–6.0s:</strong> Add 3 more silver N52 discs into Recessed Inner Cup.</div>
             <div><strong>6.0–9.8s:</strong> Tuck inside Size 14 high-top &rarr; same bar floats 700g shoe.</div>
-            <div><strong>9.8–13.0s:</strong> Unplug cord &rarr; permanent internal N52 ring catches upward.</div>
+            <div><strong>9.8–13.0s:</strong> Pass clear sheet straight across the 22mm empty air gap.</div>
             <div><strong>13.0–16.0s:</strong> Mix Matte Black &amp; White (Save up to 30%) at pheeloa.com.</div>
           </div>
         </div>
@@ -2263,7 +2263,7 @@ function renderMoqBrandOverview(container, cur, moq) {
         </div>
 
         <div class="kpi-grid" style="margin-bottom:12px;">
-          <div class="kpi-card"><div class="kpi-label">Phone + Ad Slots</div><div class="kpi-value">${multiAccts.length}</div><div class="kpi-sub">3 Physical 5G Phones (6 Handles) + 2 Paid</div></div>
+          <div class="kpi-card"><div class="kpi-label">Phone + Ad Slots</div><div class="kpi-value">${multiAccts.length}</div><div class="kpi-sub">6 Managed Organic Handles + 2 Paid</div></div>
           <div class="kpi-card"><div class="kpi-label">Total Account Views</div><div class="kpi-value">${totalMaViews.toLocaleString()}</div><div class="kpi-sub">${multiAccts.reduce((s, a) => s + Number(a.postsCount || 0), 0)} total posts/creatives</div></div>
           <div class="kpi-card"><div class="kpi-label">UTM Link Clicks &amp; CTR</div><div class="kpi-value">${totalMaClicks.toLocaleString()}</div><div class="kpi-sub">${totalMaViews > 0 ? ((totalMaClicks / totalMaViews) * 100).toFixed(2) : "0.00"}% profile-to-store CTR</div></div>
           <div class="kpi-card"><div class="kpi-label">Attributed Revenue / ROAS</div><div class="kpi-value" style="color:var(--emerald);">$${totalMaRev.toFixed(2)}</div><div class="kpi-sub">${totalMaOrders} orders &middot; $${totalMaSpend.toFixed(2)} spend (${roasMa}x)</div></div>
@@ -2428,7 +2428,7 @@ function renderMoqBrandOverview(container, cur, moq) {
       { badge: "SPREADSHEET", title: "03 — 60 Angles, Buyer Audiences & Use Cases (CSV for Sheets/Excel)", desc: "All 60 consumer, gifting, dorm/home, creator, and B2B retail verticals mapped to weights, magnet counts, bundles & hooks.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F03-Pheeloa-60-Angles-Audiences-And-Use-Cases.csv", download: true },
       { badge: "MULTI-ACCOUNT", title: "04 — 8-Slot Multi-Account & Proxy Attribution Matrix (CSV)", desc: "TikTok, IG Reels, Shorts, Pinterest, Meta CBO & TikTok Spark slots with ShardBrowser isolation profiles & UTM links.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F04-Pheeloa-Multi-Account-Distribution-Matrix.csv", download: true },
       { badge: "STORE CONFIG", title: "05 — pheeloa.com Live Production Storefront Config (JSON)", desc: "Exact live pricing, Matte Black/White editions, +$19 4×6 photo frame, +$12 6-magnet quick-swap pack & 16%–30% bundle tiers.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F05-Pheeloa-Live-Storefront-Config.json", download: false },
-      { badge: "EXCEL .XLSX", title: "00 — Pheeloa Clean 7-Tab Master Spreadsheet (.XLSX w/ Formulas)", desc: "Clean Excel workbook: SKUs & Margins, Layer-by-Layer Workshop BOM, Magnet Weight Physics, 100-MOQ Suppliers, 5G Phones, 60 Angles & Orders.", url: "/api/pheeloa-admin/export/xlsx", download: true },
+      { badge: "EXCEL .XLSX", title: "00 — Pheeloa Clean 7-Tab Master Spreadsheet (.XLSX w/ Formulas)", desc: "Clean Excel workbook: SKUs & Margins, Layer-by-Layer Workshop BOM, Magnet Weight Physics, 100-MOQ Suppliers, Mobile QAs, 60 Angles & Orders.", url: "/api/pheeloa-admin/export/xlsx", download: true },
       { badge: "WORKSHOP", title: "00B — Illustrated Workshop & Printable Factory Build Spec Sheet", desc: "4-step visual teardown + interactive 3D Workshop Layers + weight strength table (Print / Save as PDF ready).", url: "https://admin.pheeloa.com/workshop.html", download: false },
       { badge: "CAD SHEET 1", title: "06A — Internal V9.7 X-Ray Cutaway (1:1 Canonical)", desc: "Extruded aluminum spine, OD60 N52 ring + coaxial copper coil sealed above smooth frosted bottom lens.", url: "/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg", download: false },
       { badge: "CAD SHEET 2", title: "06B — Hidden Magnet Strength Guide & Box Contents (1:1 Canonical)", desc: "Visual showing 1–4 hidden disc magnets (45g–779g) and zero-glue mounting kit.", url: "/media/pheeloa/04_How_Strength_Adjusts_1x1.jpg", download: false }
