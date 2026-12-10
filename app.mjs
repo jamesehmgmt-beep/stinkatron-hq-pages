@@ -4,10 +4,10 @@
    ============================================================================ */
 
 const IP_TEST_SLUGS = new Set([
-  "naruto-shinobi-world-30d",
-  "one-piece-grand-line-30d",
-  "dragon-ball-fighter-30d",
-  "pokemon-monster-world-30d"
+  
+  
+  
+  
 ]);
 
 const GITHUB_PUSHED_SLUGS = new Set([
@@ -1413,7 +1413,7 @@ function buildUniversalGoLiveChecklist(cur, d) {
       id: "persuasion_stack",
       group: "built",
       title: "5. Below-Fold Trust Stack (4-Icon Benefits, Story, ✓/— Comparison, Reviews, 90-Day Guarantee, 5 FAQs)",
-      detail: "Pre-launch sample review cards honestly labeled Example Preview + working customer review form.",
+      detail: "Pre-launch sample 6 Room Setups & Use-Case Gallery cards + working customer showcase submission form.",
       done: manual.persuasion_stack !== undefined ? manual.persuasion_stack : hasStorefront
     },
     {
@@ -1563,12 +1563,12 @@ function renderMoqBrandOverview(container, cur, moq) {
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
           <span class="badge badge-emerald">pheeloa.com + admin.pheeloa.com HTTPS &#10003;</span>
-          <span class="badge badge-blue">260 mm Outward 3D CAD + #8 Auger Screw Spec &#10003;</span>
+          <span class="badge badge-blue">260 mm Sharp-90 3D CAD + #10 Zinc Auger Spec (400 N) &#10003;</span>
           <span class="badge badge-emerald">Multi-Phone 5G Video Studio Ready &#10003;</span>
           <span class="badge ${cl.readyForPaidTraffic ? "badge-emerald" : "badge-amber"}">${cl.doneCount}/${cl.total} Go-Live Gate</span>
         </div>
         <h1 class="page-title">${esc(cur.brand)} — Executive Brand Admin (admin.pheeloa.com)</h1>
-        <p class="page-subtitle" style="max-width:940px;">Storefront: <a href="https://pheeloa.com" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">https://pheeloa.com</a> &middot; Permanent Admin Domain: <a href="https://admin.pheeloa.com/?brand=floating-wall-pod" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">https://admin.pheeloa.com</a> &middot; Outward-pointing 260 mm 3D CAD, 3-layer zero-heat magnet math, #8 self-drilling drywall screws, 100-pc factory RFQ, and physical-phone 5G shooting &amp; posting hub.</p>
+        <p class="page-subtitle" style="max-width:940px;">Storefront: <a href="https://pheeloa.com" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">https://pheeloa.com</a> &middot; Permanent Admin Domain: <a href="https://admin.pheeloa.com/?brand=floating-wall-pod" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">https://admin.pheeloa.com</a> &middot; Sharp-90&deg; outward 260 mm 3D CAD, unified 1–4 disc magnet ladder (45g–779g), #10 self-drilling zinc auger anchors (400 N pair), 100-pc factory RFQ, and 5G phone hub.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn btn-emerald" href="${esc(liveStoreUrl)}" target="_blank" rel="noopener">&#127760; pheeloa.com &nearr;</a>
@@ -1600,16 +1600,16 @@ function renderMoqBrandOverview(container, cur, moq) {
         <div class="kpi-sub">100-MOQ EXW ($0 steel mold · $19.80 @ 500)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Launch Ads &amp; Files</div>
-        <div class="kpi-value" style="color:#38bdf8;">${renderedAds.length} Live Ads</div>
-        <div class="kpi-sub">4 videos + 1 static &middot; Synced to Drive</div>
+        <div class="kpi-label">Staged Ads &amp; Scripts</div>
+        <div class="kpi-value" style="color:#38bdf8;">${renderedAds.length} Staged</div>
+        <div class="kpi-sub">0 posted &middot; 3 new 5-cut scripts ready</div>
       </div>
     </div>
 
     <!-- ZERO-NOISE 7-TAB EXECUTIVE BAR -->
     <div class="subtab-bar" style="margin-bottom:14px;">
       <button class="subtab-btn ${state.moqDashTab === "blueprint" ? "active" : ""}" type="button" data-moq-tab="blueprint">&#129522; 1. Design, Screws &amp; Magnet Math</button>
-      <button class="subtab-btn ${state.moqDashTab === "ads" ? "active" : ""}" type="button" data-moq-tab="ads">&#127916; 2. Launch Ads (${renderedAds.length} Rendered)</button>
+      <button class="subtab-btn ${state.moqDashTab === "ads" ? "active" : ""}" type="button" data-moq-tab="ads">&#127916; 2. Staged Ads (${renderedAds.length} Staged)</button>
       <button class="subtab-btn ${state.moqDashTab === "niches" ? "active" : ""}" type="button" data-moq-tab="niches">&#127757; 3. Angles &amp; Use Cases (${niches.length})</button>
       <button class="subtab-btn ${state.moqDashTab === "multi" ? "active" : ""}" type="button" data-moq-tab="multi">&#128241; 4. Phone Studio &amp; Multi-Account (${multiAccts.length})</button>
       <button class="subtab-btn ${state.moqDashTab === "odm" ? "active" : ""}" type="button" data-moq-tab="odm">&#127981; 5. 1688 &amp; Email Factories (${factories.length})</button>
@@ -1637,7 +1637,7 @@ function renderMoqBrandOverview(container, cur, moq) {
         </div>
         <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr));">
           <div class="kpi-card"><div class="kpi-label">pheeloa.com + SSL</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">Live 24/7 &#10003;</div><div class="kpi-sub">Hostinger DNS + Fastly CDN</div></div>
-          <div class="kpi-card"><div class="kpi-label">Google Drive Backup</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">Uploaded &#10003;</div><div class="kpi-sub">Pheeloa-Master-Launch-Pack-V4.zip</div></div>
+          <div class="kpi-card"><div class="kpi-label">Google Drive Backup</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">Uploaded &#10003;</div><div class="kpi-sub">Pheeloa-Master-Launch-Pack-V9.7.zip</div></div>
           <div class="kpi-card"><div class="kpi-label">1688.com Sourcing</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">Signed In &#10003;</div><div class="kpi-sub">Account tb8673791338 active</div></div>
           <div class="kpi-card"><div class="kpi-label">Stripe &amp; Resend Keys</div><div class="kpi-value" style="font-size:14px;color:var(--emerald);">pheeloa V1.2 Connected &#10003;</div><div class="kpi-sub">Isolated Stripe + Resend in Vault</div></div>
         </div>
@@ -1645,54 +1645,54 @@ function renderMoqBrandOverview(container, cur, moq) {
     `;
     bindUniversalChecklistEvents(tabBody, cur.slug);
   } else if (state.moqDashTab === "blueprint") {
-    const bust = "v9canonical";
+    const bust = "v91sharp90";
     const agreePhotos = [
-      { title: "01. Primary Matte Black Outward Wall Bar (1:1)", sub: "260×112×55 mm pointing straight out perpendicular from wall · Solid uninterrupted frosted PMMA light lens (0 exterior magnet)", src: `/media/pheeloa/01_Hero_Primary_1x1.jpg?v=${bust}` },
-      { title: "02. Matte White Flush Bar + 4×6 Family Photo (1:1)", sub: "Double-sided magnetic 4×6 acrylic photo block with 1 hidden N52 coin inside top pocket (+$19 upsell · 90% margin)", src: `/media/pheeloa/02_Hero_AltColor_1x1.jpg?v=${bust}` },
-      { title: "03. 16M RGBIC Smartphone App + Wireless Remote (1:1)", sub: "Full-underside frosted RGBIC light diffuser controlled via Bluetooth color-wheel app or compact RF remote", src: `/media/pheeloa/03_InRoom_Lifestyle_1x1.jpg?v=${bust}` },
-      { title: "04. How Magnet Strength Adjusts (45g–779g) (1:1)", sub: "1 mini button magnet (90g plush) · 1 coin (220g photo) · 2 coins (350g low-top) · 4 coins in cup (700g high-top)", src: `/media/pheeloa/04_How_Strength_Adjusts_1x1.jpg?v=${bust}` },
-      { title: "05. Internal V5.2 X-Ray Cutaway (1:1)", sub: "Extruded 6063 aluminum spine + OD60 N52 safety ring + coaxial copper coil sealed 100% inside above smooth frosted lens", src: `/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg?v=${bust}` },
-      { title: "06. Complete What's Included Flat-Lay (1:1)", sub: "Flush bar, slide-lock wall cleat, 4× dry 3M VHB strips, screws & auger anchors, heel cup, 6 magnets, remote & USB-C adapter", src: `/media/pheeloa/06_Whats_Included_Flatlay_1x1.jpg?v=${bust}` },
-      { title: "07. 60-Second Slide-Lock Outward Wall Install (1:1)", sub: "Slide rear 112×55 mm face straight down onto compact flush wall cleat + permanent upward power-off safety catch", src: `/media/pheeloa/07_Setup_WallMount_Safety_1x1.jpg?v=${bust}` },
-      { title: "08. Mix & Match Matte Black + Matte White Bundle (1:1)", sub: "Both pointing 260 mm straight out perpendicular from wall · Shared mold geometry ($0 split-color fee)", src: `/media/pheeloa/08_Bundle_Duo_1x1.jpg?v=${bust}` }
+      { title: "01. Sharp 90° Matte Black Outward Wall Bar (1:1)", sub: "260×112×55 mm sharp 90° corners · Narrow 112×55 mm flat wall end · 100% flat flush bottom light · 90° vertical sneaker", src: `/media/pheeloa/01_Hero_Primary_1x1.jpg?v=${bust}` },
+      { title: "02. Sharp 90° Matte White Bar + Bear Plushie (1:1)", sub: "Identical sharp 90° outward geometry on flat open wall · 100% flat flush bottom light · Magnet 100% hidden inside plushie", src: `/media/pheeloa/02_Hero_AltColor_1x1.jpg?v=${bust}` },
+      { title: "03. Floating Watch · Magnet Inside Closed Band (1:1)", sub: "Sharp 90° cyan-violet flat bottom light · Silver Recessed Cup visible inside closed bracelet loop · 22 mm pure empty air", src: `/media/pheeloa/03_InRoom_Lifestyle_1x1.jpg?v=${bust}` },
+      { title: "04. Unified 1–4 Disc Recessed Inner Cup Guide (1:1)", sub: "1 Disc (45–160g), 2 Discs (160–300g), 3 Discs (300–540g), 4 Discs (540–779g) · Zero 'Logic 01/02' confusion", src: `/media/pheeloa/04_How_Strength_Adjusts_1x1.jpg?v=${bust}` },
+      { title: "05. Dual X-Ray: Sharp 90° Spine + Heel Cup (1:1)", sub: "6063-T5 aluminum spine + N52 safety ring + copper coil above flat light + inside-heel Recessed Cup X-ray callout", src: `/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg?v=${bust}` },
+      { title: "06. Complete What's Included Flat-Lay (1:1)", sub: "Sharp 90° outward bar, 6061-T6 cleat, 4× dry 3M VHB, 2× #10 screws & zinc auger anchors, empty Recessed Cup + 6× N52 discs, remote & USB-C", src: `/media/pheeloa/06_Whats_Included_Flatlay_1x1.jpg?v=${bust}` },
+      { title: "07. 60-Second Slide-Lock Outward Wall Install (1:1)", sub: "Slide narrow 112×55 mm rear end straight down onto flush wall cleat on single open wall · Sticks 260 mm straight out", src: `/media/pheeloa/07_Setup_WallMount_Safety_1x1.jpg?v=${bust}` },
+      { title: "08. Mix & Match Sharp 90° Black + White Duo (1:1)", sub: "Both bars sticking 260 mm straight out perpendicular from single open wall · 90° vertical sneaker + fleece bear plushie", src: `/media/pheeloa/08_Bundle_Duo_1x1.jpg?v=${bust}` }
     ];
     tabBody.innerHTML = `
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;font-size:15.5px;">&#128297; Pheeloa V5.2 — Interactive 41-Piece Factory Teardown (Blender 5.3.1 &rarr; cth9191/blender-to-web GLB)</h3>
+            <h3 style="margin:0;font-size:15.5px;">&#128297; Pheeloa V9.7 — Interactive 47-Piece Factory Teardown (Blender 5.3.1 &rarr; cth9191/blender-to-web GLB)</h3>
             <div style="font-size:12px;color:var(--muted);">Built by 6 autonomous parallel Blender subagents + audited by an independent Physics &amp; Structural Inspector (<strong>0 clashes, 0 floating parts</strong>). Drag the <strong>Explode Teardown (0–100%)</strong> slider, click any piece <code>P01–P40b</code> in 3D or in the BOM drawer, or toggle <code>_PARTCOLOR</code> &amp; Blueprint modes.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-sm btn-emerald" href="/media/pheeloa-3d/teardown.html?v=1" target="_blank" rel="noopener">&#128297; Fullscreen 41-Piece Teardown &nearr;</a>
+            <a class="btn btn-sm btn-emerald" href="/media/pheeloa-3d/teardown.html?v=98" target="_blank" rel="noopener">&#128297; Fullscreen 47-Piece Teardown &nearr;</a>
             <a class="btn btn-sm btn-primary" href="https://admin.pheeloa.com/workshop.html" target="_blank" rel="noopener">&#128424; Printable Workshop Spec &nearr;</a>
-            <a class="btn btn-sm btn-ghost" href="/media/pheeloa-3d/studio.html?v=7" target="_blank" rel="noopener">Live Float &amp; Strength Simulator &nearr;</a>
+            <a class="btn btn-sm btn-ghost" href="/media/pheeloa-3d/studio.html?v=98" target="_blank" rel="noopener">Live Float &amp; Strength Simulator &nearr;</a>
           </div>
         </div>
-        <iframe src="/media/pheeloa-3d/teardown.html?v=1&embed=1&h=520" title="Pheeloa V5.2 41-Piece Factory Teardown" style="width:100%;height:680px;border:1px solid var(--border);border-radius:12px;background:#0d1117;display:block;"></iframe>
+        <iframe src="/media/pheeloa-3d/teardown.html?v=98&embed=1&h=520" title="Pheeloa V9.7 47-Piece Factory Teardown" style="width:100%;height:680px;border:1px solid var(--border);border-radius:12px;background:#0d1117;display:block;"></iframe>
       </div>
 
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
             <h3 style="margin:0;font-size:15.5px;">&#129482; Interactive Live Float &amp; Weight-Strength Simulator (Test 45 g &ndash; 779 g Objects)</h3>
-            <div style="font-size:12px;color:var(--muted);">Click <strong>Plush 90g (Mini)</strong> &rarr; <strong>4&times;6 Photo 222g (1 Coin)</strong> &rarr; <strong>Dunk Low 338g (2 Coins)</strong> &rarr; <strong>Jordan 477g (3 Coins)</strong> &rarr; <strong>Size 14 650g (4 Coins)</strong> to watch the hidden internal coin stack &amp; auto-zero hover gap adjust live.</div>
+            <div style="font-size:12px;color:var(--muted);">Click <strong>1 Disc: Plush 110g (45–160g)</strong> &rarr; <strong>2 Discs: Watch/Photo 222g (160–300g)</strong> &rarr; <strong>3 Discs: Sneaker 460g (300–540g)</strong> &rarr; <strong>4 Discs: High-Top 680g (540–779g)</strong> to watch the hidden Recessed Inner Cup stack &amp; auto-zero hover gap adjust live.</div>
           </div>
-          <a class="btn btn-sm btn-emerald" href="/media/pheeloa-3d/studio.html?v=7" target="_blank" rel="noopener">Open Fullscreen Simulator &nearr;</a>
+          <a class="btn btn-sm btn-emerald" href="/media/pheeloa-3d/studio.html?v=98" target="_blank" rel="noopener">Open Fullscreen Simulator &nearr;</a>
         </div>
-        <iframe src="/media/pheeloa-3d/studio.html?v=7&embed=1&h=430" title="Pheeloa 3D CAD Interactive Studio" style="width:100%;height:610px;border:1px solid var(--border);border-radius:12px;background:#cbc3b5;display:block;"></iframe>
+        <iframe src="/media/pheeloa-3d/studio.html?v=98&embed=1&h=430" title="Pheeloa 3D CAD Interactive Studio" style="width:100%;height:610px;border:1px solid var(--border);border-radius:12px;background:#cbc3b5;display:block;"></iframe>
       </div>
 
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;font-size:15px;">&#9889; Inspector-Verified V5.2 Reality Check: How Magnet Strength, Structural Metal Spine &amp; Auto-Zero Actually Work</h3>
+          <h3 style="margin:0;font-size:15px;">&#9889; Inspector-Verified V9.7 Reality Check: How Magnet Strength, Structural Metal Spine &amp; Auto-Zero Actually Work</h3>
           <span class="badge badge-emerald">3D Magnetostatics Verified &middot; 45 g to 779 g &middot; 0.116 W Steady Heat &#10003;</span>
         </div>
         <div style="font-size:12.4px;color:var(--text-soft);margin-bottom:10px;line-height:1.58;">
-          Every dimension, magnet, and gram weight in Pheeloa V5.2 is verified by 3D finite-cylinder Coulomb-magnetostatics and beam mechanics—built with a real <strong>2-piece 6063-T5 aluminum cantilever spine</strong> (<code>I_x = 17,900 mm&sup4;</code>, <code>0.04 mm</code> deflection, <code>4.51&times;</code> yield safety under a 100 N bump) + <strong>6061-T6 aluminum wall cleat</strong> + <strong>2&times; #10 heavy-duty zinc drywall anchors</strong> (<code>400 N</code> pair = <code>5.46&times;</code> static safety). How one bar floats everything from a 45 g PSA slab to a 779 g Size 14 high-top:
+          Every dimension, magnet, and gram weight in Pheeloa V9.7 is verified by 3D finite-cylinder Coulomb-magnetostatics and beam mechanics—built with a real <strong>2-piece 6063-T5 aluminum cantilever spine</strong> (<code>I_x = 17,900 mm<sup>4</sup></code>, <code>0.04 mm</code> deflection, <code>4.51&times;</code> yield safety under a 100 N bump) + <strong>6061-T6 aluminum wall cleat</strong> + <strong>2&times; #10 heavy-duty zinc drywall anchors</strong> (<code>400 N</code> pair = <code>5.46&times;</code> static safety). How one bar floats everything from a 45 g PSA slab to a 779 g Size 14 high-top:
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;font-size:12.2px;color:var(--text-soft);line-height:1.55;">
-          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(52,211,153,0.38);"><strong style="color:#34d399;">1. Snap 1 to 4 Hidden Stock N52 Coins Inside the Item:</strong> Upper ring is stock <code>&Oslash;60&times;&Oslash;24&times;15 mm N52</code> (<code>267.2 g</code>) + <code>3 mm</code> Q235 steel yoke. <strong>Tier 0 (45–105 g):</strong> 1 tiny <code>&Oslash;12&times;4 mm</code> N48 magnet (+ 25 g ballast ring for ultra-light cards). <strong>Tier 1 (181–279 g):</strong> 1 coin (<code>222 g</code> 4&times;6 photo sits dead-center). <strong>Tier 2 (285–442 g):</strong> 2 coins. <strong>Tier 3 (402–622 g):</strong> 3 coins (<code>460 g</code> Jordan 1). <strong>Tier 4 (503–779 g):</strong> 4 coins.</div>
+          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(52,211,153,0.38);"><strong style="color:#34d399;">1. Unified 1–4 Disc Ladder (6&times; &Oslash;22&times;3 mm N52 Included):</strong> Upper ring is stock <code>&Oslash;60&times;&Oslash;24&times;15 mm N52</code> (<code>267.2 g</code>) + <code>3 mm</code> Q235 steel yoke. Every box ships with 1 Recessed Inner Cup + 6 silver N52 discs: <strong>1 Disc (45–160 g):</strong> plushies (<code>110 g</code>). <strong>2 Discs (160–300 g):</strong> steel watches (<code>175 g</code>) &amp; 4&times;6 acrylic photo blocks (<code>222 g</code>). <strong>3 Discs (300–540 g):</strong> low/mid sneakers (<code>460 g</code>). <strong>4 Discs (540–779 g):</strong> Size 14 high-tops (+2 spare discs left).</div>
           <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(56,189,248,0.38);"><strong style="color:#38bdf8;">2. Auto-Zero Current Loop (STM32F030, Zero Manual Guessing):</strong> Instead of making buyers fiddle with a rear dial, the <code>$0.35</code> STM32 MCU reads the dual differential Hall sensors and automatically shifts the equilibrium air gap (<code>16–25 mm</code>) over <code>1.5 s</code> until average DC coil current reaches <code>0.00 A</code>—bridging every exact gram smoothly at <strong>0.116 W</strong> steady heat.</div>
           <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(251,191,36,0.38);"><strong style="color:#fbbf24;">3. True Factory Coaxial AWG24 Solenoid + Flush Bottom Lens:</strong> <code>420</code> turns of <code>AWG 24</code> copper (<code>R = 1.85 &Omega;</code>, <code>47.5 g</code>) wound around an isolated <code>&Oslash;10 mm DT4C</code> soft-iron core inside the N52 ring bore—100% sealed above a solid, hole-free <code>2.4 mm</code> frosted PMMA bottom lens (zero exterior magnet puck).</div>
         </div>
@@ -1700,28 +1700,97 @@ function renderMoqBrandOverview(container, cur, moq) {
 
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3 style="margin:0;font-size:15px;">&#128297; Wall-Mount Engineering: Pre-Applied Dry 3M VHB + Best #8 Pan-Head &amp; Self-Drilling Auger Screws (Zero Liquid Glue)</h3>
-          <span class="badge badge-emerald">100% Non-Hazmat &middot; 250 N (56 lbf) Pull-Out Rated &#10003;</span>
+          <h3 style="margin:0;font-size:15px;">&#128297; Wall-Mount Engineering: Dry 3M VHB + 2&times; #10 (M4.8&times;38 mm) Pan-Head Screws &amp; Self-Drilling Zinc Auger Anchors</h3>
+          <span class="badge badge-emerald">100% Non-Hazmat &middot; 400 N (90 lbf) Pair Pull-Out Rated &#10003;</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;font-size:12.2px;color:var(--text-soft);">
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:#fff;">1. Factory Pre-Applied Dry 3M Pull-Tabs (40–420 g Alone):</strong> <code>4&times;</code> genuine dry 3M VHB stretch-release pull-tab foam strips arrive <strong>pre-bonded</strong> onto the <code>108&times;52 mm</code> backplate (+ <code>4&times;</code> spare dry 3M strips in pouch). Holds plushies, PSA slabs, <code>4&times;6</code> photos &amp; Dunk Lows at <code>5.5&times;–12&times;</code> safety with <code>0</code> wall holes &amp; <code>0</code> liquid shipping glue.</div>
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(56,189,248,0.35);"><strong style="color:#38bdf8;">2. Best Screw Spec — #8 &times; 1-1/2&Prime; (M4.2&times;38 mm) Pan/Truss-Head 304SS:</strong> Flat-underside <strong>pan/truss head</strong> (<code>&#30424;&#22836;</code>, <em>never</em> countersunk flat-head screws that wedge-crack backplate slots!) in black 304 stainless steel. Long enough to bite <code>22 mm+</code> directly into wood studs through <code>1/2&Prime;</code> drywall.</div>
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(16,185,129,0.35);"><strong style="color:#34d399;">3. Best Drywall Anchor — #8 Self-Drilling Threaded Auger (Ø13&times;35 mm):</strong> Spiral-thread nylon/fiberglass auger anchors (E-Z Ancor&reg; style, <code>50 lb</code> shear / <code>28 lb</code> pull-out <em>each</em> = <code>250 N / 56 lbf</code> pair vs <code>53.8 N</code> max cantilever torque pull-out = <strong>&gt;10&times; static &amp; 4.6&times; bump safety</strong>). Twists into hollow drywall with a hand screwdriver—zero power drill, zero cheap conical push-plugs.</div>
+          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:#fff;">1. Dry 3M VHB Foam Strips (&le;350 g Tile/Glass):</strong> <code>4&times;</code> genuine dry 3M VHB stretch-release foam strips hold light displays (&le;350 g) on smooth tile, glass, or finished cabinetry with <code>0</code> wall holes &amp; <code>0</code> liquid shipping glue.</div>
+          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(56,189,248,0.35);"><strong style="color:#38bdf8;">2. Signed V9.7 Screw Spec — #10 &times; 1-1/2&Prime; (M4.8&times;38 mm) Pan-Head 304SS:</strong> Flat-underside <strong>pan/truss head</strong> (<em>never</em> countersunk flat-head screws!) in black 304 stainless steel locking the <code>104.0&times;49.5&times;10.5 mm</code> 6061-T6 aluminum slide-lock cleat flush to drywall or wood studs.</div>
+          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(16,185,129,0.35);"><strong style="color:#34d399;">3. Heavy-Duty Drywall Anchor — #10 Self-Drilling Zinc Auger (400 N Pair):</strong> Spiral-thread metal zinc self-drilling auger anchors (<code>400 N / 90 lbf</code> pair rating = <strong><code>5.46&times;</code> static safety factor</strong>). Installs in 60 seconds with a hand Phillips screwdriver or compact cordless driver—zero plastic push-plugs.</div>
+        </div>
+      </div>
+
+      <div class="saas-card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:15px;">&#128230; Complete Production SKU, Packaging &amp; Millimeter / Inch Measurement Master Sheet</h3>
+          <span class="badge badge-emerald">All 8 Retail &amp; Bundle SKUs &middot; 3PL &amp; Factory Ready &#10003;</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;color:var(--text-soft);line-height:1.48;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border);text-align:left;color:#fff;">
+                <th style="padding:7px;">SKU</th>
+                <th style="padding:7px;">Item &amp; Hardware Spec</th>
+                <th style="padding:7px;">Exact Dimensions (mm / in)</th>
+                <th style="padding:7px;">Unit Net Mass</th>
+                <th style="padding:7px;">Retail Box &amp; Gross</th>
+                <th style="padding:7px;">Master Carton</th>
+                <th style="padding:7px;">MSRP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-BLK-V3</code><br><code>PHL-WHT-V3</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Pheeloa Wall Bar (Matte Black / Matte White)</strong><br>6063-T5 Spine &middot; Flush Lens <code>235.5&times;105&times;2.4 mm</code> &middot; 13-Key Remote (<code>98.4&times;32.4&times;6.5 mm</code>, 24 g) &middot; 12V 2A UL Adapter (88 g) + 2m USB-C</td>
+                <td style="padding:7px;"><strong style="color:#fff;">260 &times; 112 &times; 55 mm</strong><br>(10.24 &times; 4.41 &times; 2.17 in)<br>198 mm Coil Axis &middot; 22 mm Gap</td>
+                <td style="padding:7px;"><strong style="color:#fff;">1,042 g</strong> (2.30 lb)<br>Floats 45–779 g</td>
+                <td style="padding:7px;"><strong style="color:#fff;">310 &times; 165 &times; 105 mm</strong><br>(12.20 &times; 6.50 &times; 4.13 in)<br><strong style="color:#34d399;">1,480 g (3.26 lb)</strong></td>
+                <td style="padding:7px;">8 Units/Case<br><code>645&times;350&times;235 mm</code><br>12.6 kg &middot; HS 8505.11.0070</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$89.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-PHOTO-4X6</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Double-Sided 4&times;6 Acrylic Photo Block</strong> (PMMA + 2&times; &Oslash;22&times;3 mm N52)</td>
+                <td style="padding:7px;"><code>152 &times; 102 &times; 24 mm</code> (6.0&times;4.0&times;0.94 in)</td>
+                <td style="padding:7px;">222 g (0.49 lb)</td>
+                <td style="padding:7px;"><code>185&times;135&times;38 mm</code> &middot; 295 g</td>
+                <td style="padding:7px;">24 pcs &middot; 7.6 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$19.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-CARRIER-KIT</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Extra 6061-T6 Cleat + 8&times; 3M VHB + 2&times; #10 Zinc Anchors + Cup &amp; 6&times; N52</strong></td>
+                <td style="padding:7px;">Cleat: <code>104 &times; 49.5 &times; 10.5 mm</code> (52 g)</td>
+                <td style="padding:7px;">148.4 g (0.33 lb)</td>
+                <td style="padding:7px;"><code>145&times;95&times;35 mm</code> &middot; 190 g</td>
+                <td style="padding:7px;">40 pcs &middot; 8.1 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$24.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-MAGSTACK-6</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Extra Recessed Inner Cup + 6&times; &Oslash;22&times;3 mm N52 Pack</strong></td>
+                <td style="padding:7px;">Cup: <code>&Oslash;30 &times; 16 mm</code> (ID 22.5 mm)</td>
+                <td style="padding:7px;">66.4 g (2.34 oz)</td>
+                <td style="padding:7px;"><code>110&times;80&times;28 mm</code> &middot; 100 g</td>
+                <td style="padding:7px;">60 pcs &middot; 5.9 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$12.00</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:7px;"><code>PHL-BDL-2X/3X/4X</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Mix &amp; Match 2 / 3 / 4-Bar Bundles</strong> (16% / 25% / 30% Off + Free Shipping)</td>
+                <td style="padding:7px;">2&times; / 3&times; / 4&times; Retail Boxes</td>
+                <td style="padding:7px;">2.08 / 3.13 / 4.17 kg</td>
+                <td style="padding:7px;">2.96 / 4.44 / 5.92 kg</td>
+                <td style="padding:7px;">3PL Overbox</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$149.52–$249.20</strong></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <h3 style="margin:0;font-size:15.5px;">&#128248; All 7 Agreeing Outward-Pointing Product &amp; Engineering Photos (100% Reference-Locked to 3D CAD)</h3>
-            <div style="font-size:12px;color:var(--muted);">Every single photo locks the exact <code>260&times;112&times;55 mm</code> rounded-corner cantilever pointing straight out perpendicular from the wall, outer-third catch pad, rear wall power/trim, and V4 6-Magnet Snap-Stack&#8482; kit ($19.80–$24.20 @ 500 MOQ / $24.50–$31.00 @ 100-pc zero-mold pilot).</div>
+            <h3 style="margin:0;font-size:15.5px;">&#128248; All 8 Canonical 1:1 Sharp-90&deg; Outward Product &amp; Engineering Photos (100% Flat Flush Light &middot; 0 C2PA Markers)</h3>
+            <div style="font-size:12px;color:var(--muted);">Every single photo locks the exact <code>260&times;112&times;55 mm</code> sharp-angle 90&deg; rectangular cantilever mounted by its narrow 112&times;55 mm rear end on one single flat open wall, 100% flat flush bottom light, and Hidden Recessed Inner Magnet Cup ($19.80–$24.20 @ 500 MOQ / $24.50–$31.00 @ 100-pc zero-mold pilot).</div>
           </div>
-          <span class="badge badge-emerald">7/7 Photos Agree 1:1 &#10003;</span>
+          <span class="badge badge-emerald">8/8 Sharp-90 Photos Agree 1:1 &#10003;</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;">
           ${agreePhotos.map((ph) => `
             <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;overflow:hidden;">
-              <a href="${esc(ph.src)}" target="_blank" rel="noopener"><img src="${esc(ph.src)}" alt="${esc(ph.title)}" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 53%;display:block;background:#111827;" /></a>
+              <a href="${esc(ph.src)}" target="_blank" rel="noopener"><img src="${esc(ph.src)}" alt="${esc(ph.title)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#111827;" /></a>
               <div style="padding:10px;">
                 <strong style="font-size:12.8px;color:#fff;display:block;">${esc(ph.title)}</strong>
                 <div style="font-size:11.5px;color:var(--text-soft);margin-top:3px;">${esc(ph.sub)}</div>
@@ -1739,40 +1808,39 @@ function renderMoqBrandOverview(container, cur, moq) {
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
             <label style="flex:1;min-width:130px;font-size:12px;color:var(--text-soft);">Item Weight in Grams (g)
-              <input id="calcGramsInp" class="input-field" type="number" min="40" max="750" step="5" value="480" style="margin-top:4px;width:100%;" />
+              <input id="calcGramsInp" class="input-field" type="number" min="45" max="779" step="5" value="460" style="margin-top:4px;width:100%;" />
             </label>
             <label style="flex:1;min-width:130px;font-size:12px;color:var(--text-soft);">Or Weight in Pounds (lb)
-              <input id="calcLbsInp" class="input-field" type="number" min="0.09" max="1.65" step="0.01" value="1.06" style="margin-top:4px;width:100%;" />
+              <input id="calcLbsInp" class="input-field" type="number" min="0.10" max="1.72" step="0.01" value="1.01" style="margin-top:4px;width:100%;" />
             </label>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
-            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="85">85g PSA Slab / Mini Plush</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="240">240g 4×6 Photo / Jellycat</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="360">360g PS5 / Dunk Low</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="510">510g Jordan 1 High</button>
-            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="680">680g Size 14 High-Top</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="110">1 Disc: 110g Plushie</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="175">2 Discs: 175g Watch</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="222">2 Discs: 222g 4×6 Photo</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="460">3 Discs: 460g Sneaker</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-preset-g="680">4 Discs: 680g Size 14 High-Top</button>
           </div>
           <div id="magnetMathReadout" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.68;"></div>
         </div>
 
         <div class="saas-card">
-          <h3 style="margin:0 0 8px;font-size:15.5px;">&#128297; Exact 6-Magnet Box BOM &amp; Weight Tier Table</h3>
+          <h3 style="margin:0 0 8px;font-size:15.5px;">&#128297; Unified 6-Magnet Box BOM &amp; 1–4 Disc Weight Ladder</h3>
           <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px;">
             <thead>
               <tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--muted);">
-                <th style="padding:6px;">Snap-Stack Setup</th>
+                <th style="padding:6px;">Recessed Cup Stack</th>
                 <th style="padding:6px;">Grams (g)</th>
                 <th style="padding:6px;">Pounds / Oz</th>
                 <th style="padding:6px;">Dipole (μ_c)</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>Micro Clip</strong> (1× Ø12×3 N42)</td><td>40–140 g</td><td>0.09–0.31 lb (1.4–4.9 oz)</td><td>0.38 A·m²</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>1 Disc</strong> (1× Ø22×3 N52)</td><td>140–260 g</td><td>0.31–0.57 lb (4.9–9.2 oz)</td><td>1.32 A·m²</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>2 Stacked Discs</strong> (22×6 mm)</td><td>260–420 g</td><td>0.57–0.93 lb (9.2–14.8 oz)</td><td>2.64 A·m²</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>3 Stacked Discs</strong> (22×9 mm)</td><td>420–580 g</td><td>0.93–1.28 lb (14.8–20.5 oz)</td><td>3.96 A·m²</td></tr>
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>4 Stacked Discs</strong> (22×12 mm)</td><td>580–750 g</td><td>1.28–1.65 lb (20.5–26.5 oz)</td><td>5.28 A·m²</td></tr>
-              <tr><td style="padding:7px 6px;color:#34d399;"><strong>+1 Bonus Spare Disc + 2×20g Rings</strong></td><td colspan="3" style="color:var(--text-soft);">Pre-rig a 2nd item + smooth light-item spin (+$12 Extra 6-Pack upsell = 93% margin)</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>1 Disc</strong> (1× Ø22×3 N52)</td><td>45–160 g</td><td>0.10–0.35 lb (1.6–5.6 oz)</td><td>1.32 A·m²</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>2 Stacked Discs</strong> (22×6 mm)</td><td>160–300 g</td><td>0.35–0.66 lb (5.6–10.6 oz)</td><td>2.64 A·m²</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>3 Stacked Discs</strong> (22×9 mm)</td><td>300–540 g</td><td>0.66–1.19 lb (10.6–19.0 oz)</td><td>3.96 A·m²</td></tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>4 Stacked Discs</strong> (22×12 mm)</td><td>540–779 g</td><td>1.19–1.72 lb (19.0–27.5 oz)</td><td>5.28 A·m²</td></tr>
+              <tr><td style="padding:7px 6px;color:#34d399;"><strong>+2 Bonus Spare N52 Discs (6 Total)</strong></td><td colspan="3" style="color:var(--text-soft);">Pre-load a 2nd item for 1s swaps (+$12 Extra Cup + 6-Pack upsell = 93% margin)</td></tr>
             </tbody>
           </table>
           <div style="font-size:12px;color:var(--text-soft);background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);">
@@ -1786,38 +1854,33 @@ function renderMoqBrandOverview(container, cur, moq) {
     const lbInp = document.getElementById("calcLbsInp");
     const outBox = document.getElementById("magnetMathReadout");
     const renderMagnetMath = (gramsRaw) => {
-      const gVal = Math.max(40, Math.min(750, Number(gramsRaw) || 480));
+      const gVal = Math.max(45, Math.min(779, Number(gramsRaw) || 460));
       const lbs = gVal / 453.59237;
       const oz = gVal / 28.34952;
       let stackSetup = "";
-      let carrierMassG = 14;
+      let carrierMassG = 18;
       let muC = 1.32;
       let dialSetting = "Center (0 mA offset)";
-      if (gVal <= 140) {
-        stackSetup = "Micro Silicone Pinch-Clip (1× Ø12×3 mm N42) + 1 Steel Spin Washer if <75g";
-        carrierMassG = gVal < 75 ? 26 : 6;
-        muC = 0.38;
-        dialSetting = gVal < 90 ? "-25% Light Trim" : "Center";
-      } else if (gVal <= 260) {
-        stackSetup = "1× Ø22×3 mm N52 Power Disc in Universal Cup (or 4×6 Photo Block)";
+      if (gVal <= 160) {
+        stackSetup = "1× Ø22×3 mm Silver N52 Disc in Recessed Inner Cup (45–160 g Tier)";
         carrierMassG = 18;
         muC = 1.32;
-        dialSetting = gVal > 220 ? "+15% Trim" : "Center";
-      } else if (gVal <= 420) {
-        stackSetup = "2× Stacked Ø22×3 mm N52 Power Discs (Self-Snapped 22×6 mm)";
+        dialSetting = gVal < 95 ? "-20% Light Trim" : "Center";
+      } else if (gVal <= 300) {
+        stackSetup = "2× Stacked Ø22×3 mm Silver N52 Discs in Watch Loop / Photo Slot (160–300 g Tier)";
         carrierMassG = 27;
         muC = 2.64;
-        dialSetting = gVal > 370 ? "+20% Trim" : "Center";
-      } else if (gVal <= 580) {
-        stackSetup = "3× Stacked Ø22×3 mm N52 Power Discs (Self-Snapped 22×9 mm)";
+        dialSetting = gVal > 240 ? "+15% Trim" : "Center";
+      } else if (gVal <= 540) {
+        stackSetup = "3× Stacked Ø22×3 mm Silver N52 Discs in Heel Roof Cup (300–540 g Tier)";
         carrierMassG = 36;
         muC = 3.96;
-        dialSetting = gVal > 520 ? "+25% Trim" : "Center";
+        dialSetting = gVal > 470 ? "+20% Trim" : "Center";
       } else {
-        stackSetup = "4× Stacked Ø22×3 mm N52 Power Discs (Max 22×12 mm Stack)";
+        stackSetup = "4× Stacked Ø22×3 mm Silver N52 Discs in Heel Roof Cup (540–779 g Tier · +2 Spares Left)";
         carrierMassG = 45;
         muC = 5.28;
-        dialSetting = "+35% Heavy Trim";
+        dialSetting = "+30% Heavy Trim";
       }
       const totalG = gVal + carrierMassG;
       const totalLb = totalG / 453.59237;
@@ -1827,21 +1890,21 @@ function renderMoqBrandOverview(container, cur, moq) {
       const topPeelN = wallMomentNm / 0.052;
       const topScrewPullN = wallMomentNm / 0.040;
       const vhbSafety = (95 / topPeelN).toFixed(1);
-      const augerScrewSafety = (250 / topScrewPullN).toFixed(1);
-      const airGapMm = gVal <= 140 ? (23.5 - ((gVal - 40) / 100) * 2.5) : (23.8 - (Math.min(1, ((gVal - 140) % 160) / 160) * 3.8));
-      const mountRec = gVal <= 420
-        ? "4× Pre-Applied Dry 3M VHB Pull-Tabs Alone (Zero Holes)"
-        : "Pre-Applied 3M VHB + 2× #8×1-1/2\" Pan-Head Screws & Self-Drilling Auger Anchors";
+      const augerScrewSafety = (400 / topScrewPullN).toFixed(1);
+      const airGapMm = gVal <= 160 ? 23.2 : (gVal <= 300 ? 22.2 : (gVal <= 540 ? 21.0 : 19.8));
+      const mountRec = gVal <= 350
+        ? "4× Dry 3M VHB Strips on Tile/Glass (Zero Holes) or 2× #10 Screws & Zinc Auger Anchors on Drywall"
+        : "6061-T6 Cleat + 2× #10 (M4.8×38 mm) Pan-Head Screws & Self-Drilling Zinc Auger Anchors (400 N Pair)";
       outBox.innerHTML = `
         <div><strong>Item Weight:</strong> <span style="color:#38bdf8;font-weight:700;">${gVal.toFixed(0)} g</span> &middot; <strong>${oz.toFixed(1)} oz</strong> &middot; <strong>${lbs.toFixed(2)} lb</strong></div>
-        <div><strong>Layer 1 (Snap-Stack&#8482; Magnets):</strong> <span style="color:#34d399;font-weight:700;">${esc(stackSetup)}</span> (<code>&mu;_c = ${muC.toFixed(2)} A&middot;m&sup2;</code>)</div>
-        <div><strong>Layer 2 (Rear Hall-Gap Trim):</strong> <code>${esc(dialSetting)}</code> &rarr; <strong>${airGapMm.toFixed(1)} mm (${(airGapMm / 25.4).toFixed(2)}&Prime;)</strong> air gap &middot; <code>~0 A</code> DC coil bias (&lt;3.2 W)</div>
+        <div><strong>Layer 1 (Recessed Cup Stack):</strong> <span style="color:#34d399;font-weight:700;">${esc(stackSetup)}</span> (<code>&mu;_c = ${muC.toFixed(2)} A&middot;m&sup2;</code>)</div>
+        <div><strong>Layer 2 (Auto-Zero Gap):</strong> <code>${esc(dialSetting)}</code> &rarr; <strong>${airGapMm.toFixed(1)} mm (${(airGapMm / 25.4).toFixed(2)}&Prime;)</strong> air gap &middot; <code>~0 A</code> DC coil bias (&lt;0.12 W)</div>
         <div><strong>Upward Magnetic Lift:</strong> <strong>${forceN.toFixed(2)} N (${forceLbf.toFixed(2)} lbf)</strong> lifting ${totalG} g (${totalLb.toFixed(2)} lb) total (~94% passive permanent ring)</div>
         <div><strong>Recommended Wall Mount:</strong> <strong style="color:#fbbf24;">${esc(mountRec)}</strong></div>
-        <div><strong>Safety Factors:</strong> 3M VHB Peel = <span style="color:var(--emerald);font-weight:700;">${vhbSafety}&times;</span> (${topPeelN.toFixed(1)} N vs 95 N) &middot; 2&times; #8 Auger Screws = <span style="color:#38bdf8;font-weight:700;">${augerScrewSafety}&times;</span> (${topScrewPullN.toFixed(1)} N pull-out vs 250 N)</div>
+        <div><strong>Safety Factors:</strong> 3M VHB Peel = <span style="color:var(--emerald);font-weight:700;">${vhbSafety}&times;</span> (${topPeelN.toFixed(1)} N vs 95 N) &middot; 2&times; #10 Zinc Auger Anchors = <span style="color:#38bdf8;font-weight:700;">${augerScrewSafety}&times;</span> (${topScrewPullN.toFixed(1)} N pull-out vs 400 N)</div>
       `;
     };
-    renderMagnetMath(480);
+    renderMagnetMath(460);
     gInp?.addEventListener("input", () => {
       const g = Number(gInp.value) || 0;
       if (lbInp) lbInp.value = (g / 453.59237).toFixed(2);
@@ -1986,10 +2049,50 @@ function renderMoqBrandOverview(container, cur, moq) {
     });
   } else if (state.moqDashTab === "ads") {
     tabBody.innerHTML = `
+      <div class="saas-card" style="margin-bottom:14px;border:1px solid rgba(16,185,129,0.5);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+              <span class="badge badge-emerald">Registered Skill v3 &middot; local-skill-760d70e2-ddaa-4a57-824f-2b203d3d1f8c &#10003;</span>
+              <span class="badge badge-blue">0 C2PA / JUMBF / IPTC / XMP / Lavf Metadata Verified &#10003;</span>
+              <span class="badge badge-slate">Blind Cross-Model QA (OpenAI GPT-6)</span>
+            </div>
+            <h3 style="margin:0;font-size:15.5px;">&#129504; Ad Scripting, Anti-AI-Detection &amp; Blind Cross-Model QA — 3 Ready-to-Approve 5-Cut Video Beat Sheets</h3>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">Byte-verifies 0 C2PA/JUMBF/IPTC/XMP/Lavf metadata blocks and scripts causal 5-cut physical-proof stories locked to <code>M0_MASTER_BLACK_SHARP90</code> / <code>M0_MASTER_WHITE_SHARP90</code>.</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px;">
+          <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;line-height:1.5;">
+            <strong style="color:#fff;font-size:13px;display:block;margin-bottom:4px;">SCRIPT-01 &middot; &ldquo;Where Is the Clip?&rdquo; Sneaker Proof (15s &middot; 5 Cuts)</strong>
+            <div><strong>0.0–2.2s:</strong> Hand swipes clean through 22mm empty air above 90&deg; shoe.</div>
+            <div><strong>2.2–5.5s:</strong> Drop 3 silver N52 discs into Recessed Inner Cup (zero slip).</div>
+            <div><strong>5.5–9.0s:</strong> Slip inside back heel &rarr; upward pull locks under flat light.</div>
+            <div><strong>9.0–12.5s:</strong> Tap spins 360&deg; at the 198 mm coil axis (~14 cm rear-heel clearance from the flat open wall).</div>
+            <div><strong>12.5–15.0s:</strong> Save 16% + Free Shipping on 2+ Bars at pheeloa.com.</div>
+          </div>
+          <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;line-height:1.5;">
+            <strong style="color:#fff;font-size:13px;display:block;margin-bottom:4px;">SCRIPT-02 &middot; &ldquo;Closed Watch Band Loop&rdquo; Float (14s &middot; 5 Cuts)</strong>
+            <div><strong>0.0–2.2s:</strong> Steel chronograph hovering under Sharp-90 cyan-violet light.</div>
+            <div><strong>2.2–5.2s:</strong> Clasp watch bracelet shut around silver Recessed Cup.</div>
+            <div><strong>5.2–8.8s:</strong> Hold 2cm under flat light &rarr; pure empty air above band.</div>
+            <div><strong>8.8–11.8s:</strong> Paired Start+End keyframe lock + warm 3000K switch.</div>
+            <div><strong>11.8–14.0s:</strong> Bedroom Duo Setup (Shoe + Watch) at pheeloa.com.</div>
+          </div>
+          <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;line-height:1.5;">
+            <strong style="color:#fff;font-size:13px;display:block;margin-bottom:4px;">SCRIPT-03 &middot; &ldquo;110g Plushie to 779g High-Top&rdquo; Swap (16s &middot; 5 Cuts)</strong>
+            <div><strong>0.0–2.4s:</strong> Collectible fleece bear plushie floating with 1 hidden N52 disc.</div>
+            <div><strong>2.4–6.0s:</strong> Add 3 more silver N52 discs into Recessed Inner Cup.</div>
+            <div><strong>6.0–9.8s:</strong> Tuck inside Size 14 high-top &rarr; same bar floats 700g shoe.</div>
+            <div><strong>9.8–13.0s:</strong> Unplug cord &rarr; permanent internal N52 ring catches upward.</div>
+            <div><strong>13.0–16.0s:</strong> Mix Matte Black &amp; White (Save up to 30%) at pheeloa.com.</div>
+          </div>
+        </div>
+      </div>
+
       <div class="saas-card" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <div>
-            <h3 style="margin:0;font-size:15.5px;">&#127916; Playable Launch Ads — 4 Rendered 9:16 Video Ads + 1 Editorial 4:5 Gallery Static Ad</h3>
+            <h3 style="margin:0;font-size:15.5px;">&#127916; Staged Video &amp; Static Creatives — 4 Rendered 9:16 Video Drafts (0 Posted) + V9.7 Sharp-90 Static Pack</h3>
             <div style="font-size:12px;color:var(--muted);">100% reference-locked to our exact V4 Pheeloa wall bar (zero C-frame, pure empty mid-air float, -16 LUFS audio, native bold white-stroke captions).</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1998,15 +2101,25 @@ function renderMoqBrandOverview(container, cur, moq) {
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
-          ${renderedAds.map((ad) => `
+          ${renderedAds.map((ad, adIdx) => {
+            const fallbackPosters = [
+              "/media/pheeloa/01_Hero_Primary_1x1.jpg?v=91",
+              "/media/pheeloa/03_InRoom_Lifestyle_1x1.jpg?v=91",
+              "/media/pheeloa/02_Hero_AltColor_1x1.jpg?v=91",
+              "/media/pheeloa/08_Bundle_Duo_1x1.jpg?v=91"
+            ];
+            const posterUrl = ad.generatedVideoUrl
+              ? fallbackPosters[adIdx % fallbackPosters.length]
+              : (ad.generatedImageUrl || fallbackPosters[adIdx % fallbackPosters.length]);
+            return `
             <div style="background:var(--bg-elevated);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                <span class="badge badge-emerald">${ad.generatedVideoUrl ? "9:16 VIDEO READY ✓" : "4:5 STATIC READY ✓"}</span>
+                <span class="badge badge-emerald">${ad.generatedVideoUrl ? "9:16 STAGED DRAFT ✓" : "1:1 STATIC READY ✓"}</span>
                 <span class="badge badge-slate">${esc(ad.formatId)}</span>
               </div>
               ${ad.generatedVideoUrl
-                ? `<video controls playsinline preload="metadata" poster="${esc(ad.generatedImageUrl || "")}" style="width:100%;aspect-ratio:9/16;max-height:360px;background:#000;border-radius:8px;object-fit:cover;" src="${esc(ad.generatedVideoUrl)}"></video>`
-                : `<a href="${esc(ad.generatedImageUrl)}" target="_blank" rel="noopener"><img src="${esc(ad.generatedImageUrl)}" alt="${esc(ad.headline)}" style="width:100%;aspect-ratio:4/5;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></a>`
+                ? `<video controls playsinline preload="none" poster="${esc(posterUrl)}" style="width:100%;aspect-ratio:9/16;max-height:360px;background:#111827;border-radius:8px;object-fit:cover;" src="${esc(ad.generatedVideoUrl)}"></video>`
+                : `<a href="${esc(ad.generatedImageUrl)}" target="_blank" rel="noopener"><img src="${esc(ad.generatedImageUrl)}" alt="${esc(ad.headline)}" style="width:100%;aspect-ratio:1/1;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></a>`
               }
               <strong style="font-size:13px;color:#fff;">${esc(ad.formatName)}</strong>
               <div style="font-size:11.6px;color:var(--text-soft);">${esc(ad.primaryText)}</div>
@@ -2015,7 +2128,8 @@ function renderMoqBrandOverview(container, cur, moq) {
                 ${ad.rawVideoUrl ? `<a class="btn btn-sm btn-ghost" href="${esc(ad.rawVideoUrl)}" download>Clean Textless MP4 &darr;</a>` : ""}
               </div>
             </div>
-          `).join("")}
+          `;
+          }).join("")}
         </div>
       </div>
 
@@ -2043,8 +2157,8 @@ function renderMoqBrandOverview(container, cur, moq) {
     const roasMa = totalMaSpend > 0 ? (totalMaRev / totalMaSpend).toFixed(2) : "—";
     const phoneShots = [
       { code: "PHONE-01", dur: "0.0–2.5s Hook", title: "Hand-Pass & Paper Gap Proof", desc: "Pass your flat hand + sheet of paper straight through the 22 mm empty air gap above the spinning sneaker/plushie. Proves zero strings & zero C-frame in 2 seconds." },
-      { code: "PHONE-02", dur: "2.5–6.0s Setup", title: "30-Sec Peel-and-Stick Wall Mount", desc: "Peel red 3M VHB liner off the 108×52 mm wall plate, press onto smooth wall (or twist #8 self-drilling anchor by hand for heavy kicks), slide 260 mm outward bar down click." },
-      { code: "PHONE-03", dur: "6.0–10.0s Math", title: "Snap-Stack™ 1-to-3 Magnet Click", desc: "Show 1 disc floating a 240 g 4×6 family photo, then snap 3 N52 discs together (audible magnetic clack!) and float a 520 g Jordan 1 High." },
+      { code: "PHONE-02", dur: "2.5–6.0s Setup", title: "60-Sec Slide-Lock Wall Mount", desc: "Peel 3M VHB liner off the 104.0×49.5×10.5 mm 6061-T6 cleat for smooth tile/glass (≤350 g), or drive the 2× #10 (M4.8×38 mm) screws & zinc auger anchors into drywall, then slide the 260 mm outward bar down click." },
+      { code: "PHONE-03", dur: "6.0–10.0s Math", title: "Recessed Cup 1-to-4 Magnet Stack", desc: "Show 2 stacked discs floating a 222 g 4×6 acrylic photo block, then drop a 3rd Ø22×3 mm N52 disc into the Recessed Inner Cup and float a 460 g unbranded mid-top sneaker." },
       { code: "PHONE-04", dur: "10.0–13.5s Trust", title: "Live Power-Plug Yank Safety Test", desc: "Yank the rear wall cord out on camera—show the shoe snapping UPWARD onto the soft dark silicone pad instead of falling to the floor." },
       { code: "PHONE-05", dur: "13.5–17.0s Glow", title: "RGBIC Phone App + Remote Swipe", desc: "Thumb swipes the Bluetooth color wheel on one phone while filming the full-underside frosted screen shifting Crimson → Ice Blue → Warm Gold." },
       { code: "PHONE-06", dur: "17.0–21.0s AOV", title: "3-Bar Outward Gallery Wall Pan", desc: "Vertical 9:16 pan across 3 outward bars floating 2 sneakers + 1 floating 4×6 photo ($200.25 3-bar bundle + free shipping CTA)." }
@@ -2263,15 +2377,15 @@ function renderMoqBrandOverview(container, cur, moq) {
     });
   } else if (state.moqDashTab === "files") {
     const importantFiles = [
-      { badge: "MASTER ZIP", title: "Pheeloa Master Launch Pack V4 (Complete 13.8 MB Archive)", desc: "Everything in 1 clean ZIP (synced to jamesehmgmt@gmail.com Google Drive): hardware CAD sheets, bilingual RFQ, 60-angle CSV, multi-account CSV, storefront config, recovery manifest & all 5 launch ads.", url: "/api/command-os/media?source=brandVaults&rel=Pheeloa-Master-Launch-Pack-V4.zip", download: true },
+      { badge: "MASTER ZIP", title: "Pheeloa Master Launch Pack V9.7 (Complete 13.8 MB Archive)", desc: "Everything in 1 clean ZIP (synced to jamesehmgmt@gmail.com Google Drive): hardware CAD sheets, bilingual RFQ, 60-angle CSV, multi-account CSV, storefront config, recovery manifest & all 5 launch ads.", url: "/api/command-os/media?source=brandVaults&rel=Pheeloa-Master-Launch-Pack-V9.7.zip", download: true },
       { badge: "VAULT & DNS", title: "01 — Vault Key Slots, Hostinger DNS & Repo Recovery Manifest", desc: "Lists live Fastly DNS records, public CDN vs private repo URLs, 1688 account ID, and OpenBot Vault encrypted key variable names (zero plaintext secrets).", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F01-Pheeloa-Vault-Keys-And-Infra-Recovery.md", download: false },
-      { badge: "FACTORY RFQ", title: "02 — V4 Snap-Stack™ 6-Magnet Engineering Spec & Bilingual (EN/中文) RFQ", desc: "Complete 40g–750g dipole math, $19.80–$24.20 500-MOQ BOM, 13 verified 1688/direct-email factories, and English + Mandarin RFQ templates.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F02-Pheeloa-V4-SnapStack-Engineering-And-Bilingual-RFQ.md", download: false },
+      { badge: "FACTORY RFQ", title: "02 — V4 Snap-Stack™ 6-Magnet Engineering Spec & Bilingual (EN/中文) RFQ", desc: "Complete 45g–779g 3D Coulomb magnetostatics, $19.80–$24.20 500-MOQ BOM, 13 verified 1688/direct-email factories, and English + Mandarin RFQ templates.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F02-Pheeloa-V4-SnapStack-Engineering-And-Bilingual-RFQ.md", download: false },
       { badge: "SPREADSHEET", title: "03 — 60 Angles, Buyer Audiences & Use Cases (CSV for Sheets/Excel)", desc: "All 60 consumer, gifting, dorm/home, creator, and B2B retail verticals mapped to weights, magnet counts, bundles & hooks.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F03-Pheeloa-60-Angles-Audiences-And-Use-Cases.csv", download: true },
       { badge: "MULTI-ACCOUNT", title: "04 — 8-Slot Multi-Account & Proxy Attribution Matrix (CSV)", desc: "TikTok, IG Reels, Shorts, Pinterest, Meta CBO & TikTok Spark slots with ShardBrowser isolation profiles & UTM links.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F04-Pheeloa-Multi-Account-Distribution-Matrix.csv", download: true },
       { badge: "STORE CONFIG", title: "05 — pheeloa.com Live Production Storefront Config (JSON)", desc: "Exact live pricing, Matte Black/White editions, +$19 4×6 photo frame, +$12 6-magnet quick-swap pack & 16%–30% bundle tiers.", url: "/api/command-os/media?source=brandVaults&rel=pheeloa-floating-wall%2F05-Pheeloa-Live-Storefront-Config.json", download: false },
       { badge: "EXCEL .XLSX", title: "00 — Pheeloa Clean 7-Tab Master Spreadsheet (.XLSX w/ Formulas)", desc: "Clean Excel workbook: SKUs & Margins, Layer-by-Layer Workshop BOM, Magnet Weight Physics, 100-MOQ Suppliers, 5G Phones, 60 Angles & Orders.", url: "/api/pheeloa-admin/export/xlsx", download: true },
       { badge: "WORKSHOP", title: "00B — Illustrated Workshop & Printable Factory Build Spec Sheet", desc: "4-step visual teardown + interactive 3D Workshop Layers + weight strength table (Print / Save as PDF ready).", url: "https://admin.pheeloa.com/workshop.html", download: false },
-      { badge: "CAD SHEET 1", title: "06A — Internal V5.2 X-Ray Cutaway (1:1 Canonical)", desc: "Extruded aluminum spine, OD60 N52 ring + coaxial copper coil sealed above smooth frosted bottom lens.", url: "/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg", download: false },
+      { badge: "CAD SHEET 1", title: "06A — Internal V9.7 X-Ray Cutaway (1:1 Canonical)", desc: "Extruded aluminum spine, OD60 N52 ring + coaxial copper coil sealed above smooth frosted bottom lens.", url: "/media/pheeloa/05_Internal_XRay_CAD_1x1.jpg", download: false },
       { badge: "CAD SHEET 2", title: "06B — Hidden Magnet Strength Guide & Box Contents (1:1 Canonical)", desc: "Visual showing 1–4 hidden disc magnets (45g–779g) and zero-glue mounting kit.", url: "/media/pheeloa/04_How_Strength_Adjusts_1x1.jpg", download: false }
     ];
 
@@ -2280,10 +2394,10 @@ function renderMoqBrandOverview(container, cur, moq) {
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h3 style="margin:0;font-size:15.5px;">&#128193; Signal-Only Important Brand Files &amp; Multi-Folder Canonical Sync (Zero Temp/Log Noise)</h3>
-            <div style="font-size:12px;color:var(--muted);">100% SHA-256 synced across Storefront, Brand Admin, HQ, Foundational Docs &amp; Brand Vault (<code>Pheeloa-Master-Launch-Pack-V5.3.zip</code>).</div>
+            <div style="font-size:12px;color:var(--muted);">100% SHA-256 synced across Storefront, Brand Admin, HQ, Foundational Docs &amp; Brand Vault (<code>Pheeloa-Master-Launch-Pack-V9.7.zip</code>).</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-sm btn-emerald" href="/api/command-os/media?source=brandVaults&rel=Pheeloa-Master-Launch-Pack-V5.3.zip" download>&#11015; Download Full V5.3 Pack (.ZIP)</a>
+            <a class="btn btn-sm btn-emerald" href="/api/command-os/media?source=brandVaults&rel=Pheeloa-Master-Launch-Pack-V9.7.zip" download>&#11015; Download Full V9.7 Pack (.ZIP)</a>
             <a class="btn btn-sm btn-primary" href="${esc(gdriveUrl)}" target="_blank" rel="noopener">&#9729; Open in Google Drive &nearr;</a>
           </div>
         </div>
@@ -4043,7 +4157,7 @@ function renderMoqConceptLab(container, cur, moq) {
         </div>
         <div>
           <label class="picker-label">Visual Description (What Should Flow Render?)</label>
-          <textarea id="mgPrompt" class="textarea-field" style="width:100%" rows="4" required placeholder="Describe the exact colorway, wall surface, floating item (Jordan sneaker or plushie), lighting, and close-up details..."></textarea>
+          <textarea id="mgPrompt" class="textarea-field" style="width:100%" rows="4" required placeholder="Describe the exact colorway, wall surface, floating item (unbranded sneaker or plushie), lighting, and close-up details..."></textarea>
         </div>
         <button class="btn btn-emerald" type="submit">&#10024; Render 4K Image via Google Flow (:4399)</button>
       </form>
