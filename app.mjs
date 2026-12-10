@@ -1689,7 +1689,7 @@ function renderMoqBrandOverview(container, cur, moq) {
           <span class="badge badge-emerald">3D Magnetostatics Verified &middot; 45 g to 779 g &middot; 0.116 W Steady Heat &#10003;</span>
         </div>
         <div style="font-size:12.4px;color:var(--text-soft);margin-bottom:10px;line-height:1.58;">
-          Every dimension, magnet, and gram weight in Pheeloa V9.7 is verified by 3D finite-cylinder Coulomb-magnetostatics and beam mechanics—built with a real <strong>2-piece 6063-T5 aluminum cantilever spine</strong> (<code>I_x = 17,900 mm<sup>4</sup></code>, <code>0.04 mm</code> deflection, <code>4.51&times;</code> yield safety under a 100 N bump) + <strong>6061-T6 aluminum wall cleat</strong> + <strong>2&times; #10 heavy-duty zinc drywall anchors</strong> (<code>400 N</code> pair = <code>5.46&times;</code> static safety). How one bar floats everything from a 45 g PSA slab to a 779 g Size 14 high-top:
+          Every dimension, magnet, and gram weight in Pheeloa V9.7 is verified by 3D finite-cylinder Coulomb-magnetostatics and beam mechanics—built with a real <strong>2-piece 6063-T5 aluminum cantilever spine</strong> (<code>I_x = 17,900 mm<sup>4</sup></code>, <code>0.04 mm</code> deflection, <code>4.51&times;</code> yield safety under a 100 N bump) + <strong>6061-T6 aluminum wall cleat</strong> + <strong>2&times; #10 heavy-duty zinc drywall anchors</strong> (<code>400 N</code> pair = <code>5.46&times;</code> static safety). How one bar floats everything from a 45 g mini collectible to a 779 g Size 14 high-top:
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;font-size:12.2px;color:var(--text-soft);line-height:1.55;">
           <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(52,211,153,0.38);"><strong style="color:#34d399;">1. Unified 1–4 Disc Ladder (6&times; &Oslash;22&times;3 mm N52 Included):</strong> Upper ring is stock <code>&Oslash;60&times;&Oslash;24&times;15 mm N52</code> (<code>267.2 g</code>) + <code>3 mm</code> Q235 steel yoke. Every box ships with 1 Recessed Inner Cup + 6 silver N52 discs: <strong>1 Disc (45–160 g):</strong> plushies (<code>110 g</code>). <strong>2 Discs (160–300 g):</strong> steel watches (<code>175 g</code>) &amp; 4&times;6 acrylic photo blocks (<code>222 g</code>). <strong>3 Discs (300–540 g):</strong> low/mid sneakers (<code>460 g</code>). <strong>4 Discs (540–779 g):</strong> Size 14 high-tops (+2 spare discs left).</div>
@@ -1764,6 +1764,51 @@ function renderMoqBrandOverview(container, cur, moq) {
                 <td style="padding:7px;"><code>110&times;80&times;28 mm</code> &middot; 100 g</td>
                 <td style="padding:7px;">60 pcs &middot; 5.9 kg</td>
                 <td style="padding:7px;"><strong style="color:#fff;">$12.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-PRO-3CUP-18M</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">3-Item Pro Rotation Pack (3&times; Recessed Cups + 18&times; N52 Discs)</strong></td>
+                <td style="padding:7px;"><code>3&times; &Oslash;30&times;16 mm</code> + <code>18&times; &Oslash;22&times;3 mm</code></td>
+                <td style="padding:7px;">199.2 g (7.03 oz)</td>
+                <td style="padding:7px;"><code>165&times;110&times;32 mm</code> &middot; 245 g</td>
+                <td style="padding:7px;">36 pcs &middot; 9.3 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$29.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-PHOTO-5X7</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Double-Sided 5&times;7 Panoramic Acrylic Floating Photo Frame</strong></td>
+                <td style="padding:7px;"><code>178 &times; 127 &times; 24 mm</code> (2&times; Flush N52)</td>
+                <td style="padding:7px;">298 g (0.66 lb)</td>
+                <td style="padding:7px;"><code>215&times;160&times;38 mm</code> &middot; 380 g</td>
+                <td style="padding:7px;">20 pcs &middot; 8.2 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$26.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-SLAB-CASE</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">UV-Clear Magnetic Collector Trading Card Floating Acrylic Frame</strong></td>
+                <td style="padding:7px;"><code>92 &times; 145 &times; 20 mm</code> (2&times; Flush N52)</td>
+                <td style="padding:7px;">215 g (0.47 lb)</td>
+                <td style="padding:7px;"><code>180&times;125&times;36 mm</code> &middot; 275 g</td>
+                <td style="padding:7px;">30 pcs &middot; 8.8 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$22.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-WATCH-CUFF</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Microfiber Velvet Watch &amp; Bracelet Floating Cushion Cuff</strong></td>
+                <td style="padding:7px;"><code>76 &times; 54 &times; 42 mm</code> (Cup + 2&times; N52)</td>
+                <td style="padding:7px;">98 g (3.46 oz)</td>
+                <td style="padding:7px;"><code>105&times;85&times;60 mm</code> &middot; 135 g</td>
+                <td style="padding:7px;">48 pcs &middot; 7.0 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$16.00</strong></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px;"><code>PHL-CORD-HIDE</code></td>
+                <td style="padding:7px;"><strong style="color:#fff;">Paintable Flush Wall Cord-Concealer Raceway Kit (Black + White)</strong></td>
+                <td style="padding:7px;"><code>4&times; 500 &times; 14 &times; 9 mm</code> + 2m 3M</td>
+                <td style="padding:7px;">165 g (5.82 oz)</td>
+                <td style="padding:7px;"><code>520&times;65&times;32 mm</code> &middot; 220 g</td>
+                <td style="padding:7px;">40 pcs &middot; 9.4 kg</td>
+                <td style="padding:7px;"><strong style="color:#fff;">$14.00</strong></td>
               </tr>
               <tr>
                 <td style="padding:7px;"><code>PHL-BDL-2X/3X/4X</code></td>
