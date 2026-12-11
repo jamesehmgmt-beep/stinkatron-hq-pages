@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stinkatron — Brand &amp; Ad Workspace</title>
+  <link rel="stylesheet" href="/styles.css?v=160">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Clean Stripe Left Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="brand-block">
+        <div class="brand-mark">S</div>
+        <div class="brand-copy">
+          <div class="brand-title">Stinkatron</div>
+          <div class="brand-sub">Brands &middot; Videos &middot; Suppliers</div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close Menu">&times;</button>
+      </div>
+
+      <div class="project-picker-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label for="projectSelect" class="picker-label" style="margin:0;">Brand</label>
+          <button id="newBrandSidebarBtn" class="link-mini-btn" type="button">+ New</button>
+        </div>
+        <select id="projectSelect" class="project-select" aria-label="Select active brand"></select>
+        <div id="projectQuickMeta" class="project-quick-meta"></div>
+      </div>
+
+      <nav class="nav-list" id="mainNav">
+        <div class="nav-group-label">Portfolio</div>
+        <button class="nav-item" data-view="portfolio">
+          <span class="nav-text">All Brands</span>
+          <span class="nav-badge" id="navUmbrellasCount">1</span>
+        </button>
+        <button class="nav-item" data-view="personal-crm">
+          <span class="nav-text">Revenue &amp; CRM</span>
+          <span class="nav-badge nav-badge-emerald" id="navGlobalCrmCount">$0</span>
+        </button>
+
+        <div class="nav-group-label" id="activeBrandNavHeading" style="margin-top:12px;">Active Brand</div>
+        <button class="nav-item active" data-view="store-overview">
+          <span class="nav-text">Overview &amp; Videos</span>
+          <span class="nav-badge" id="navCustomModsBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="store-product">
+          <span class="nav-text" id="navProductTabText">Product &amp; Storefront</span>
+          <span class="nav-badge" id="navRenderQaBadge">11</span>
+        </button>
+        <button class="nav-item" data-view="ad-engine">
+          <span class="nav-text">Ad Formats</span>
+          <span class="nav-badge nav-badge-emerald" id="navAdsBadge">24</span>
+        </button>
+        <button class="nav-item" data-view="store-orders-crm">
+          <span class="nav-text">Orders &amp; Suppliers</span>
+          <span class="nav-badge" id="navStoreCrmCount">$0</span>
+        </button>
+        <button class="nav-item" data-view="store-automations">
+          <span class="nav-text">Tasks</span>
+          <span class="nav-badge" id="navTasksCount">0</span>
+        </button>
+
+        <div class="nav-group-label" style="margin-top:12px;">System</div>
+        <button class="nav-item" data-view="skills-library">
+          <span class="nav-text">Playbooks</span>
+          <span class="nav-badge" id="navSkillsCount">53</span>
+        </button>
+        <button class="nav-item" data-view="storage-brain">
+          <span class="nav-text">Backups &amp; Vault</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open Navigation">&#9776;</button>
+          <div id="topbarBreadcrumb" class="breadcrumb-bar"></div>
+        </div>
+
+        <div class="topbar-right">
+          <a class="btn btn-sm" href="/automation.html">Video Studio</a>
+          <a id="topVisitSiteBtn" class="btn btn-sm" href="https://pheeloa.com" target="_blank" rel="noopener">Open Store &nearr;</a>
+          <button id="refreshStateBtn" class="btn btn-sm" type="button" title="Refresh">Refresh</button>
+          <button id="topStartBrandBtn" class="btn btn-primary btn-sm" type="button">+ New Brand</button>
+        </div>
+      </header>
+
+      <main id="viewContainer" class="view-container" tabindex="-1">
+        <div class="loading-state">Loading workspace...</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Details</h2>
+        <button id="modalCloseBtn" class="icon-btn" aria-label="Close Dialog">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="/app.mjs?v=160"></script>
+</body>
+</html>
