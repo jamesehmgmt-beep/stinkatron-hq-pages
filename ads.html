@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pheeloa V9.7 — Sharp-90 Flat-Light Media, 5-Cut Ad Scripts, Creative Asset Vault &amp; Mobile QA Studio</title>
+  <link rel="stylesheet" href="/pheeloa-admin.css?v=7">
+  <style>
+    .ad-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .ad-card {
+      background: #ffffff;
+      border: 1px solid var(--line, #e4e4e7);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .ad-video-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0d1117;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #27272a;
+    }
+    .ad-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ad-meta-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .ad-copy-box {
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: #27272a;
+    }
+    .ad-btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ad-btn-row .phl-btn {
+      flex: 1 1 auto;
+      justify-content: center;
+      font-size: 12.5px;
+      padding: 8px 10px;
+    }
+    .phone-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .phone-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.52;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: #f59e0b;
+    }
+    .status-dot.ok { background: #16a34a; }
+    .pack-8-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .phl-topbar, .phl-topbar-inner, .phl-main, .phl-card, .ad-vault-grid, .ad-card, .ad-copy-box, .ad-btn-row, .phone-preview-grid, .phone-box, .pack-8-grid {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .ad-vault-grid, .phone-preview-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)) !important;
+    }
+    .phl-btn, .ad-copy-box, code {
+      max-width: 100% !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      text-align: center;
+    }
+    @media (max-width: 480px) {
+      .phl-main { padding-left: 10px !important; padding-right: 10px !important; }
+      .phl-card, .ad-card { padding: 11px !important; }
+    }
+  </style>
+</head>
+<body><div style="background:#0f172a;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-family:system-ui,sans-serif;font-size:13.5px;"><span>🎬 <strong>Video QC &amp; Auto-Pilot Studio:</strong> Watch finished 9:16 MP4s, queue 1-line custom briefs, or pick daily Auto-Pilot concepts</span><a href="/automation.html" style="background:#16a34a;color:#fff;padding:6px 13px;border-radius:8px;text-decoration:none;font-weight:700;">Open 3-Box Video Studio →</a></div><div>
+  <header class="phl-topbar">
+    <div class="phl-topbar-inner">
+      <div class="phl-brand">
+        <div class="phl-mark">P</div>
+        <div>
+          <div class="phl-title">Pheeloa Video Ad Vault &amp; Ready-to-Post MP4s <span class="phl-isolation-pill">9:16 Vertical MP4 &middot; Review Before Posting &#10003;</span></div>
+          <div class="phl-sub">admin.pheeloa.com/ads.html &middot; Staged Ad Vault &amp; Mobile Device Preview ($0 Posted / $0 Spent)</div>
+        </div>
+      </div>
+      <div class="phl-actions">
+        <a class="phl-btn" href="/">&larr; Back to Pheeloa Admin</a>
+        <a class="phl-btn" href="https://admin.pheeloa.com/teardown.html" target="_blank" rel="noopener">&#128297; 47-Piece 3D Teardown &nearr;</a>
+        <a class="phl-btn phl-btn-primary" href="https://pheeloa.com" target="_blank" rel="noopener">pheeloa.com &nearr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="phl-main">
+
+    <div class="phl-card" style="border:2px solid #0284c7;background:#f0f9ff;">
+      <div class="phl-kpi-label" style="color:#0369a1;">NEW WAVE-1 RENDERED 9:16 VIDEO ADS &middot; MATTE BLACK + HIGH-TOP SNEAKER (REVIEW BEFORE POSTING &middot; AUTOMATED ROUTINE ACTIVE)</div>
+      <h2 style="margin:4px 0 6px;font-size:19px;color:#0c4a6e;">Wave-1 Flagship High-Top Sneaker 9:16 Video Ads (Option A Viral Remake + Clean Regular Aesthetic)</h2>
+      <p style="margin:0 0 12px;font-size:13px;color:#075985;line-height:1.5;">Rendered on Google Flow (<code>:4399</code>) across the locked peach desk mat, sheer white curtains, heather-grey sleeves, and flush sharp-90 Matte Black Wall Bar. Browse or toggle all <strong>24 Universal + Pheeloa Product-Specific Ad Concepts</strong> on <a href="https://stinkatron.com/?brand=floating-wall-pod&amp;tab=concepts" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;">stinkatron.com Ad Concepts Library &nearr;</a>.</p>
+      <div class="ad-vault-grid">
+        <div class="ad-card" style="border:1.5px solid #0284c7;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="ad-meta-pill">WAVE-1 AD #1 &middot; 1:1 VIRAL HOVER PROOF</span>
+            <code style="font-size:11px;">UNI-VID-1TO1-VIRAL-REMAKE</code>
+          </div>
+          <strong>1:1 Viral Reel Remake + Multi-Cut High-Top Hover Proof (Matte Black &middot; 15s)</strong>
+          <div class="ad-video-wrap">
+            <video controls playsinline preload="metadata" poster="/media/wave1-ads/WAVE1_AD01_POSTER.jpg?v=142" src="/media/wave1-ads/WAVE1_AD01_HIGHTOP_VIRAL_REEL_REMAKE_9x16.mp4?v=142"></video>
+          </div>
+          <div class="ad-copy-box">
+            <strong>5-Cut Causal Progression:</strong> 1) 22mm thin-card pure air-gap proof &rarr; 2) 60s flush right-wall cleat slide-lock &rarr; 3) 3&times; silver N52 discs into compact 30mm cup &rarr; 4) Hidden high-top ankle-collar tuck &rarr; 5) Dark night cyan-violet RGBIC spotlight float.
+          </div>
+          <div class="ad-btn-row">
+            <a class="phl-btn phl-btn-primary" href="/media/wave1-ads/WAVE1_AD01_HIGHTOP_VIRAL_REEL_REMAKE_9x16.mp4" download="PHEELOA_WAVE1_AD01_VIRAL_REMAKE.mp4">&#11015; Download 9:16 MP4</a>
+          </div>
+        </div>
+
+        <div class="ad-card" style="border:1.5px solid #0f766e;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="ad-meta-pill" style="background:#ccfbf1;color:#115e59;">WAVE-1 AD #2 &middot; REGULAR AESTHETIC</span>
+            <code style="font-size:11px;">UNI-VID-CLEAN-AESTHETIC</code>
+          </div>
+          <strong>Clean Regular Bedroom Aesthetic Showcase (Morning Window Light &rarr; Evening Glow &middot; 12s)</strong>
+          <div class="ad-video-wrap">
+            <video controls playsinline preload="metadata" poster="/media/wave1-ads/WAVE1_AD02_POSTER.jpg?v=142" src="/media/wave1-ads/WAVE1_AD02_HIGHTOP_REGULAR_AESTHETIC_9x16.mp4?v=142"></video>
+          </div>
+          <div class="ad-copy-box">
+            <strong>3-Cut Calm Minimalist Aesthetic:</strong> 1) Sunlit sheer-curtain 90&deg;-plumb high-top float above peach desk mat &rarr; 2) Clean 22mm thin-card empty air-gap glide &rarr; 3) Dark night cyan-violet RGBIC bedroom spotlight float.
+          </div>
+          <div class="ad-btn-row">
+            <a class="phl-btn phl-btn-primary" href="/media/wave1-ads/WAVE1_AD02_HIGHTOP_REGULAR_AESTHETIC_9x16.mp4" download="PHEELOA_WAVE1_AD02_CLEAN_AESTHETIC.mp4">&#11015; Download 9:16 MP4</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phl-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="phl-kpi-label">Local Mobile Device Preview &amp; Native Upload Staging ($0 Posted / $0 Spent)</div>
+          <h2 style="margin:4px 0;font-size:19px;">Google Pixel 8 (USB ADB Preview) &amp; iPhone 14 (Safari Save-to-Photos Preview)</h2>
+        </div>
+        <button type="button" id="refreshPhonesBtn" class="phl-btn phl-btn-primary">&#128268; Check Local Mobile Preview</button>
+      </div>
+      <div class="phone-preview-grid">
+        <div class="phone-box">
+          <strong><span id="pixelDot" class="status-dot"></span>Phone 1: Google Pixel 8 (Stock Unrooted USB Control)</strong>
+          <div id="pixelStatusLine" style="margin-top:5px;color:#334155;">Checking PC USB ADB bridge...</div>
+          <ol style="margin:8px 0 0;padding-left:18px;color:#475569;font-size:12.5px;">
+            <li>Use stock Android OS on Pixel 8 for accurate mobile Reels/TikTok safe-zone previewing.</li>
+            <li>On Pixel 8: <strong>Settings &rarr; About phone &rarr; tap Build number 7&times;</strong>, then <strong>Settings &rarr; System &rarr; Developer options &rarr; turn ON USB debugging</strong>.</li>
+            <li>Turn <strong>Wi-Fi OFF</strong> on Pixel 8 (keep <strong>5G SIM</strong> active), plug USB-C into this PC, and tap <strong>Allow</strong> on screen.</li>
+          </ol>
+        </div>
+        <div class="phone-box">
+          <strong><span class="status-dot ok"></span>Phone 2: iPhone 14 (Stock Unrooted 5G Safari Flow)</strong>
+          <div style="margin-top:5px;color:#334155;">Ready right now over 5G Cellular (Wi-Fi OFF):</div>
+          <ol style="margin:8px 0 0;padding-left:18px;color:#475569;font-size:12.5px;">
+            <li>On iPhone 14, swipe Control Center and turn <strong>Wi-Fi OFF</strong> (white/off, 5G ON) and open <code>admin.pheeloa.com/ads.html</code> in Safari.</li>
+            <li>Tap <strong>&#128242; iPhone 14: Save Video + Copy Caption</strong> on any card below &rarr; tap <strong>Save Video</strong> in the iOS sheet (saves a fresh <code>IMG_xxxx.MP4</code> straight to Camera Roll!).</li>
+            <li>Tap <strong>Open TikTok</strong> or <strong>Open IG Reels</strong>, add the copied hook as native in-app text, paste caption, and post.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="phl-card" style="border:1.5px solid #16a34a;background:#f0fdf4;">
+      <div class="phl-kpi-label" style="color:#166534;">Registered OpenBot Skill v3 (local-skill-760d70e2-ddaa-4a57-824f-2b203d3d1f8c) &middot; Clean JFIF & Fast-Start MP4 Container/ ContainerQA / XMP / ContainerQA Metadata Verified</div>
+      <h2 style="margin:4px 0 6px;font-size:19px;color:#14532d;">3 Ready-to-Approve 5-Cut Causal Video Ad Beat Sheets (Multi-Cut Physical Proof &amp; Paired Keyframe Standard)</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#166534;line-height:1.5;">Every image &amp; MP4 is byte-verified for <strong>clean JFIF image and Fast-Start 30fps MP4 containers</strong> and scripted as causal 5-cut physical proof locked to <code>M0_MASTER_BLACK_SHARP90</code> &amp; <code>M0_MASTER_WHITE_SHARP90</code>. Review or approve any 5-cut script below whenever you want to render new video ads:</p>
+      <div class="ad-vault-grid">
+        <div class="ad-card"><strong>SCRIPT-01 &middot; &ldquo;Where Is the Clip?&rdquo; Inside-Heel Sneaker Proof (15s &middot; 5 Cuts)</strong><div class="ad-copy-box">1) 0–2.2s: Hand swipes through 22mm empty air above 90&deg; shoe.<br>2) 2.2–5.5s: Drop 3 silver N52 discs into Recessed Inner Cup.<br>3) 5.5–9.0s: Tuck inside heel &rarr; upward pull locks under flat light.<br>4) 9.0–12.5s: Tap spins 360&deg; at the 198 mm coil axis (~14 cm rear-heel clearance from the flat wall).<br>5) 12.5–15s: Save 16% + Free Shipping on 2+ Bars at pheeloa.com.</div></div>
+        <div class="ad-card"><strong>SCRIPT-02 &middot; &ldquo;Closed Watch Band Loop&rdquo; Dresser Float (14s &middot; 5 Cuts)</strong><div class="ad-copy-box">1) 0–2.2s: Steel watch hovering under Sharp-90 cyan-violet flat light.<br>2) 2.2–5.2s: Clasp watch band shut around 2-disc silver Recessed Cup.<br>3) 5.2–8.8s: Hold 22mm under flat light &rarr; pure empty air above band.<br>4) 8.8–11.8s: Paired Start+End keyframe lock (0 link glitch) + 3000K switch.<br>5) 11.8–14s: Bedroom Duo Setup at pheeloa.com.</div></div>
+        <div class="ad-card"><strong>SCRIPT-03 &middot; &ldquo;110g Plushie to 779g High-Top&rdquo; 1-to-4 Magnet Swap (16s &middot; 5 Cuts)</strong><div class="ad-copy-box">1) 0–2.4s: Collectible fleece bear plushie floating with 1 hidden N52 disc.<br>2) 2.4–6.0s: Add 3 more silver N52 discs into Recessed Cup (4 total).<br>3) 6.0–9.8s: Slip inside Size 14 high-top &rarr; same bar floats 680g shoe.<br>4) 9.8–13.0s: Pass clear sheet straight across the 22mm empty air gap.<br>5) 13.0–16s: Mix Black &amp; White (Save up to 30%) at pheeloa.com.</div></div>
+      </div>
+    </div>
+
+    <div class="phl-card" style="border:2px solid #dc2626;background:#fff5f5;">
+      <div class="phl-kpi-label" style="color:#991b1b;">NEW BATCH-1 CAUSAL 6-CUT VIDEO AD (#8 Unbox ASMR + #7 60-Sec Wall Mount + #6 Lights-Off RGBIC Reveal) &middot; Clean JFIF & Fast-Start MP4 Container/ ContainerQA / ContainerQA</div>
+      <h2 style="margin:4px 0 8px;font-size:18.5px;color:#7f1d1d;">UGC-05 &middot; &ldquo;Unbox &rarr; 60-Sec Cleat &rarr; 3-Disc Cup &rarr; Inside Heel &rarr; Pure-Air Swipe &rarr; Lights-Off RGBIC&rdquo; (15.5s &middot; 9:16)</h2>
+      <div style="display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:18px;align-items:start;">
+        <div class="ad-video-wrap"><video controls playsinline preload="metadata" poster="/media/v5-launch-ads/UGC05_poster.jpg?v=100" src="/media/v5-launch-ads/UGC05_Pheeloa_UnboxASMR_LightsOff_6Cut_9x16.mp4?v=100"></video></div>
+        <div style="display:grid;gap:10px;">
+          <div class="ad-copy-box"><strong>6-Cut Causal Beat Sheet (Peach Desk Mat &middot; Sheer Curtains &middot; Heather-Grey Sleeves &middot; 0 Outside Clips):</strong><br>1) 0.0–2.4s: Fast Unbox ASMR on peach desk mat (straight Matte Black bar, cleat, open silver cup, 6 discs, remote).<br>2) 2.4–4.9s: Slide sharp 90&deg; outward bar flush onto hidden 60-sec wall cleat.<br>3) 4.9–7.4s: Drop 3 silver Ø22mm N52 discs into snug Recessed Inner Magnet Cup.<br>4) 7.4–9.9s: Tuck cup 100% INSIDE sneaker back heel roof (zero clips outside).<br>5) 9.9–12.7s: Daylight 90&deg; vertical float + flat palm swipe across 22mm empty air gap.<br>6) 12.7–15.5s: Room lights turn OFF &rarr; 16M cyan-violet RGBIC neon glow reveal.</div>
+          <div class="ad-btn-row">
+            <a class="phl-btn phl-btn-primary" href="/media/v5-launch-ads/UGC05_Pheeloa_UnboxASMR_LightsOff_6Cut_9x16.mp4" download>&#8681; Download UGC-05 6-Cut MP4</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phl-card">
+      <div class="phl-kpi-label">7&times; V10.0 Sharp-90&deg; Flat-Light 1:1 (1080&times;1080) Paid-Ad Static Creatives &middot; Clean JFIF & Fast-Start MP4 Container/ ContainerQA / ContainerQA Metadata</div>
+      <h2 style="margin:4px 0 8px;font-size:18px;">V10.0 1:1 Static Paid-Ad Pack (Hero, Strength Guide, X-Ray, Box Flatlay + NEW Us-vs-Them, iOS Founder Note &amp; 6-Ways-to-Float Bento)</h2>
+      <div class="ad-vault-grid">
+        <div class="ad-card"><strong style="font-size:13px;">STATIC-05 (NEW) &middot; Pheeloa Wall Bar vs. Clunky C-Frame Stands</strong><img src="/media/v5-launch-ads/STATIC05_PaidSafe_UsVsThem_1x1.jpg?v=100" alt="Us vs Them Static" style="width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;"><a class="phl-btn phl-btn-primary" style="justify-content:center;" href="/media/v5-launch-ads/STATIC05_PaidSafe_UsVsThem_1x1.jpg" download>&#8681; Download 1080&times;1080 JPG</a></div>
+        <div class="ad-card"><strong style="font-size:13px;">STATIC-06 (NEW) &middot; Native iOS Notes App Founder Letter</strong><img src="/media/v5-launch-ads/STATIC06_PaidSafe_FounderNote_1x1.jpg?v=100" alt="Founder Note Static" style="width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;"><a class="phl-btn phl-btn-primary" style="justify-content:center;" href="/media/v5-launch-ads/STATIC06_PaidSafe_FounderNote_1x1.jpg" download>&#8681; Download 1080&times;1080 JPG</a></div>
+        <div class="ad-card"><strong style="font-size:13px;">STATIC-07 (NEW) &middot; 1 Smart Wall Bar &middot; 6 Ways To Float Grid</strong><img src="/media/v5-launch-ads/STATIC07_PaidSafe_6WaysToFloat_Grid_1x1.jpg?v=100" alt="6 Ways to Float Grid" style="width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;"><a class="phl-btn phl-btn-primary" style="justify-content:center;" href="/media/v5-launch-ads/STATIC07_PaidSafe_6WaysToFloat_Grid_1x1.jpg" download>&#8681; Download 1080&times;1080 JPG</a></div>
+        <div class="ad-card"><strong style="font-size:13px;">STATIC-01 &middot; Sharp 90&deg; Outward Bar + 90&deg; Vertical Sneaker</strong><img src="/media/v5-launch-ads/STATIC01_PaidSafe_Hero_1x1.jpg?v=90" alt="1:1 Hero Static" style="width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;"><a class="phl-btn phl-btn-primary" style="justify-content:center;" href="/media/v5-launch-ads/STATIC01_PaidSafe_Hero_1x1.jpg" download>&#8681; Download 1080&times;1080 JPG</a></div>
+        <div class="ad-card"><strong style="font-size:13px;">STATIC-02 &middot; Unified Hidden Recessed Inner Magnet Cup Guide</strong><img src="/media/v5-launch-ads/STATIC02_PaidSafe_HowStrengthWorks_1x1.jpg?v=90" alt="1:1 Strength Chart" style="width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;"><a class="phl-btn phl-btn-primary" style="justify-content:center;" href="/media/v5-launch-ads/STATIC02_PaidSafe_HowStrengthWorks_1x1.jpg" download>&#8681; Download 1080&times;1080 JPG</a></div>
+        <div class="ad-card"><strong style="font-size:13px;">STATIC-03 &middot; Dual X-Ray: Sharp 90&deg; Spine + Hidden Heel Cup</strong><img src="/media/v5-launch-ads/STATIC03_PaidSafe_XRayProof_1x1.jpg?v=90" alt="1:1 X-Ray Proof" style="width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;"><a class="phl-btn phl-btn-primary" style="justify-content:center;" href="/media/v5-launch-ads/STATIC03_PaidSafe_XRayProof_1x1.jpg" download>&#8681; Download 1080&times;1080 JPG</a></div>
+        <div class="ad-card"><strong style="font-size:13px;">STATIC-04 &middot; Complete Box + Sharp 90&deg; Bar, Cup &amp; Remote</strong><img src="/media/v5-launch-ads/STATIC04_PaidSafe_WhatsIncluded_1x1.jpg?v=90" alt="1:1 What's Included" style="width:100%;aspect-ratio:1/1;border-radius:10px;object-fit:cover;"><a class="phl-btn phl-btn-primary" style="justify-content:center;" href="/media/v5-launch-ads/STATIC04_PaidSafe_WhatsIncluded_1x1.jpg" download>&#8681; Download 1080&times;1080 JPG</a></div>
+      </div>
+    </div>
+
+    <div class="phl-card">
+      <div class="phl-kpi-label">Canonical 8-Photo V9.7 Sharp-90&deg; 1:1 (1500&times;1500) Foundational Pack &middot; SHA-256 Identical Across All 8 Folders</div>
+      <h2 style="margin:4px 0 8px;font-size:18px;">Single Source of Truth (Mirrored Across Storefront, Admin, Stinkatron HQ, Brand Vault &amp; Foundational Docs)</h2>
+      <div class="pack-8-grid" id="canonicalPackGrid"></div>
+    </div>
+
+    <details class="phl-card">
+      <summary style="cursor:pointer;font-weight:700;font-size:14.5px;color:#52525b;">Archived V9.7 Single-Clip Video Drafts (Superseded by V9.7 Sharp-90&deg; 5-Cut Beat Sheets Above &mdash; Click to Expand)</summary>
+      <div id="adGrid" class="ad-vault-grid" style="margin-top:12px;"></div>
+    </details>
+  </main>
+
+  <div id="phlToast" class="phl-toast" hidden></div>
+
+  <script type="module">
+    const ADS = [
+      {
+        id: "UGC-01",
+        fileName: "UGC01_Pheeloa_BedroomDresser_ConceptClone_9x16.mp4",
+        title: "Creator Desk 90° Vertical-Down Sneaker Springy Maglev Bounce & 360° Spin",
+        spec: "6.0s · 720×1280 @ 30fps Fast-Start · -16 LUFS · Outward Bar + Hidden Inside-Heel Magnet Cup",
+        badge: "Archived Single-Clip Draft · 0 Posted",
+        mp4: "/media/v5-launch-ads/UGC01_Pheeloa_BedroomDresser_ConceptClone_9x16.mp4",
+        poster: "/media/v5-launch-ads/UGC01_poster.jpg",
+        hook: "How does a sneaker float 90° straight down with NOTHING visible outside?! 👀🧲",
+        midText: "Recessed Inner Magnet Cup tucks inside the heel · 22mm pure empty air",
+        caption: "The magnet sits 100% INSIDE the heel: 1–4 silver N52 discs nest inside a Recessed Inner Magnet Cup so they never slip apart, and upward magnetic pull pins it tight against the inside of the heel—so the whole shoe floats across 22mm of pure empty air with zero clips outside. Save up to 30% at pheeloa.com #sneakerdisplay #floatingdisplay #desksetup #gamingsetup #pheeloa",
+        utm: "https://pheeloa.com/?utm_source=tiktok&utm_medium=phone_5g_ugc&utm_campaign=pheeloa_v80_inside_magnet&utm_content=ugc01_desk_90deg_shoe_bounce"
+      },
+      {
+        id: "UGC-02",
+        fileName: "UGC02_Pheeloa_CreatorDesk_TapSpinAndAirGap_9x16.mp4",
+        title: "Bedroom Dresser Floating Steel Chronograph Watch (Magnet Visible Inside Closed Band)",
+        spec: "6.0s · 720×1280 @ 30fps Fast-Start · -16 LUFS · Silver Magnet Cup Inside Closed Bracelet Loop",
+        badge: "Archived Single-Clip Draft · 0 Posted",
+        mp4: "/media/v5-launch-ads/UGC02_Pheeloa_CreatorDesk_TapSpinAndAirGap_9x16.mp4",
+        poster: "/media/v5-launch-ads/UGC02_poster.jpg",
+        hook: "Wait—it floats wristwatches in mid-air too?! 🤯⌚",
+        midText: "Silver Recessed Inner Cup nestled inside the closed watch bracelet loop · 22mm pure air",
+        caption: "Nestled the silver Recessed Inner Magnet Cup right inside my watch's closed bracelet loop above the walnut dresser—zero external clips, zero stand clutter, just 22mm of pure empty air under the outward light bar. Grab 1 bar ($89) or the 2-bar pair bundle ($149.52 w/ free shipping) at pheeloa.com #watchcollector #watchtok #desksetup #bedroomsetup #pheeloa",
+        utm: "https://pheeloa.com/?utm_source=instagram&utm_medium=phone_5g_ugc&utm_campaign=pheeloa_v80_inside_magnet&utm_content=ugc02_dresser_floating_watch"
+      },
+      {
+        id: "UGC-03",
+        fileName: "UGC03_Pheeloa_TikTokNoStrings_HandSwipeProof_9x16.mp4",
+        title: "Floating Collectible Bear Plushie (1 Hidden Inner N52 Disc) + Springy Bounce",
+        spec: "6.0s · 720×1280 @ 30fps Fast-Start · -16 LUFS · Matte White Outward Bar + Hidden Inner Magnet",
+        badge: "Staged Draft · 0 Posted",
+        mp4: "/media/v5-launch-ads/UGC03_Pheeloa_TikTokNoStrings_HandSwipeProof_9x16.mp4",
+        poster: "/media/v5-launch-ads/UGC03_poster.jpg",
+        hook: "Floating a 110g plushie straight out from the bedroom wall 👀🧸",
+        midText: "1 silver N52 magnet tucked 100% inside the beanie · Zero outside clips",
+        caption: "1 small silver N52 disc tucked completely inside the beanie floats lightweight plushies (45–160g) on a springy invisible magnetic cushion with zero clips visible outside—swap to 4 discs inside a sneaker heel and the same bar floats a 779g high-top. Matte White & Matte Black at pheeloa.com #plushies #roomdecor #collectibles #desksetup #pheeloa",
+        utm: "https://pheeloa.com/?utm_source=tiktok&utm_medium=phone_5g_ugc&utm_campaign=pheeloa_v91_inside_magnet&utm_content=ugc03_plush_bounce"
+      },
+      {
+        id: "UGC-04",
+        fileName: "UGC04_Pheeloa_FullRoomTour_4BeatMontage_9x16.mp4",
+        title: "Floating Hoodie Plushie (100% Hidden Magnet) + 13-Key RGB Remote & 4-Object Cut",
+        spec: "12.0s · 720×1280 @ 30fps Fast-Start · -16 LUFS · Multi-Object Inside-Magnet Montage",
+        badge: "Archived Single-Clip Draft · 0 Posted",
+        mp4: "/media/v5-launch-ads/UGC04_Pheeloa_FullRoomTour_4BeatMontage_9x16.mp4",
+        poster: "/media/v5-launch-ads/UGC04_poster.jpg",
+        hook: "One outward wall bar floats sneakers, watches & plushies with ZERO outside clips 🔥",
+        midText: "13-Key RGB Remote + App · Hidden Recessed Inner Magnet Cup · 45g up to 779g",
+        caption: "From 90° vertical-down sneakers to stainless watches and collectible plushies—the Recessed Inner Magnet Cup tucks inside your item so nothing shows outside except 22mm of pure empty air and 16M RGBIC colors. Save up to 30% + free shipping on 2+ bars at pheeloa.com #roommakeover #collectibles #watchcollector #sneakerhead #pheeloa",
+        utm: "https://pheeloa.com/?utm_source=meta_tiktok&utm_medium=organic_and_paid&utm_campaign=pheeloa_v80_inside_magnet&utm_content=ugc04_multiobject_rgb_montage"
+      }
+    ];
+
+    const CANONICAL_8 = [
+      ["01_Hero_Primary_1x1.jpg", "01 · Outward Black + 90° Shoe"],
+      ["02_Hero_AltColor_1x1.jpg", "02 · Outward White + Bear Plush"],
+      ["03_InRoom_Lifestyle_1x1.jpg", "03 · Watch (Magnet Inside Band)"],
+      ["04_How_Strength_Adjusts_1x1.jpg", "04 · Hidden Recessed Inner Cup"],
+      ["05_Internal_XRay_CAD_1x1.jpg", "05 · Dual X-Ray: Bar + Heel Cup"],
+      ["06_Whats_Included_Flatlay_1x1.jpg", "06 · Box + Recessed Cup & Remote"],
+      ["07_Setup_WallMount_Safety_1x1.jpg", "07 · 60-Sec Outward Cleat Mount"],
+      ["08_Bundle_Duo_1x1.jpg", "08 · Outward Shoe + Plush Duo"]
+    ];
+
+    let apiBase = "";
+    async function resolveApiBase() {
+      if (window.location.port === "4280") return "";
+      try {
+        const r = await fetch(`/tunnel-config.json?t=${Date.now()}`, { cache: "no-store" });
+        if (r.ok) {
+          const j = await r.json();
+          if (j?.apiBase) apiBase = String(j.apiBase).replace(/\/+$/, "");
+        }
+      } catch {}
+      return apiBase;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("phlToast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { el.hidden = true; }, 2800);
+    }
+
+    async function checkPhones() {
+      const line = document.getElementById("pixelStatusLine");
+      const dot = document.getElementById("pixelDot");
+      await resolveApiBase();
+      try {
+        const r = await fetch(`${apiBase}/api/pheeloa-admin/phone-bridge/status`, { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const st = await r.json();
+        const count = st?.pixel8?.connectedCount || 0;
+        if (count > 0) {
+          const d = st.pixel8.devices[0];
+          dot.className = "status-dot ok";
+          line.innerHTML = `<strong>Connected:</strong> ${d.model} (<code>${d.serial}</code>, state=<code>${d.state}</code>, Boot=<code>${d.verifiedBoot || "stock"}</code>, Wi-Fi=${d.wifiEnabled ? "ON — bridge will turn OFF" : "OFF / 5G Ready ✓"})`;
+        } else {
+          dot.className = "status-dot";
+          line.innerHTML = `<strong>ADB v37 + Scrcpy v5 Installed &amp; Listening on PC</strong> — 0 local mobile preview devices connected right now. Follow the 3 steps below to plug in your Pixel 8.`;
+        }
+      } catch {
+        line.innerHTML = `<strong>Static 5G Hub Active</strong> (PC USB bridge offline or unreachable from external cellular; iPhone 14 &amp; Pixel 8 direct 5G download/share below work 24/7).`;
+      }
+    }
+
+    document.getElementById("refreshPhonesBtn").addEventListener("click", checkPhones);
+    checkPhones();
+
+    let fullJsonSpecText = "";
+    fetch(`/media/v5-launch-ads/pheeloa_v70_outward_maglev_ugc_json_prompts.json?v=70`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((txt) => {
+        if (txt) {
+          fullJsonSpecText = txt;
+          const pre = document.getElementById("jsonPromptPreview");
+          if (pre) pre.textContent = txt;
+        }
+      })
+      .catch(() => {});
+
+    const copyJsonBtn = document.getElementById("copyFullJsonPromptsBtn");
+    if (copyJsonBtn) {
+      copyJsonBtn.addEventListener("click", async () => {
+        if (!fullJsonSpecText) return toast("JSON spec still loading...");
+        await navigator.clipboard.writeText(fullJsonSpecText);
+        toast("Copied full pheeloa_v70_outward_maglev_ugc_json_prompts.json!");
+      });
+    }
+
+    const grid = document.getElementById("adGrid");
+    grid.innerHTML = ADS.map((a, idx) => `
+      <article class="ad-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong>${a.id} &middot; ${a.title}</strong>
+          <span class="ad-meta-pill">${a.badge}</span>
+        </div>
+        <div style="font-size:12px;color:#71717a;">${a.spec}</div>
+        <div class="ad-video-wrap">
+          <video controls playsinline preload="none" poster="${a.poster}?v=91" src="${a.mp4}?v=91"></video>
+        </div>
+        <div class="ad-btn-row">
+          <button type="button" class="phl-btn phl-btn-primary" data-idx="${idx}" data-action="iphone-share">&#128242; iPhone 14: Save Video + Copy Caption</button>
+        </div>
+        <div class="ad-btn-row">
+          <button type="button" class="phl-btn phl-btn-accent" data-idx="${idx}" data-action="pixel-stage" data-platform="tiktok">&#9889; Pixel 8 USB &rarr; TikTok</button>
+          <button type="button" class="phl-btn" data-idx="${idx}" data-action="pixel-stage" data-platform="instagram">&#9889; Pixel 8 USB &rarr; IG</button>
+        </div>
+        <div class="ad-btn-row">
+          <a class="phl-btn" href="${a.mp4}" download>&#8681; .MP4</a>
+          <button type="button" class="phl-btn" data-idx="${idx}" data-field="hook">Copy Hook</button>
+          <button type="button" class="phl-btn" data-idx="${idx}" data-field="caption">Copy Caption</button>
+          <button type="button" class="phl-btn" data-idx="${idx}" data-field="utm">UTM</button>
+        </div>
+        <div class="ad-btn-row">
+          <a class="phl-btn" href="snssdk1233://" rel="noopener">Open TikTok App &nearr;</a>
+          <a class="phl-btn" href="instagram://camera" rel="noopener">Open IG Reels &nearr;</a>
+        </div>
+        <div class="ad-copy-box">
+          <div><strong>Native In-App Hook (0&ndash;3s):</strong> ${a.hook}</div>
+          <div style="margin-top:4px;color:#52525b;"><strong>Beat 2 Text:</strong> ${a.midText}</div>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("canonicalPackGrid").innerHTML = CANONICAL_8.map(([file, label]) => `
+      <div class="ad-card" style="padding:10px;">
+        <strong style="font-size:12.2px;">${label}</strong>
+        <img src="/media/pheeloa/${file}?v=70" alt="${label}" style="width:100%;aspect-ratio:1/1;border-radius:8px;object-fit:cover;">
+        <a class="phl-btn" style="justify-content:center;font-size:12px;" href="/media/pheeloa/${file}" download>${file}</a>
+      </div>
+    `).join("");
+
+    grid.querySelectorAll("button[data-field]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const ad = ADS[Number(btn.dataset.idx)];
+        const f = btn.dataset.field;
+        await navigator.clipboard.writeText(ad[f]);
+        toast(`Copied ${ad.id} ${f.toUpperCase()}!`);
+      });
+    });
+
+    grid.querySelectorAll("button[data-action='iphone-share']").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const ad = ADS[Number(btn.dataset.idx)];
+        try { await navigator.clipboard.writeText(`${ad.caption}`); } catch {}
+        toast(`Caption copied! Preparing unique IMG_.MP4 for iPhone Photos...`);
+        try {
+          const resp = await fetch(`${ad.mp4}?t=${Date.now()}`);
+          const blob = await resp.blob();
+          const randNum = Math.floor(1000 + Math.random() * 8999);
+          const file = new File([blob], `IMG_${randNum}.MP4`, { type: "video/mp4" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: ad.hook,
+              text: ad.caption
+            });
+            toast(`Saved IMG_${randNum}.MP4 + Caption copied!`);
+            return;
+          }
+        } catch (e) {
+          if (e?.name === "AbortError") return;
+        }
+        const a = document.createElement("a");
+        a.href = ad.mp4;
+        a.download = `IMG_${Math.floor(1000 + Math.random() * 8999)}.MP4`;
+        a.click();
+        toast(`Downloaded MP4 + Copied Caption!`);
+      });
+    });
+
+    grid.querySelectorAll("button[data-action='pixel-stage']").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const ad = ADS[Number(btn.dataset.idx)];
+        const platform = btn.dataset.platform;
+        await resolveApiBase();
+        toast(`Minting unique PXL_*.mp4 & staging on Pixel 8 (${platform})...`);
+        try {
+          const r = await fetch(`${apiBase}/api/pheeloa-admin/phone-bridge/stage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fileName: ad.fileName, platform })
+          });
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j.error || `HTTP ${r.status}`);
+          try { await navigator.clipboard.writeText(ad.caption); } catch {}
+          toast(`Staged ${j.remotePath} on ${j.device} (Wi-Fi OFF)!`);
+          checkPhones();
+        } catch (err) {
+          toast(`Pixel 8 USB: ${err.message}`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+</div>
