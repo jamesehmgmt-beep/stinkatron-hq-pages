@@ -579,7 +579,7 @@ function renderPortfolioDirectory(container) {
               <div style="display:flex;gap:12px;align-items:center;">
                 <div class="folder-icon-badge">${u.icon}</div>
                 <div>
-                  <div style="font-weight:700;font-size:16.5px;color:#fff;">${esc(u.name)}</div>
+                  <div style="font-weight:700;font-size:16.5px;color:var(--text);">${esc(u.name)}</div>
                   <div style="font-size:12.5px;color:var(--muted);">${esc(u.subtitle)}</div>
                 </div>
               </div>
@@ -600,7 +600,7 @@ function renderPortfolioDirectory(container) {
       }).join("")}
 
       <div class="umbrella-folder-card" style="border-style:dashed;justify-content:center;align-items:flex-start;">
-        <div style="font-weight:700;font-size:16px;color:#fff;">+ Start a New Brand or Product Line</div>
+        <div style="font-weight:700;font-size:16px;color:var(--text);">+ Start a New Brand or Product Line</div>
         <div style="font-size:12.5px;color:var(--muted);">Creates an isolated Website Admin Dashboard with its own ads, tasks, orders/CRM, and optional custom store modules.</div>
         <button class="btn btn-sm btn-emerald" type="button" id="cardStartBrandBtn">+ Start a Brand</button>
       </div>
@@ -832,13 +832,13 @@ function renderPersonalCrm(container) {
             ${visibleStoreRows.map(({ brand: b, sf, fDocs, runsCount }) => `
               <tr style="border-bottom:1px solid rgba(35,48,74,0.6);">
                 <td style="padding:10px 8px;">
-                  <strong style="color:#fff;">${esc(b.brand)}</strong>
+                  <strong style="color:var(--text);">${esc(b.brand)}</strong>
                   ${sf.previewRowsCount > 0 ? `<span class="badge badge-amber" style="margin-left:4px;">Preview</span>` : ""}
                   <div style="font-size:11.5px;color:var(--muted);">${esc(b.title)} &middot; $${b.priceUsd} retail</div>
                 </td>
                 <td style="padding:10px 8px;"><strong>${sf.ordersCount}</strong></td>
-                <td style="padding:10px 8px;font-weight:600;color:#fff;">$${sf.grossRevenueUsd.toFixed(2)}</td>
-                <td style="padding:10px 8px;color:#7dd3fc;">$${sf.adSpendUsd.toFixed(2)}</td>
+                <td style="padding:10px 8px;font-weight:600;color:var(--text);">$${sf.grossRevenueUsd.toFixed(2)}</td>
+                <td style="padding:10px 8px;color:var(--brand);">$${sf.adSpendUsd.toFixed(2)}</td>
                 <td style="padding:10px 8px;color:var(--muted);">$${(sf.cogsUsd + sf.feesShippingUsd).toFixed(2)}</td>
                 <td style="padding:10px 8px;font-weight:700;color:${sf.netProfitUsd > 0 ? "var(--emerald)" : (sf.netProfitUsd < 0 ? "var(--rose)" : "var(--text-soft)")};">
                   $${sf.netProfitUsd.toFixed(2)}
@@ -894,7 +894,7 @@ function renderPersonalCrm(container) {
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
               <div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong style="font-size:15px;color:#fff;">${esc(c.name)}</strong>
+                  <strong style="font-size:15px;color:var(--text);">${esc(c.name)}</strong>
                   <span class="badge badge-blue">${esc(roleLabel(c.roleType))}</span>
                   ${renderStageBadge(c.stage)}
                   <span class="badge badge-slate">${c.brandSlug === "all" ? "All Brands / Personal" : esc(brandBySlug.get(c.brandSlug) || c.brandSlug)}</span>
@@ -902,7 +902,7 @@ function renderPersonalCrm(container) {
                 <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">
                   Channel: <strong>${esc(c.channel)}</strong> ${c.contactInfo ? `&middot; ${esc(c.contactInfo)}` : ""} ${c.valueUsd > 0 ? `&middot; LTV / Deal Value: <strong style="color:var(--emerald);">$${Number(c.valueUsd).toLocaleString()}</strong>` : ""}
                 </div>
-                ${c.nextAction ? `<div style="font-size:12.5px;color:#7dd3fc;margin-top:5px;"><strong>AI Next Step:</strong> ${esc(c.nextAction)}</div>` : ""}
+                ${c.nextAction ? `<div style="font-size:12.5px;color:var(--brand);margin-top:5px;"><strong>AI Next Step:</strong> ${esc(c.nextAction)}</div>` : ""}
                 ${c.notes ? `<div style="font-size:12px;color:var(--text-soft);margin-top:3px;">${esc(c.notes)}</div>` : ""}
               </div>
               <div style="display:flex;gap:6px;align-items:center;">
@@ -1494,7 +1494,7 @@ function renderUniversalChecklistCardHtml(cur, d) {
     <div class="bar-track" style="height:8px;margin-bottom:14px;"><div class="bar-fill" style="width:${pct}%;background:${cl.readyForPaidTraffic ? "#10b981" : "#38bdf8"};"></div></div>
     <div class="clean-grid-2">
       <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:12px;">
-        <strong style="font-size:12.5px;color:#34d399;text-transform:uppercase;letter-spacing:0.05em;">Storefront &amp; Conversion Stack (${builtItems.filter((x) => x.done).length}/${builtItems.length} Built)</strong>
+        <strong style="font-size:12.5px;color:var(--emerald);text-transform:uppercase;letter-spacing:0.05em;">Storefront &amp; Conversion Stack (${builtItems.filter((x) => x.done).length}/${builtItems.length} Built)</strong>
         <div style="display:grid;gap:8px;margin-top:10px;">
           ${builtItems.map((it) => `
             <label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:12.5px;">
@@ -1559,64 +1559,56 @@ function renderMoqBrandOverview(container, cur, moq) {
   const cvrPct = sf.clicks > 0 ? ((sf.ordersCount / sf.clicks) * 100).toFixed(2) : "0.00";
 
   container.innerHTML = `
-    <div class="page-header" style="margin-bottom:14px;">
+    <div class="page-header" style="margin-bottom:16px;">
       <div>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-          <span class="badge badge-emerald">pheeloa.com + admin.pheeloa.com HTTPS &#10003;</span>
-          <span class="badge badge-blue">260 mm Sharp-90 3D CAD + #10 Zinc Auger Spec (400 N) &#10003;</span>
-          <span class="badge badge-emerald">Multi-Phone 5G Video Studio Ready &#10003;</span>
-          <span class="badge ${cl.readyForPaidTraffic ? "badge-emerald" : "badge-amber"}">${cl.doneCount}/${cl.total} Go-Live Gate</span>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+          <span class="badge badge-emerald">Storefront Live</span>
+          <span class="badge ${cl.readyForPaidTraffic ? "badge-emerald" : "badge-neutral"}">${cl.doneCount}/${cl.total} Launch Checks</span>
         </div>
-        <h1 class="page-title">${esc(cur.brand)} — Executive Brand Admin (admin.pheeloa.com)</h1>
-        <p class="page-subtitle" style="max-width:940px;">Storefront: <a href="https://pheeloa.com" target="_blank" rel="noopener" style="color:#34d399;text-decoration:underline;">https://pheeloa.com</a> &middot; Permanent Admin Domain: <a href="https://admin.pheeloa.com/?brand=floating-wall-pod" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">https://admin.pheeloa.com</a> &middot; Sharp-90&deg; outward 260 mm 3D CAD, unified 1–4 disc magnet ladder (45g–779g), #10 self-drilling zinc auger anchors (400 N pair), 100-pc factory RFQ, and mobile preview hub.</p>
+        <h1 class="page-title" style="font-size:22px;font-weight:600;">Pheeloa</h1>
+        <p class="page-subtitle">260 &times; 112 &times; 55 mm Magnetic Floating Wall Bar &middot; 11 Add-Ons &middot; <a href="https://pheeloa.com" target="_blank" rel="noopener" style="color:var(--brand);">pheeloa.com</a> &middot; <a href="https://admin.pheeloa.com" target="_blank" rel="noopener" style="color:var(--brand);">admin.pheeloa.com</a></p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-emerald" href="${esc(liveStoreUrl)}" target="_blank" rel="noopener">&#127760; pheeloa.com &nearr;</a>
-        <a class="btn btn-ghost" href="${esc(gdriveUrl)}" target="_blank" rel="noopener">&#9729; Google Drive Backup &nearr;</a>
-        <button class="btn btn-primary" type="button" data-jump-view="store-orders-crm">&#9889; Drop CSV / Data</button>
+        <a class="btn" href="${esc(gdriveUrl)}" target="_blank" rel="noopener">Drive Backup &nearr;</a>
+        <button class="btn" type="button" data-jump-view="store-orders-crm">Import Data</button>
+        <a class="btn btn-primary" href="${esc(liveStoreUrl)}" target="_blank" rel="noopener">Open Store &nearr;</a>
       </div>
     </div>
 
-    <!-- CLEAN 5-CARD SIGNAL BAR -->
-    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:14px;">
+    <!-- CLEAN 4-CARD METRIC BAR -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px;">
       <div class="kpi-card">
-        <div class="kpi-label">Store Sessions &amp; CVR</div>
+        <div class="kpi-label">Sessions</div>
         <div class="kpi-value">${sf.clicks.toLocaleString()} <span style="font-size:13px;color:var(--muted);font-weight:500;">(${cvrPct}%)</span></div>
-        <div class="kpi-sub">$0 fake traffic &middot; Live tracking ready</div>
+        <div class="kpi-sub">Live analytics connected</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Orders &amp; Revenue</div>
+        <div class="kpi-label">Revenue</div>
         <div class="kpi-value">$${(sf.grossRevenueUsd + totalMaRev).toFixed(2)}</div>
-        <div class="kpi-sub">${sf.ordersCount + totalMaOrders} orders &middot; $149.52 2-bar target AOV</div>
+        <div class="kpi-sub">${sf.ordersCount + totalMaOrders} orders</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Multi-Account Reach (${multiAccts.length} Slots)</div>
-        <div class="kpi-value">${totalMaViews.toLocaleString()} <span style="font-size:13px;color:#38bdf8;">views</span></div>
-        <div class="kpi-sub">${totalMaClicks.toLocaleString()} UTM clicks &middot; 6 ShardBrowser + 2 Paid</div>
+        <div class="kpi-label">100-Unit Factory Cost</div>
+        <div class="kpi-value">$24.50–$31</div>
+        <div class="kpi-sub">3 suppliers confirmed &middot; $19.80 @ 500</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">100-Pc Low-MOQ Pilot</div>
-        <div class="kpi-value" style="color:var(--emerald);">$24.50–$31.00</div>
-        <div class="kpi-sub">100-MOQ EXW ($0 steel mold · $19.80 @ 500)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Staged Ads &amp; Scripts</div>
-        <div class="kpi-value" style="color:#38bdf8;">${renderedAds.length} Staged</div>
-        <div class="kpi-sub">0 posted &middot; 3 new 5-cut scripts ready</div>
+        <div class="kpi-label">Ready Videos</div>
+        <div class="kpi-value">3 Ready</div>
+        <div class="kpi-sub">All &lt;50% AI camera check</div>
       </div>
     </div>
 
-    <!-- ZERO-NOISE 7-TAB EXECUTIVE BAR -->
-    <div class="subtab-bar" style="margin-bottom:14px;">
-      <button class="subtab-btn ${state.moqDashTab === "automation" ? "active" : ""}" type="button" data-moq-tab="automation">&#9889; Live Ad Pipeline &amp; 11 Add-Ons</button>
-      <button class="subtab-btn ${state.moqDashTab === "concepts" ? "active" : ""}" type="button" data-moq-tab="concepts">&#127916; Ad Concepts &amp; Format Library (24)</button>
-      <button class="subtab-btn ${state.moqDashTab === "blueprint" ? "active" : ""}" type="button" data-moq-tab="blueprint">&#129522; 1. Design, Screws &amp; Magnet Math</button>
-      <button class="subtab-btn ${state.moqDashTab === "ads" ? "active" : ""}" type="button" data-moq-tab="ads">&#127916; 2. Staged Ads (${renderedAds.length} Staged)</button>
-      <button class="subtab-btn ${state.moqDashTab === "niches" ? "active" : ""}" type="button" data-moq-tab="niches">&#127757; 3. Angles &amp; Use Cases (${niches.length})</button>
-      <button class="subtab-btn ${state.moqDashTab === "multi" ? "active" : ""}" type="button" data-moq-tab="multi">&#128241; 4. Phone Studio &amp; Multi-Account (${multiAccts.length})</button>
-      <button class="subtab-btn ${state.moqDashTab === "odm" ? "active" : ""}" type="button" data-moq-tab="odm">&#127981; 5. 1688 &amp; Email Factories (${factories.length})</button>
-      <button class="subtab-btn ${state.moqDashTab === "files" ? "active" : ""}" type="button" data-moq-tab="files">&#128193; 6. Important Files &amp; Drive</button>
-      <button class="subtab-btn ${state.moqDashTab === "checklist" ? "active" : ""}" type="button" data-moq-tab="checklist">&#9989; 7. Go-Live &amp; Vault (${cl.doneCount}/${cl.total})</button>
+    <!-- CLEAN STRIPE SUBTABS -->
+    <div class="subtab-bar" style="margin-bottom:16px;gap:6px;">
+      <button class="subtab-btn ${state.moqDashTab === "automation" ? "active" : ""}" type="button" data-moq-tab="automation">Videos &amp; Auto-Pilot</button>
+      <button class="subtab-btn ${state.moqDashTab === "concepts" ? "active" : ""}" type="button" data-moq-tab="concepts">Formats (24)</button>
+      <button class="subtab-btn ${state.moqDashTab === "odm" ? "active" : ""}" type="button" data-moq-tab="odm">Suppliers (${factories.length})</button>
+      <button class="subtab-btn ${state.moqDashTab === "blueprint" ? "active" : ""}" type="button" data-moq-tab="blueprint">Hardware Spec</button>
+      <button class="subtab-btn ${state.moqDashTab === "ads" ? "active" : ""}" type="button" data-moq-tab="ads">Ad Archive (${renderedAds.length})</button>
+      <button class="subtab-btn ${state.moqDashTab === "niches" ? "active" : ""}" type="button" data-moq-tab="niches">Angles (${niches.length})</button>
+      <button class="subtab-btn ${state.moqDashTab === "files" ? "active" : ""}" type="button" data-moq-tab="files">Files</button>
+      <button class="subtab-btn ${state.moqDashTab === "checklist" ? "active" : ""}" type="button" data-moq-tab="checklist">Checklist (${cl.doneCount}/${cl.total})</button>
     </div>
 
     <div id="moqCleanTabBody"></div>
@@ -1627,41 +1619,30 @@ function renderMoqBrandOverview(container, cur, moq) {
   if (state.moqDashTab === "automation") {
     const v13Addons = [{"sku": "PHL-MAXMAG-PRO", "name": "Max-Pull Heavy-Duty N52H Magnet Upgrade Kit", "badge": "Stronger Pull Upgrade · Bar Sold Separately", "price": "$24.00", "shortDesc": "6–8 disc deep stack floats heavy boots & Size-14 high-tops (540–950 g).", "img1": "/media/pheeloa/kit_09_maxmag_heavy_duty_1x1.jpg", "img2": "/media/pheeloa/kit_09b_maxmag_boot_float_1x1.jpg", "url": "https://pheeloa.com/kits/heavy-duty-max-pull-thick-magnet-upgrade-kit/"}, {"sku": "PHL-PHOTO-4X6", "name": "Double-Sided 4×6 Floating Acrylic Photo Block", "badge": "#1 Gifted Add-On · Bar Sold Separately", "price": "$19.00", "shortDesc": "Floats two back-to-back 4×6 family or pet photos rotating 360°.", "img1": "/media/pheeloa/kit_01_photo_frame_1x1.jpg", "img2": "/media/pheeloa-reviews/rev_03_hallway_photo.jpg", "url": "https://pheeloa.com/kits/floating-family-4x6-acrylic-photo-frame/"}, {"sku": "PHL-PHOTO-5X7", "name": "Double-Sided 5×7 Panoramic Floating Photo Frame", "badge": "Large Gallery Format · Bar Sold Separately", "price": "$26.00", "shortDesc": "46% larger 5×7 gallery block with 1 centered flush top N52 magnet.", "img1": "/media/pheeloa/kit_05_photo_5x7_frame_1x1.jpg", "img2": "/media/pheeloa/kit_05b_5x7_floating_inroom_1x1.jpg", "url": "https://pheeloa.com/kits/floating-panoramic-5x7-acrylic-photo-frame/"}, {"sku": "PHL-PRO-3CUP-18M", "name": "3-Item Pro Rotation Pack (3× Cups + 18× Discs)", "badge": "Best-Seller Value Pack · Bar Sold Separately", "price": "$29.00", "shortDesc": "Pre-load 3 sneakers or collectibles for 1-second mid-air swaps.", "img1": "/media/pheeloa/kit_04_pro_3cup_18mag_1x1.jpg", "img2": "/media/pheeloa-reviews/rev_04_snaptube_closeup.jpg", "url": "https://pheeloa.com/kits/pro-3-item-rotation-magnet-cup-18-pack/"}, {"sku": "PHL-SLAB-CASE", "name": "UV-Clear Collector Trading Card Floating Frame", "badge": "TCG & Sports Card Display · Bar Sold Separately", "price": "$22.00", "shortDesc": "Floats 2.5×3.5 in TCG & sports cards spinning 360° under RGBIC light.", "img1": "/media/pheeloa/kit_06_graded_card_slab_1x1.jpg", "img2": "/media/pheeloa/kit_06b_card_floating_rgbic_1x1.jpg", "url": "https://pheeloa.com/kits/floating-collector-trading-card-acrylic-frame/"}, {"sku": "PHL-WATCH-CUFF", "name": "Centered-Top-Magnet Watch Floating Showcase Pod", "badge": "Watch Collector Pod", "price": "$16.00", "shortDesc": "Clear showcase pod + charcoal cushion with 1 centered top magnet (<5 Gauss).", "img1": "/media/pheeloa/kit_07_watch_velvet_cuff_1x1.jpg", "img2": "/media/pheeloa/kit_07b_watch_cuff_floating_1x1.jpg", "url": "https://pheeloa.com/kits/velvet-watch-and-bracelet-floating-cushion-cuff/"}, {"sku": "PHL-CARRIER-KIT", "name": "Extra 2nd-Room 2-Hole Wall Cleat & Cup Kit", "badge": "2nd-Room Mount Kit · Bar Sold Separately", "price": "$24.00", "shortDesc": "Mount a second room wall plate + extra inner cup & 6× N52 discs.", "img1": "/media/pheeloa/kit_02_cleat_mount_pack_1x1.jpg", "img2": "/media/pheeloa-reviews/rev_06_cleat_mount.jpg", "url": "https://pheeloa.com/kits/extra-universal-multi-niche-magnet-carrier-pack/"}, {"sku": "PHL-CORD-HIDE", "name": "Paintable Flush Wall Cord-Concealer Kit", "badge": "Clean-Wall Upgrade · Bar Sold Separately", "price": "$14.00", "shortDesc": "Hides the rear power cord flush against light or dark walls in 30 seconds.", "img1": "/media/pheeloa/kit_08_cord_concealer_1x1.jpg", "img2": "/media/pheeloa/kit_08b_cord_concealer_wall_1x1.jpg", "url": "https://pheeloa.com/kits/paintable-flush-wall-cord-concealer-raceway-kit/"}, {"sku": "PHL-MAGSTACK-6", "name": "Extra Recessed Inner Cup + 6-Magnet Pack", "badge": "Single-Item Quick-Swap · Bar Sold Separately", "price": "$12.00", "shortDesc": "Pre-load one extra sneaker, plushie, or watch for instant swaps.", "img1": "/media/pheeloa/kit_03_magnet_cup_6pack_1x1.jpg", "img2": "/media/pheeloa/step_01_drop_magnets_1x1.jpg", "url": "https://pheeloa.com/kits/extra-6-magnet-snap-stack-quick-swap-pack/"}, {"sku": "PHL-FAITH-PRISM", "name": "3D Crystal-Etched Devotional Nightlight Floating Block", "badge": "Warm 3000K Nightlight", "price": "$24.00", "shortDesc": "3D laser-etched Good Shepherd crystal prism glows under warm 3000K light.", "img1": "/media/pheeloa/kit_11_faith_prism_1x1.jpg", "img2": "/media/pheeloa/kit_11b_faith_prism_floating_1x1.jpg", "url": "https://pheeloa.com/kits/crystal-3d-etched-devotional-floating-nightlight-block/"}, {"sku": "PHL-CUBE-VITRINE", "name": "Crystal-Clear Magnetic Collector Display Cube (Balls & Figurines)", "badge": "Dust-Free Display Cube", "price": "$22.00", "shortDesc": "Dust-proof clear cube floats baseballs, vinyl figures & keepsakes.", "img1": "/media/pheeloa/kit_12_display_cube_1x1.jpg", "img2": "/media/pheeloa/kit_12b_display_cube_floating_1x1.jpg", "url": "https://pheeloa.com/kits/crystal-clear-magnetic-collector-display-vitrine-cube/"}];
     tabBody.innerHTML = `
-      <div class="saas-card" style="margin-bottom:14px;border:1.5px solid rgba(52,211,153,0.42);background:linear-gradient(135deg,rgba(16,185,129,0.09),rgba(14,165,233,0.08));">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <div>
-            <div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#34d399;text-transform:uppercase;">ZERO-NOISE VIDEO AD STUDIO &middot; AUTO-PILOT ON (9:30 AM DAILY)</div>
-            <h3 style="margin:3px 0 0;font-size:16px;">1) Watch &amp; QC Ready 9:16 MP4s &middot; 2) Queue 1-Line Custom Briefs &middot; 3) Pick Auto-Pilot Ad Concepts</h3>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm btn-emerald" type="button" id="jumpToConceptsSubtabBtn">&#127916; Full 24-Concept Library View &rarr;</button>
-            <a class="btn btn-sm btn-primary" href="/automation.html" target="_blank" rel="noopener">Open Fullscreen Video Studio &nearr;</a>
-            <a class="btn btn-sm btn-ghost" href="https://admin.pheeloa.com/ads.html" target="_blank" rel="noopener">Full Ad Vault &nearr;</a>
-          </div>
-        </div>
-        <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.28);background:#090d16;">
-          <iframe src="/automation.html?embed=1&v=142" title="Pheeloa 3-Box Video QC & Auto-Pilot Studio" style="width:100%;height:1180px;border:0;display:block;"></iframe>
-        </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn btn-sm" type="button" id="jumpToConceptsSubtabBtn">Format Library (24)</button>
+        <a class="btn btn-sm btn-primary" href="/automation.html" target="_blank" rel="noopener">Open Fullscreen Studio &nearr;</a>
       </div>
+      <iframe src="/automation.html?embed=1&v=160" title="Pheeloa Video & Auto-Pilot Studio" style="width:100%;height:1780px;border:0;display:block;margin-bottom:16px;background:transparent;"></iframe>
 
       <div class="saas-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <div>
-            <h3 style="margin:0;font-size:15.5px;">&#129522; All 11 Live Magnetic Add-On SKUs (100% Centered-Top-Magnet Physics Verified · Mobile &amp; Desktop)</h3>
-            <div style="font-size:12px;color:var(--muted);">Includes the redesigned Centered-Top-Magnet Watch Showcase Pod, 3D Crystal Devotional Nightlight Prism, and Clear Collector Display Cube.</div>
+            <h3 style="margin:0;font-size:15.5px;font-weight:600;">Add-On Catalog (11 Live SKUs)</h3>
+            <div style="font-size:12.5px;color:var(--muted);">Live on pheeloa.com/kits with centered-top-magnet physics.</div>
           </div>
-          <a class="btn btn-sm btn-emerald" href="https://pheeloa.com/kits/" target="_blank" rel="noopener">Test Live g/lb Weight Slider &nearr;</a>
+          <a class="btn btn-sm" href="https://pheeloa.com/kits/" target="_blank" rel="noopener">View on Store &nearr;</a>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;">
           ${v13Addons.map((k) => `
-            <a href="${esc(k.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;">
+            <a href="${esc(k.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:#f8fafc;border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                 <img src="${esc(k.img1)}?v=140" alt="${esc(k.name)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;">
                 <img src="${esc(k.img2)}?v=140" alt="${esc(k.name)} floating" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;">
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <span class="badge badge-blue" style="font-size:10px;">${esc(k.badge)}</span>
-                <strong style="color:#34d399;font-size:13.5px;">${esc(k.price)}</strong>
+                <strong style="color:var(--emerald);font-size:13.5px;">${esc(k.price)}</strong>
               </div>
               <div style="font-weight:700;font-size:12.8px;line-height:1.3;">${esc(k.name)}</div>
               <div style="font-size:11.5px;color:var(--muted);line-height:1.38;">${esc(k.shortDesc)}</div>
@@ -1747,8 +1728,8 @@ function renderMoqBrandOverview(container, cur, moq) {
           Every dimension, magnet, and gram weight in Pheeloa V9.7 is verified by 3D finite-cylinder Coulomb-magnetostatics and beam mechanics—built with a real <strong>2-piece 6063-T5 aluminum cantilever spine</strong> (<code>I_x = 17,900 mm<sup>4</sup></code>, <code>0.04 mm</code> deflection, <code>4.51&times;</code> yield safety under a 100 N bump) + <strong>6061-T6 aluminum wall cleat</strong> + <strong>2&times; #10 heavy-duty zinc drywall anchors</strong> (<code>400 N</code> pair = <code>5.46&times;</code> static safety). How one bar floats everything from a 45 g mini collectible to a 779 g Size 14 high-top:
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;font-size:12.2px;color:var(--text-soft);line-height:1.55;">
-          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(52,211,153,0.38);"><strong style="color:#34d399;">1. Unified 1–4 Disc Ladder (6&times; &Oslash;22&times;3 mm N52 Included):</strong> Upper ring is stock <code>&Oslash;60&times;&Oslash;24&times;15 mm N52</code> (<code>267.2 g</code>) + <code>3 mm</code> Q235 steel yoke. Every box ships with 1 Recessed Inner Cup + 6 silver N52 discs: <strong>1 Disc (45–160 g):</strong> plushies (<code>110 g</code>). <strong>2 Discs (160–300 g):</strong> steel watches (<code>175 g</code>) &amp; 4&times;6 acrylic photo blocks (<code>222 g</code>). <strong>3 Discs (300–540 g):</strong> low/mid sneakers (<code>460 g</code>). <strong>4 Discs (540–779 g):</strong> Size 14 high-tops (+2 spare discs left).</div>
-          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(56,189,248,0.38);"><strong style="color:#38bdf8;">2. Auto-Zero Current Loop (STM32F030, Zero Manual Guessing):</strong> Instead of making buyers fiddle with a rear dial, the <code>$0.35</code> STM32 MCU reads the dual differential Hall sensors and automatically shifts the equilibrium air gap (<code>16–25 mm</code>) over <code>1.5 s</code> until average DC coil current reaches <code>0.00 A</code>—bridging every exact gram smoothly at <strong>0.116 W</strong> steady heat.</div>
+          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(52,211,153,0.38);"><strong style="color:var(--emerald);">1. Unified 1–4 Disc Ladder (6&times; &Oslash;22&times;3 mm N52 Included):</strong> Upper ring is stock <code>&Oslash;60&times;&Oslash;24&times;15 mm N52</code> (<code>267.2 g</code>) + <code>3 mm</code> Q235 steel yoke. Every box ships with 1 Recessed Inner Cup + 6 silver N52 discs: <strong>1 Disc (45–160 g):</strong> plushies (<code>110 g</code>). <strong>2 Discs (160–300 g):</strong> steel watches (<code>175 g</code>) &amp; 4&times;6 acrylic photo blocks (<code>222 g</code>). <strong>3 Discs (300–540 g):</strong> low/mid sneakers (<code>460 g</code>). <strong>4 Discs (540–779 g):</strong> Size 14 high-tops (+2 spare discs left).</div>
+          <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(56,189,248,0.38);"><strong style="color:var(--brand);">2. Auto-Zero Current Loop (STM32F030, Zero Manual Guessing):</strong> Instead of making buyers fiddle with a rear dial, the <code>$0.35</code> STM32 MCU reads the dual differential Hall sensors and automatically shifts the equilibrium air gap (<code>16–25 mm</code>) over <code>1.5 s</code> until average DC coil current reaches <code>0.00 A</code>—bridging every exact gram smoothly at <strong>0.116 W</strong> steady heat.</div>
           <div style="background:var(--bg-elevated);padding:11px;border-radius:8px;border:1px solid rgba(251,191,36,0.38);"><strong style="color:#fbbf24;">3. True Factory Coaxial AWG24 Solenoid + Flush Bottom Lens:</strong> <code>420</code> turns of <code>AWG 24</code> copper (<code>R = 1.85 &Omega;</code>, <code>47.5 g</code>) wound around an isolated <code>&Oslash;10 mm DT4C</code> soft-iron core inside the N52 ring bore—100% sealed above a solid, hole-free <code>2.4 mm</code> frosted PMMA bottom lens (zero exterior magnet puck).</div>
         </div>
       </div>
@@ -1759,9 +1740,9 @@ function renderMoqBrandOverview(container, cur, moq) {
           <span class="badge badge-emerald">100% Non-Hazmat &middot; 400 N (90 lbf) Pair Pull-Out Rated &#10003;</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:10px;font-size:12.2px;color:var(--text-soft);">
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:#fff;">1. Dry 3M VHB Foam Strips (&le;350 g Tile/Glass):</strong> <code>4&times;</code> genuine dry 3M VHB stretch-release foam strips hold light displays (&le;350 g) on smooth tile, glass, or finished cabinetry with <code>0</code> wall holes &amp; <code>0</code> liquid shipping glue.</div>
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(56,189,248,0.35);"><strong style="color:#38bdf8;">2. Signed V9.7 Screw Spec — #10 &times; 1-1/2&Prime; (M4.8&times;38 mm) Pan-Head 304SS:</strong> Flat-underside <strong>pan/truss head</strong> (<em>never</em> countersunk flat-head screws!) in black 304 stainless steel locking the <code>104.0&times;49.5&times;10.5 mm</code> 6061-T6 aluminum slide-lock cleat flush to drywall or wood studs.</div>
-          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(16,185,129,0.35);"><strong style="color:#34d399;">3. Heavy-Duty Drywall Anchor — #10 Self-Drilling Zinc Auger (400 N Pair):</strong> Spiral-thread metal zinc self-drilling auger anchors (<code>400 N / 90 lbf</code> pair rating = <strong><code>5.46&times;</code> static safety factor</strong>). Installs in 60 seconds with a hand Phillips screwdriver or compact cordless driver—zero plastic push-plugs.</div>
+          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);"><strong style="color:var(--text);">1. Dry 3M VHB Foam Strips (&le;350 g Tile/Glass):</strong> <code>4&times;</code> genuine dry 3M VHB stretch-release foam strips hold light displays (&le;350 g) on smooth tile, glass, or finished cabinetry with <code>0</code> wall holes &amp; <code>0</code> liquid shipping glue.</div>
+          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(56,189,248,0.35);"><strong style="color:var(--brand);">2. Signed V9.7 Screw Spec — #10 &times; 1-1/2&Prime; (M4.8&times;38 mm) Pan-Head 304SS:</strong> Flat-underside <strong>pan/truss head</strong> (<em>never</em> countersunk flat-head screws!) in black 304 stainless steel locking the <code>104.0&times;49.5&times;10.5 mm</code> 6061-T6 aluminum slide-lock cleat flush to drywall or wood studs.</div>
+          <div style="background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid rgba(16,185,129,0.35);"><strong style="color:var(--emerald);">3. Heavy-Duty Drywall Anchor — #10 Self-Drilling Zinc Auger (400 N Pair):</strong> Spiral-thread metal zinc self-drilling auger anchors (<code>400 N / 90 lbf</code> pair rating = <strong><code>5.46&times;</code> static safety factor</strong>). Installs in 60 seconds with a hand Phillips screwdriver or compact cordless driver—zero plastic push-plugs.</div>
         </div>
       </div>
 
@@ -1773,7 +1754,7 @@ function renderMoqBrandOverview(container, cur, moq) {
         <div style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;font-size:12px;color:var(--text-soft);line-height:1.48;">
             <thead>
-              <tr style="border-bottom:1px solid var(--border);text-align:left;color:#fff;">
+              <tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--text);">
                 <th style="padding:7px;">SKU</th>
                 <th style="padding:7px;">Item &amp; Hardware Spec</th>
                 <th style="padding:7px;">Exact Dimensions (mm / in)</th>
@@ -1786,93 +1767,93 @@ function renderMoqBrandOverview(container, cur, moq) {
             <tbody>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-BLK-V3</code><br><code>PHL-WHT-V3</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Pheeloa Wall Bar (Matte Black / Matte White)</strong><br>6063-T5 Spine &middot; Flush Lens <code>235.5&times;105&times;2.4 mm</code> &middot; 13-Key Remote (<code>98.4&times;32.4&times;6.5 mm</code>, 24 g) &middot; 12V 2A UL Adapter (88 g) + 2m USB-C</td>
-                <td style="padding:7px;"><strong style="color:#fff;">260 &times; 112 &times; 55 mm</strong><br>(10.24 &times; 4.41 &times; 2.17 in)<br>198 mm Coil Axis &middot; 22 mm Gap</td>
-                <td style="padding:7px;"><strong style="color:#fff;">1,042 g</strong> (2.30 lb)<br>Floats 45–779 g</td>
-                <td style="padding:7px;"><strong style="color:#fff;">310 &times; 165 &times; 105 mm</strong><br>(12.20 &times; 6.50 &times; 4.13 in)<br><strong style="color:#34d399;">1,480 g (3.26 lb)</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Pheeloa Wall Bar (Matte Black / Matte White)</strong><br>6063-T5 Spine &middot; Flush Lens <code>235.5&times;105&times;2.4 mm</code> &middot; 13-Key Remote (<code>98.4&times;32.4&times;6.5 mm</code>, 24 g) &middot; 12V 2A UL Adapter (88 g) + 2m USB-C</td>
+                <td style="padding:7px;"><strong style="color:var(--text);">260 &times; 112 &times; 55 mm</strong><br>(10.24 &times; 4.41 &times; 2.17 in)<br>198 mm Coil Axis &middot; 22 mm Gap</td>
+                <td style="padding:7px;"><strong style="color:var(--text);">1,042 g</strong> (2.30 lb)<br>Floats 45–779 g</td>
+                <td style="padding:7px;"><strong style="color:var(--text);">310 &times; 165 &times; 105 mm</strong><br>(12.20 &times; 6.50 &times; 4.13 in)<br><strong style="color:var(--emerald);">1,480 g (3.26 lb)</strong></td>
                 <td style="padding:7px;">8 Units/Case<br><code>645&times;350&times;235 mm</code><br>12.6 kg &middot; HS 8505.11.0070</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$89.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$89.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-PHOTO-4X6</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Double-Sided 4&times;6 Acrylic Photo Block</strong> (PMMA + 2&times; &Oslash;22&times;3 mm N52)</td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Double-Sided 4&times;6 Acrylic Photo Block</strong> (PMMA + 2&times; &Oslash;22&times;3 mm N52)</td>
                 <td style="padding:7px;"><code>152 &times; 102 &times; 24 mm</code> (6.0&times;4.0&times;0.94 in)</td>
                 <td style="padding:7px;">222 g (0.49 lb)</td>
                 <td style="padding:7px;"><code>185&times;135&times;38 mm</code> &middot; 295 g</td>
                 <td style="padding:7px;">24 pcs &middot; 7.6 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$19.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$19.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-CARRIER-KIT</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Extra 6061-T6 Cleat + 8&times; 3M VHB + 2&times; #10 Zinc Anchors + Cup &amp; 6&times; N52</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Extra 6061-T6 Cleat + 8&times; 3M VHB + 2&times; #10 Zinc Anchors + Cup &amp; 6&times; N52</strong></td>
                 <td style="padding:7px;">Cleat: <code>104 &times; 49.5 &times; 10.5 mm</code> (52 g)</td>
                 <td style="padding:7px;">148.4 g (0.33 lb)</td>
                 <td style="padding:7px;"><code>145&times;95&times;35 mm</code> &middot; 190 g</td>
                 <td style="padding:7px;">40 pcs &middot; 8.1 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$24.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$24.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-MAGSTACK-6</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Extra Recessed Inner Cup + 6&times; &Oslash;22&times;3 mm N52 Pack</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Extra Recessed Inner Cup + 6&times; &Oslash;22&times;3 mm N52 Pack</strong></td>
                 <td style="padding:7px;">Cup: <code>&Oslash;30 &times; 16 mm</code> (ID 22.5 mm)</td>
                 <td style="padding:7px;">66.4 g (2.34 oz)</td>
                 <td style="padding:7px;"><code>110&times;80&times;28 mm</code> &middot; 100 g</td>
                 <td style="padding:7px;">60 pcs &middot; 5.9 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$12.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$12.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-PRO-3CUP-18M</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">3-Item Pro Rotation Pack (3&times; Recessed Cups + 18&times; N52 Discs)</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">3-Item Pro Rotation Pack (3&times; Recessed Cups + 18&times; N52 Discs)</strong></td>
                 <td style="padding:7px;"><code>3&times; &Oslash;30&times;16 mm</code> + <code>18&times; &Oslash;22&times;3 mm</code></td>
                 <td style="padding:7px;">199.2 g (7.03 oz)</td>
                 <td style="padding:7px;"><code>165&times;110&times;32 mm</code> &middot; 245 g</td>
                 <td style="padding:7px;">36 pcs &middot; 9.3 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$29.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$29.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-PHOTO-5X7</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Double-Sided 5&times;7 Panoramic Acrylic Floating Photo Frame</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Double-Sided 5&times;7 Panoramic Acrylic Floating Photo Frame</strong></td>
                 <td style="padding:7px;"><code>178 &times; 127 &times; 24 mm</code> (2&times; Flush N52)</td>
                 <td style="padding:7px;">298 g (0.66 lb)</td>
                 <td style="padding:7px;"><code>215&times;160&times;38 mm</code> &middot; 380 g</td>
                 <td style="padding:7px;">20 pcs &middot; 8.2 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$26.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$26.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-SLAB-CASE</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">UV-Clear Magnetic Collector Trading Card Floating Acrylic Frame</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">UV-Clear Magnetic Collector Trading Card Floating Acrylic Frame</strong></td>
                 <td style="padding:7px;"><code>92 &times; 145 &times; 20 mm</code> (2&times; Flush N52)</td>
                 <td style="padding:7px;">215 g (0.47 lb)</td>
                 <td style="padding:7px;"><code>180&times;125&times;36 mm</code> &middot; 275 g</td>
                 <td style="padding:7px;">30 pcs &middot; 8.8 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$22.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$22.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-WATCH-CUFF</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Microfiber Velvet Watch &amp; Bracelet Floating Cushion Cuff</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Microfiber Velvet Watch &amp; Bracelet Floating Cushion Cuff</strong></td>
                 <td style="padding:7px;"><code>76 &times; 54 &times; 42 mm</code> (Cup + 2&times; N52)</td>
                 <td style="padding:7px;">98 g (3.46 oz)</td>
                 <td style="padding:7px;"><code>105&times;85&times;60 mm</code> &middot; 135 g</td>
                 <td style="padding:7px;">48 pcs &middot; 7.0 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$16.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$16.00</strong></td>
               </tr>
               <tr style="border-bottom:1px solid var(--border);">
                 <td style="padding:7px;"><code>PHL-CORD-HIDE</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Paintable Flush Wall Cord-Concealer Raceway Kit (Black + White)</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Paintable Flush Wall Cord-Concealer Raceway Kit (Black + White)</strong></td>
                 <td style="padding:7px;"><code>4&times; 500 &times; 14 &times; 9 mm</code> + 2m 3M</td>
                 <td style="padding:7px;">165 g (5.82 oz)</td>
                 <td style="padding:7px;"><code>520&times;65&times;32 mm</code> &middot; 220 g</td>
                 <td style="padding:7px;">40 pcs &middot; 9.4 kg</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$14.00</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$14.00</strong></td>
               </tr>
               <tr>
                 <td style="padding:7px;"><code>PHL-BDL-2X/3X/4X</code></td>
-                <td style="padding:7px;"><strong style="color:#fff;">Mix &amp; Match 2 / 3 / 4-Bar Bundles</strong> (16% / 25% / 30% Off + Free Shipping)</td>
+                <td style="padding:7px;"><strong style="color:var(--text);">Mix &amp; Match 2 / 3 / 4-Bar Bundles</strong> (16% / 25% / 30% Off + Free Shipping)</td>
                 <td style="padding:7px;">2&times; / 3&times; / 4&times; Retail Boxes</td>
                 <td style="padding:7px;">2.08 / 3.13 / 4.17 kg</td>
                 <td style="padding:7px;">2.96 / 4.44 / 5.92 kg</td>
                 <td style="padding:7px;">3PL Overbox</td>
-                <td style="padding:7px;"><strong style="color:#fff;">$149.52–$249.20</strong></td>
+                <td style="padding:7px;"><strong style="color:var(--text);">$149.52–$249.20</strong></td>
               </tr>
             </tbody>
           </table>
@@ -1892,7 +1873,7 @@ function renderMoqBrandOverview(container, cur, moq) {
             <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;overflow:hidden;">
               <a href="${esc(ph.src)}" target="_blank" rel="noopener"><img src="${esc(ph.src)}" alt="${esc(ph.title)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#111827;" /></a>
               <div style="padding:10px;">
-                <strong style="font-size:12.8px;color:#fff;display:block;">${esc(ph.title)}</strong>
+                <strong style="font-size:12.8px;color:var(--text);display:block;">${esc(ph.title)}</strong>
                 <div style="font-size:11.5px;color:var(--text-soft);margin-top:3px;">${esc(ph.sub)}</div>
               </div>
             </div>
@@ -1940,7 +1921,7 @@ function renderMoqBrandOverview(container, cur, moq) {
               <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>2 Stacked Discs</strong> (22×6 mm)</td><td>160–300 g</td><td>0.35–0.66 lb (5.6–10.6 oz)</td><td>2.64 A·m²</td></tr>
               <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>3 Stacked Discs</strong> (22×9 mm)</td><td>300–540 g</td><td>0.66–1.19 lb (10.6–19.0 oz)</td><td>3.96 A·m²</td></tr>
               <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>4 Stacked Discs</strong> (22×12 mm)</td><td>540–779 g</td><td>1.19–1.72 lb (19.0–27.5 oz)</td><td>5.28 A·m²</td></tr>
-              <tr><td style="padding:7px 6px;color:#34d399;"><strong>+2 Bonus Spare N52 Discs (6 Total)</strong></td><td colspan="3" style="color:var(--text-soft);">Pre-load a 2nd item for 1s swaps (+$12 Extra Cup + 6-Pack upsell = 93% margin)</td></tr>
+              <tr><td style="padding:7px 6px;color:var(--emerald);"><strong>+2 Bonus Spare N52 Discs (6 Total)</strong></td><td colspan="3" style="color:var(--text-soft);">Pre-load a 2nd item for 1s swaps (+$12 Extra Cup + 6-Pack upsell = 93% margin)</td></tr>
             </tbody>
           </table>
           <div style="font-size:12px;color:var(--text-soft);background:var(--bg-elevated);padding:10px;border-radius:8px;border:1px solid var(--border);">
@@ -1996,12 +1977,12 @@ function renderMoqBrandOverview(container, cur, moq) {
         ? "4× Dry 3M VHB Strips on Tile/Glass (Zero Holes) or 2× #10 Screws & Zinc Auger Anchors on Drywall"
         : "6061-T6 Cleat + 2× #10 (M4.8×38 mm) Pan-Head Screws & Self-Drilling Zinc Auger Anchors (400 N Pair)";
       outBox.innerHTML = `
-        <div><strong>Item Weight:</strong> <span style="color:#38bdf8;font-weight:700;">${gVal.toFixed(0)} g</span> &middot; <strong>${oz.toFixed(1)} oz</strong> &middot; <strong>${lbs.toFixed(2)} lb</strong></div>
-        <div><strong>Layer 1 (Recessed Cup Stack):</strong> <span style="color:#34d399;font-weight:700;">${esc(stackSetup)}</span> (<code>&mu;_c = ${muC.toFixed(2)} A&middot;m&sup2;</code>)</div>
+        <div><strong>Item Weight:</strong> <span style="color:var(--brand);font-weight:700;">${gVal.toFixed(0)} g</span> &middot; <strong>${oz.toFixed(1)} oz</strong> &middot; <strong>${lbs.toFixed(2)} lb</strong></div>
+        <div><strong>Layer 1 (Recessed Cup Stack):</strong> <span style="color:var(--emerald);font-weight:700;">${esc(stackSetup)}</span> (<code>&mu;_c = ${muC.toFixed(2)} A&middot;m&sup2;</code>)</div>
         <div><strong>Layer 2 (Auto-Zero Gap):</strong> <code>${esc(dialSetting)}</code> &rarr; <strong>${airGapMm.toFixed(1)} mm (${(airGapMm / 25.4).toFixed(2)}&Prime;)</strong> air gap &middot; <code>~0 A</code> DC coil bias (&lt;0.12 W)</div>
         <div><strong>Upward Magnetic Lift:</strong> <strong>${forceN.toFixed(2)} N (${forceLbf.toFixed(2)} lbf)</strong> lifting ${totalG} g (${totalLb.toFixed(2)} lb) total (~94% passive permanent ring)</div>
         <div><strong>Recommended Wall Mount:</strong> <strong style="color:#fbbf24;">${esc(mountRec)}</strong></div>
-        <div><strong>Safety Factors:</strong> 3M VHB Peel = <span style="color:var(--emerald);font-weight:700;">${vhbSafety}&times;</span> (${topPeelN.toFixed(1)} N vs 95 N) &middot; 2&times; #10 Zinc Auger Anchors = <span style="color:#38bdf8;font-weight:700;">${augerScrewSafety}&times;</span> (${topScrewPullN.toFixed(1)} N pull-out vs 400 N)</div>
+        <div><strong>Safety Factors:</strong> 3M VHB Peel = <span style="color:var(--emerald);font-weight:700;">${vhbSafety}&times;</span> (${topPeelN.toFixed(1)} N vs 95 N) &middot; 2&times; #10 Zinc Auger Anchors = <span style="color:var(--brand);font-weight:700;">${augerScrewSafety}&times;</span> (${topScrewPullN.toFixed(1)} N pull-out vs 400 N)</div>
       `;
     };
     renderMagnetMath(460);
@@ -2040,21 +2021,21 @@ function renderMoqBrandOverview(container, cur, moq) {
         </div>
         <div class="kpi-grid" style="margin-bottom:12px;">
           <div class="kpi-card"><div class="kpi-label">100-MOQ Pilot EXW</div><div class="kpi-value" style="color:var(--emerald);">$24.50–$31.00</div><div class="kpi-sub">50 Black + 50 White ($0 steel mold)</div></div>
-          <div class="kpi-card"><div class="kpi-label">100-MOQ Total Outlay</div><div class="kpi-value" style="color:#38bdf8;">~$3.0k–$3.8k</div><div class="kpi-sub">100 units landed US/CA Sea DDP</div></div>
+          <div class="kpi-card"><div class="kpi-label">100-MOQ Total Outlay</div><div class="kpi-value" style="color:var(--brand);">~$3.0k–$3.8k</div><div class="kpi-sub">100 units landed US/CA Sea DDP</div></div>
           <div class="kpi-card"><div class="kpi-label">500-MOQ Scale EXW</div><div class="kpi-value">$19.80–$24.20</div><div class="kpi-sub">Only open mold AFTER 100 sell out</div></div>
           <div class="kpi-card"><div class="kpi-label">50–100 Pc Add-On BOMs</div><div class="kpi-value">$0.85 / $1.25</div><div class="kpi-sub">6-Magnet Pouch / Laser 4×6 Frame ($0 mold)</div></div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:14px;">
           <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="font-size:13px;color:#34d399;">Unsent 1688.com Chat Draft (中文 &middot; 100套试产 + 预贴干式3M无液体胶)</strong>
+              <strong style="font-size:13px;color:var(--emerald);">Unsent 1688.com Chat Draft (中文 &middot; 100套试产 + 预贴干式3M无液体胶)</strong>
               <span class="badge badge-amber">UNSENT &middot; FOR REVIEW</span>
             </div>
             <pre style="white-space:pre-wrap;font-size:11.6px;line-height:1.55;color:var(--text-soft);margin:0;max-height:300px;overflow-y:auto;font-family:inherit;">${esc(zhRfq)}</pre>
           </div>
           <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="font-size:13px;color:#38bdf8;">Unsent Direct Export Email Draft (English &middot; 100-Pc Pilot + Outward 260mm)</strong>
+              <strong style="font-size:13px;color:var(--brand);">Unsent Direct Export Email Draft (English &middot; 100-Pc Pilot + Outward 260mm)</strong>
               <span class="badge badge-amber">UNSENT &middot; FOR REVIEW</span>
             </div>
             <pre style="white-space:pre-wrap;font-size:11.6px;line-height:1.55;color:var(--text-soft);margin:0;max-height:300px;overflow-y:auto;font-family:inherit;">${esc(enRfq)}</pre>
@@ -2071,10 +2052,10 @@ function renderMoqBrandOverview(container, cur, moq) {
               ${factories.map((f) => `
                 <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
                   <td style="padding:8px;"><strong>#${f.rank} ${esc(f.name)}</strong>${f.direct_email ? `<div style="margin-top:3px;font-size:11.5px;color:#fbbf24;">&#9993; <strong>${esc(f.direct_email)}</strong>${f.whatsapp_phone ? ` &middot; ${esc(f.whatsapp_phone)}` : ""}</div>` : ""}</td>
-                  <td style="padding:8px;color:var(--text-soft);">${esc(f.location)}<br>${String(f.url || "").startsWith("http") && !String(f.url).includes(" ") ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" style="color:#38bdf8;font-size:11.5px;text-decoration:underline;">Open Listing &nearr;</a>` : `<span style="color:var(--muted);font-size:11.5px;">${esc(f.url)}</span>`}</td>
+                  <td style="padding:8px;color:var(--text-soft);">${esc(f.location)}<br>${String(f.url || "").startsWith("http") && !String(f.url).includes(" ") ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" style="color:var(--brand);font-size:11.5px;text-decoration:underline;">Open Listing &nearr;</a>` : `<span style="color:var(--muted);font-size:11.5px;">${esc(f.url)}</span>`}</td>
                   <td style="padding:8px;color:var(--text-soft);">${f.live_1688_rmb_price ? `<span class="badge badge-emerald" style="margin-bottom:3px;display:inline-block;">${esc(f.live_1688_rmb_price)}</span><br>` : ""}${esc(f.capabilities)}</td>
                   <td style="padding:8px;"><span class="badge badge-blue">${esc(f.typical_moq_custom_odm)}</span></td>
-                  <td style="padding:8px;color:#34d399;">${esc(f.fit_notes)}</td>
+                  <td style="padding:8px;color:var(--emerald);">${esc(f.fit_notes)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -2120,7 +2101,7 @@ function renderMoqBrandOverview(container, cur, moq) {
           ${filteredNiches.map((n) => `
             <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:12px;">
               <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-                <strong style="font-size:13.3px;color:#fff;">${esc(n.niche)}</strong>
+                <strong style="font-size:13.3px;color:var(--text);">${esc(n.niche)}</strong>
                 <span class="badge badge-blue" style="white-space:nowrap;">${esc(n.weightRange)}</span>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">
@@ -2128,8 +2109,8 @@ function renderMoqBrandOverview(container, cur, moq) {
                 <span class="badge badge-emerald">${esc(n.carrierUsed)}</span>
                 ${n.bundleFit ? `<span class="badge badge-amber">${esc(n.bundleFit)}</span>` : ""}
               </div>
-              <div style="font-size:11.8px;color:#34d399;margin-top:6px;"><strong>Audience:</strong> ${esc(n.audience)}</div>
-              ${n.hookLine ? `<div style="font-size:12px;color:#38bdf8;margin-top:3px;"><strong>Hook:</strong> &ldquo;${esc(n.hookLine)}&rdquo;</div>` : ""}
+              <div style="font-size:11.8px;color:var(--emerald);margin-top:6px;"><strong>Audience:</strong> ${esc(n.audience)}</div>
+              ${n.hookLine ? `<div style="font-size:12px;color:var(--brand);margin-top:3px;"><strong>Hook:</strong> &ldquo;${esc(n.hookLine)}&rdquo;</div>` : ""}
               <div style="font-size:11.8px;color:var(--text-soft);margin-top:3px;">${esc(n.whyItPrints)}</div>
             </div>
           `).join("")}
@@ -2163,7 +2144,7 @@ function renderMoqBrandOverview(container, cur, moq) {
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px;">
           <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;line-height:1.5;">
-            <strong style="color:#fff;font-size:13px;display:block;margin-bottom:4px;">SCRIPT-01 &middot; &ldquo;Where Is the Clip?&rdquo; Sneaker Proof (15s &middot; 5 Cuts)</strong>
+            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px;">SCRIPT-01 &middot; &ldquo;Where Is the Clip?&rdquo; Sneaker Proof (15s &middot; 5 Cuts)</strong>
             <div><strong>0.0–2.2s:</strong> Hand swipes clean through 22mm empty air above 90&deg; shoe.</div>
             <div><strong>2.2–5.5s:</strong> Drop 3 silver N52 discs into Recessed Inner Cup (zero slip).</div>
             <div><strong>5.5–9.0s:</strong> Slip inside back heel &rarr; upward pull locks under flat light.</div>
@@ -2171,7 +2152,7 @@ function renderMoqBrandOverview(container, cur, moq) {
             <div><strong>12.5–15.0s:</strong> Save 16% + Free Shipping on 2+ Bars at pheeloa.com.</div>
           </div>
           <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;line-height:1.5;">
-            <strong style="color:#fff;font-size:13px;display:block;margin-bottom:4px;">SCRIPT-02 &middot; &ldquo;Closed Watch Band Loop&rdquo; Float (14s &middot; 5 Cuts)</strong>
+            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px;">SCRIPT-02 &middot; &ldquo;Closed Watch Band Loop&rdquo; Float (14s &middot; 5 Cuts)</strong>
             <div><strong>0.0–2.2s:</strong> Steel chronograph hovering under Sharp-90 cyan-violet light.</div>
             <div><strong>2.2–5.2s:</strong> Clasp watch bracelet shut around silver Recessed Cup.</div>
             <div><strong>5.2–8.8s:</strong> Hold 2cm under flat light &rarr; pure empty air above band.</div>
@@ -2179,7 +2160,7 @@ function renderMoqBrandOverview(container, cur, moq) {
             <div><strong>11.8–14.0s:</strong> Bedroom Duo Setup (Shoe + Watch) at pheeloa.com.</div>
           </div>
           <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;line-height:1.5;">
-            <strong style="color:#fff;font-size:13px;display:block;margin-bottom:4px;">SCRIPT-03 &middot; &ldquo;110g Plushie to 779g High-Top&rdquo; Swap (16s &middot; 5 Cuts)</strong>
+            <strong style="color:var(--text);font-size:13px;display:block;margin-bottom:4px;">SCRIPT-03 &middot; &ldquo;110g Plushie to 779g High-Top&rdquo; Swap (16s &middot; 5 Cuts)</strong>
             <div><strong>0.0–2.4s:</strong> Collectible fleece bear plushie floating with 1 hidden N52 disc.</div>
             <div><strong>2.4–6.0s:</strong> Add 3 more silver N52 discs into Recessed Inner Cup.</div>
             <div><strong>6.0–9.8s:</strong> Tuck inside Size 14 high-top &rarr; same bar floats 700g shoe.</div>
@@ -2221,7 +2202,7 @@ function renderMoqBrandOverview(container, cur, moq) {
                 ? `<video controls playsinline preload="none" poster="${esc(posterUrl)}" style="width:100%;aspect-ratio:9/16;max-height:360px;background:#111827;border-radius:8px;object-fit:cover;" src="${esc(ad.generatedVideoUrl)}"></video>`
                 : `<a href="${esc(ad.generatedImageUrl)}" target="_blank" rel="noopener"><img src="${esc(ad.generatedImageUrl)}" alt="${esc(ad.headline)}" style="width:100%;aspect-ratio:1/1;max-height:360px;object-fit:cover;border-radius:8px;display:block;" /></a>`
               }
-              <strong style="font-size:13px;color:#fff;">${esc(ad.formatName)}</strong>
+              <strong style="font-size:13px;color:var(--text);">${esc(ad.formatName)}</strong>
               <div style="font-size:11.6px;color:var(--text-soft);">${esc(ad.primaryText)}</div>
               <div style="display:flex;gap:6px;margin-top:auto;flex-wrap:wrap;">
                 <a class="btn btn-sm btn-primary" href="${esc(ad.generatedVideoUrl || ad.generatedImageUrl)}" download>Download ${ad.generatedVideoUrl ? "MP4" : "4K JPG"} &darr;</a>
@@ -2234,7 +2215,7 @@ function renderMoqBrandOverview(container, cur, moq) {
       </div>
 
       <details class="saas-card">
-        <summary style="cursor:pointer;font-weight:700;font-size:14.5px;color:#fff;">+ View ${scriptBriefs.length} Staged Wave-2 Video &amp; Angle Script Briefs (Click to Expand)</summary>
+        <summary style="cursor:pointer;font-weight:700;font-size:14.5px;color:var(--text);">+ View ${scriptBriefs.length} Staged Wave-2 Video &amp; Angle Script Briefs (Click to Expand)</summary>
         <div class="clean-grid-2" style="margin-top:12px;">
           ${scriptBriefs.map((ad) => `
             <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:11px;">
@@ -2242,7 +2223,7 @@ function renderMoqBrandOverview(container, cur, moq) {
                 <span class="badge badge-blue">${esc(ad.formatId)}</span>
                 <span class="badge badge-slate">${esc(ad.channel)}</span>
               </div>
-              <strong style="font-size:12.8px;color:#fff;display:block;">${esc(ad.headline)}</strong>
+              <strong style="font-size:12.8px;color:var(--text);display:block;">${esc(ad.headline)}</strong>
               <div style="font-size:11.8px;color:var(--text-soft);margin-top:3px;">${esc(ad.primaryText)}</div>
             </div>
           `).join("")}
@@ -2275,12 +2256,12 @@ function renderMoqBrandOverview(container, cur, moq) {
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:12px;font-size:12.1px;color:var(--text-soft);">
           <div style="background:var(--bg-elevated);padding:11px;border-radius:9px;border:1px solid rgba(16,185,129,0.35);">
-            <strong style="color:#34d399;display:block;margin-bottom:4px;">1. Multi-Phone Anti-Shadowban Rules (SIM 5G Isolation)</strong>
+            <strong style="color:var(--emerald);display:block;margin-bottom:4px;">1. Multi-Phone Anti-Shadowban Rules (SIM 5G Isolation)</strong>
             &bull; Turn <strong>Wi-Fi OFF</strong> on posting phones—run each phone on its own <strong>4G/5G SIM or eSIM cellular IP</strong> (max 2–3 TikTok + 2 IG handles per phone).<br>
             &bull; <strong>Unique File Hash Rule:</strong> Never AirDrop &amp; post the exact same raw MP4 across two phones. Add native TikTok/IG caption text or export from CapCut at <code>1.01&times;–1.03&times;</code> speed on each phone.
           </div>
           <div style="background:var(--bg-elevated);padding:11px;border-radius:9px;border:1px solid rgba(56,189,248,0.35);">
-            <strong style="color:#38bdf8;display:block;margin-bottom:4px;">2. iPhone / Android Camera Settings Lock</strong>
+            <strong style="color:var(--brand);display:block;margin-bottom:4px;">2. iPhone / Android Camera Settings Lock</strong>
             &bull; Shoot <strong>4K 60fps</strong> (for buttery <code>0.7&times;</code> spin slow-mo) or <strong>4K 30fps</strong> (hand/talking hooks) on the <strong>1&times; main lens (24–26 mm)</strong>—avoid grainy <code>0.5&times;</code> indoors.<br>
             &bull; Long-press the <code>22 mm</code> air gap to engage <strong>AE/AF Lock</strong> so exposure stays rock-steady while RGBIC colors change; keep real room magnet/click audio (zero fake click tracks).
           </div>
@@ -2296,9 +2277,9 @@ function renderMoqBrandOverview(container, cur, moq) {
             <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <span class="badge badge-blue">${esc(s.code)}</span>
-                <span style="font-size:11px;color:#34d399;font-weight:600;">${esc(s.dur)}</span>
+                <span style="font-size:11px;color:var(--emerald);font-weight:600;">${esc(s.dur)}</span>
               </div>
-              <strong style="font-size:12.6px;color:#fff;display:block;">${esc(s.title)}</strong>
+              <strong style="font-size:12.6px;color:var(--text);display:block;">${esc(s.title)}</strong>
               <div style="font-size:11.5px;color:var(--text-soft);margin-top:3px;">${esc(s.desc)}</div>
             </div>
           `).join("")}
@@ -2341,13 +2322,13 @@ function renderMoqBrandOverview(container, cur, moq) {
               ${multiAccts.map((m) => `
                 <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
                   <td style="padding:8px;">
-                    <strong style="color:#fff;">${esc(m.slotLabel)}</strong><br>
+                    <strong style="color:var(--text);">${esc(m.slotLabel)}</strong><br>
                     <span class="badge badge-blue">${esc(m.platform)}</span>
-                    <span style="color:#38bdf8;font-weight:600;margin-left:4px;">${esc(m.handle)}</span>
+                    <span style="color:var(--brand);font-weight:600;margin-left:4px;">${esc(m.handle)}</span>
                   </td>
                   <td style="padding:8px;color:var(--text-soft);max-width:240px;">${esc(m.angleCluster)}<div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(m.cadence)}</div></td>
-                  <td style="padding:8px;color:#34d399;font-size:11.5px;">${esc(m.isolationProfile)}</td>
-                  <td style="padding:8px;"><strong>${m.postsCount}</strong> posts<br><span style="color:#38bdf8;">${Number(m.views || 0).toLocaleString()} views</span></td>
+                  <td style="padding:8px;color:var(--emerald);font-size:11.5px;">${esc(m.isolationProfile)}</td>
+                  <td style="padding:8px;"><strong>${m.postsCount}</strong> posts<br><span style="color:var(--brand);">${Number(m.views || 0).toLocaleString()} views</span></td>
                   <td style="padding:8px;"><strong>${Number(m.clicks || 0).toLocaleString()}</strong> clicks<br><span style="color:var(--emerald);">${m.orders} orders</span></td>
                   <td style="padding:8px;">$${Number(m.adSpendUsd || 0).toFixed(0)} spend<br><strong style="color:var(--emerald);">$${Number(m.revenueUsd || 0).toFixed(2)}</strong></td>
                   <td style="padding:8px;">
@@ -2376,8 +2357,8 @@ function renderMoqBrandOverview(container, cur, moq) {
             <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>1 Wall Bar + 6 Snap-Stack&#8482; Magnets</strong> (+$8.95 ship)</td><td>$89.00</td><td>~$26.60</td><td style="color:var(--emerald);font-weight:700;">~$59.60 (67%)</td></tr>
             <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>2 Wall Bars (Mix Black &amp; White · Free Ship)</strong></td><td>$149.52</td><td>~$53.20</td><td style="color:var(--emerald);font-weight:700;">~$91.70 (61%)</td></tr>
             <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>3 Wall Bars (Gallery · Save 25% + Free Ship)</strong></td><td>$200.25</td><td>~$79.80</td><td style="color:var(--emerald);font-weight:700;">~$114.30 (57%)</td></tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>+$19 4×6 Floating Family Acrylic Photo Frame</strong></td><td>+$19.00</td><td>~$1.25</td><td style="color:#38bdf8;font-weight:700;">+$17.15 (90%!)</td></tr>
-            <tr><td style="padding:7px 6px;"><strong>+$12 Extra 6-Magnet Snap-Stack&#8482; Quick-Swap Pack</strong></td><td>+$12.00</td><td>~$0.85</td><td style="color:#38bdf8;font-weight:700;">+$10.80 (93%!)</td></tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:7px 6px;"><strong>+$19 4×6 Floating Family Acrylic Photo Frame</strong></td><td>+$19.00</td><td>~$1.25</td><td style="color:var(--brand);font-weight:700;">+$17.15 (90%!)</td></tr>
+            <tr><td style="padding:7px 6px;"><strong>+$12 Extra 6-Magnet Snap-Stack&#8482; Quick-Swap Pack</strong></td><td>+$12.00</td><td>~$0.85</td><td style="color:var(--brand);font-weight:700;">+$10.80 (93%!)</td></tr>
           </tbody>
         </table>
       </div>
@@ -2508,7 +2489,7 @@ function renderMoqBrandOverview(container, cur, moq) {
                 <span class="badge badge-blue">${esc(f.badge)}</span>
                 <a class="btn btn-sm btn-ghost" href="${esc(f.url)}" ${f.download ? "download" : 'target="_blank" rel="noopener"'}>${f.download ? "Download &darr;" : "Open File &nearr;"}</a>
               </div>
-              <strong style="font-size:13.3px;color:#fff;">${esc(f.title)}</strong>
+              <strong style="font-size:13.3px;color:var(--text);">${esc(f.title)}</strong>
               <div style="font-size:11.8px;color:var(--text-soft);">${esc(f.desc)}</div>
             </div>
           `).join("")}
@@ -2607,9 +2588,9 @@ async function renderStoreProduct(container) {
           return `
             <div class="render-thumb-card" style="${flagNote ? "border-color:var(--amber);" : ""}">
               <a href="${esc(r.url)}" target="_blank" rel="noopener"><img src="${esc(r.url)}" loading="lazy" alt="${esc(label)}"></a>
-              <div style="font-size:12px;font-weight:700;color:#fff;margin-top:6px;text-align:center;">${esc(label)}</div>
+              <div style="font-size:12px;font-weight:700;color:var(--text);margin-top:6px;text-align:center;">${esc(label)}</div>
               ${flagNote ? `
-                <div style="font-size:11px;color:#fcd34d;margin-top:3px;text-align:center;">⚑ ${esc(flagNote)}</div>
+                <div style="font-size:11px;color:var(--amber);margin-top:3px;text-align:center;">⚑ ${esc(flagNote)}</div>
                 <button class="btn btn-sm btn-ghost" style="width:100%;margin-top:5px;" type="button" data-clear-flag="${esc(label)}">Clear Flag</button>
               ` : `
                 <button class="btn btn-sm btn-ghost" style="width:100%;margin-top:5px;" type="button" data-flag-door="${esc(label)}">Flag Redo &#9873;</button>
@@ -2693,7 +2674,7 @@ function renderAdEngine(container) {
 
     <div class="saas-card" style="margin-bottom:14px;border:1px solid rgba(52,211,153,0.35);background:rgba(16,185,129,0.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <div>
-        <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:.07em;">PHEELOA LIVE 7-STAGE VISUAL AUTOMATION PIPELINE &amp; FAULT INSPECTOR</div>
+        <div style="font-size:11px;font-weight:800;color:var(--emerald);letter-spacing:.07em;">PHEELOA LIVE 7-STAGE VISUAL AUTOMATION PIPELINE &amp; FAULT INSPECTOR</div>
         <div style="font-size:13px;margin-top:2px;">See real-time Google Flow (<code>:4399</code>) &amp; Dreamina failover status, 643/643 every-frame video audits, and all 60 daily multi-niche creatives.</div>
       </div>
       <a class="btn btn-sm btn-emerald" href="/automation.html" target="_blank" rel="noopener">&#9889; Open Visual Pipeline Studio &nearr;</a>
@@ -2734,7 +2715,7 @@ function renderAdEngine(container) {
     sub.innerHTML = `
       <div class="saas-card" style="margin-bottom:14px;border:1px solid rgba(52,211,153,0.38);background:rgba(16,185,129,0.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div style="font-size:12.6px;line-height:1.48;">
-          <strong style="color:#34d399;">&#129302; Automated Post-Perfection Ad Routine: ACTIVE FOR ${esc((cur?.brand || "PHEELOA").toUpperCase())}</strong><br>
+          <strong style="color:var(--emerald);">&#129302; Automated Post-Perfection Ad Routine: ACTIVE FOR ${esc((cur?.brand || "PHEELOA").toUpperCase())}</strong><br>
           <span>Website Perfection Gate is <strong>PASSED</strong> (11/11 add-ons + 4/4 viewports verified). Click <strong>&#9889; Apply to ${esc(cur?.brand || "Pheeloa")} Auto-Queue</strong> on any Universal or Product-Specific concept below—OpenBot's daily ad routine automatically pulls from your applied queue, renders on Google Flow (<code>:4399</code>), runs cross-model QA, and delivers ready-to-review 9:16 MP4s.</span>
         </div>
         <span class="badge badge-emerald" style="font-size:11.5px;padding:5px 10px;">${appliedIds.size} Concepts Active in Auto-Queue</span>
@@ -2760,7 +2741,7 @@ function renderAdEngine(container) {
               <code style="font-size:11px;">${esc(f.id)}</code>
             </div>
 
-            <strong style="font-size:16px;color:#fff;">${esc(f.title)}</strong>
+            <strong style="font-size:16px;color:var(--text);">${esc(f.title)}</strong>
 
             ${f.previewVideoUrl ? `<video controls playsinline preload="metadata" style="width:100%;max-height:280px;background:#000;border-radius:8px;" src="${esc(f.previewVideoUrl)}"></video>` : ""}
             ${f.previewImageUrl ? `<img src="${esc(f.previewImageUrl)}" alt="${esc(f.title)}" style="width:100%;max-height:260px;object-fit:contain;background:#0b101b;border-radius:8px;border:1px solid var(--border);">` : ""}
@@ -2769,7 +2750,7 @@ function renderAdEngine(container) {
             <div style="font-size:12px;color:var(--muted);"><strong>Why It Converts:</strong> ${esc(f.persuasionEngine)}</div>
 
             <details style="font-size:12px;background:var(--bg-elevated);padding:9px 11px;border-radius:8px;border:1px solid var(--border);">
-              <summary style="cursor:pointer;font-weight:600;color:#7dd3fc;">Inspect Every Frame Beat, Caption &amp; Slot Variable</summary>
+              <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Inspect Every Frame Beat, Caption &amp; Slot Variable</summary>
               <div style="margin-top:8px;">
                 <strong>Exact Captions / Copy:</strong>
                 <ul style="margin:4px 0 8px;padding-left:16px;">${(f.captionsTimeline || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
@@ -3024,7 +3005,7 @@ function openCloneFormatModal(fmt) {
         </select>
       </div>
       ${(fmt.questionsToAskOnClone || []).length ? `
-        <div style="font-size:12px;color:#7dd3fc;background:rgba(56,189,248,0.09);padding:9px 11px;border-radius:8px;border:1px solid rgba(56,189,248,0.28);">
+        <div style="font-size:12px;color:var(--brand);background:rgba(56,189,248,0.09);padding:9px 11px;border-radius:8px;border:1px solid rgba(56,189,248,0.28);">
           <strong>Format-Fit Notes / Answers (Optional):</strong>
           <ul style="margin:4px 0 0;padding-left:16px;">${fmt.questionsToAskOnClone.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
         </div>
@@ -3158,7 +3139,7 @@ async function renderStoreOrdersAndCrm(container) {
 
       ${diag ? `
         <div style="margin-top:12px;padding:13px;background:rgba(16,185,129,0.1);border:1px solid var(--emerald);border-radius:9px;">
-          <strong style="color:#fff;font-size:13.5px;">AI Data Diagnosis (${esc(diag.detectedType)}) — Imported: ${diag.counts.ordersAdded} orders, ${diag.counts.adRowsAdded} ad rows, ${diag.counts.vocAdded} VoC notes, ${diag.counts.crmAdded} CRM contacts</strong>
+          <strong style="color:var(--text);font-size:13.5px;">AI Data Diagnosis (${esc(diag.detectedType)}) — Imported: ${diag.counts.ordersAdded} orders, ${diag.counts.adRowsAdded} ad rows, ${diag.counts.vocAdded} VoC notes, ${diag.counts.crmAdded} CRM contacts</strong>
           <ul style="margin:6px 0 8px;padding-left:18px;font-size:12.5px;color:var(--text-soft);">
             ${(diag.diagnosis || []).map((line) => `<li>${esc(line)}</li>`).join("")}
           </ul>
@@ -3215,7 +3196,7 @@ async function renderStoreOrdersAndCrm(container) {
                 ${renderStageBadge(c.stage)}
               </div>
               <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(c.channel)} ${c.contactInfo ? `&middot; ${esc(c.contactInfo)}` : ""} ${c.valueUsd > 0 ? `&middot; <strong style="color:var(--emerald);">$${Number(c.valueUsd).toLocaleString()} LTV</strong>` : ""}</div>
-              ${c.nextAction ? `<div style="font-size:12px;color:#7dd3fc;margin-top:3px;">Next: ${esc(c.nextAction)}</div>` : ""}
+              ${c.nextAction ? `<div style="font-size:12px;color:var(--brand);margin-top:3px;">Next: ${esc(c.nextAction)}</div>` : ""}
             </div>
           `).join("")}
           ${storeVoc.map((v) => `
@@ -3749,7 +3730,7 @@ async function renderSkillsLibrary(container) {
             ${docs.map((doc) => `
               <button type="button" data-pick-fdoc="${esc(doc.file)}" style="text-align:left;cursor:pointer;padding:10px 11px;border-radius:8px;background:${activeDoc?.file === doc.file ? "rgba(56,189,248,0.14)" : "var(--bg-elevated)"};border:1px solid ${activeDoc?.file === doc.file ? "var(--brand)" : "var(--border)"};color:var(--text);">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <strong style="font-size:12.5px;color:#fff;">${esc(doc.title)}</strong>
+                  <strong style="font-size:12.5px;color:var(--text);">${esc(doc.title)}</strong>
                   <span class="badge badge-emerald">&#10003;</span>
                 </div>
                 <div style="font-size:11px;color:var(--muted);margin-top:3px;">${esc(doc.summary)}</div>
@@ -3762,7 +3743,7 @@ async function renderSkillsLibrary(container) {
           ${activeDoc ? `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
               <div>
-                <strong style="font-size:15.5px;color:#fff;">${esc(activeDoc.title)}</strong>
+                <strong style="font-size:15.5px;color:var(--text);">${esc(activeDoc.title)}</strong>
                 <div style="font-size:11.5px;color:var(--muted);">Synced to <code>.agents/${esc(activeDoc.file)}</code> &amp; Obsidian Brain &middot; Read automatically by all 53 skills</div>
               </div>
               <div style="display:flex;gap:6px;">
@@ -3850,7 +3831,7 @@ async function renderSkillsLibrary(container) {
             return `
               <button type="button" data-ms-stage="${esc(st.id)}" style="text-align:left;cursor:pointer;padding:11px 12px;border-radius:9px;background:${active ? "rgba(16,185,129,0.15)" : "var(--bg-elevated)"};border:1px solid ${active ? "var(--emerald)" : "var(--border)"};color:var(--text);">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <strong style="font-size:13px;color:#fff;">${esc(st.title)}</strong>
+                  <strong style="font-size:13px;color:var(--text);">${esc(st.title)}</strong>
                   <span class="badge ${active ? "badge-emerald" : "badge-slate"}">${count}</span>
                 </div>
                 <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">${esc(st.desc)}</div>
@@ -3877,7 +3858,7 @@ async function renderSkillsLibrary(container) {
               <span class="badge badge-blue">${esc(s.category)}</span>
               <span style="font-size:11px;color:var(--muted);"><code>/${esc(s.slug)}</code> &middot; ${s.referencesCount || 0} refs</span>
             </div>
-            <strong style="font-size:15px;color:#fff;">${esc(s.name)}</strong>
+            <strong style="font-size:15px;color:var(--text);">${esc(s.name)}</strong>
             <div style="font-size:12px;color:var(--text-soft);line-height:1.5;">${esc(s.description)}</div>
             <div style="display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap;">
               <button class="btn btn-sm btn-emerald" type="button" data-run-ms="${esc(s.slug)}">&#9889; Run on ${esc(cur?.brand || "Brand")}</button>
@@ -3928,10 +3909,10 @@ async function renderSkillsLibrary(container) {
           ${internalConns.map((c) => `
             <div style="padding:13px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:9px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <strong style="color:#fff;">${esc(c.name)}</strong>
+                <strong style="color:var(--text);">${esc(c.name)}</strong>
                 <span class="badge badge-emerald">Connected &#10003;</span>
               </div>
-              <div style="font-size:11.5px;color:#7dd3fc;margin-top:3px;">Source: <code>${esc(c.sourceLabel)}</code></div>
+              <div style="font-size:11.5px;color:var(--brand);margin-top:3px;">Source: <code>${esc(c.sourceLabel)}</code></div>
               <div style="font-size:12px;color:var(--text-soft);margin-top:5px;">${esc(c.summary)}</div>
               <div style="font-size:11px;color:var(--muted);margin-top:6px;">Powers: ${(c.usedBySkills || []).map((u) => `<code>/${esc(u)}</code>`).join(" ")}</div>
             </div>
@@ -3949,7 +3930,7 @@ async function renderSkillsLibrary(container) {
                 <span class="badge badge-blue">${esc(c.category)}</span>
                 <span class="badge ${c.status === "connected" ? "badge-emerald" : "badge-amber"}">${c.status === "connected" ? "Connected ✓" : "Ready to Link"}</span>
               </div>
-              <strong style="font-size:14.5px;color:#fff;">${esc(c.name)}</strong>
+              <strong style="font-size:14.5px;color:var(--text);">${esc(c.name)}</strong>
               <div style="font-size:12px;color:var(--text-soft);">${esc(c.summary)}</div>
               <div style="font-size:11px;color:var(--muted);">Env vars: ${(c.envKeys || []).map((k) => `<code>${esc(k)}</code>`).join(" ")}</div>
               <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
@@ -3992,11 +3973,11 @@ async function renderSkillsLibrary(container) {
               <div style="padding:13px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
                 <div>
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong style="color:#fff;font-size:14.5px;">/${esc(r.skillSlug)}</strong>
+                    <strong style="color:var(--text);font-size:14.5px;">/${esc(r.skillSlug)}</strong>
                     <span class="badge badge-emerald">v${esc(r.skillVersion || "2.0")}</span>
                     <span style="font-size:11.5px;color:var(--muted);">${new Date(r.createdAt).toLocaleString()}</span>
                   </div>
-                  ${r.customGoal ? `<div style="font-size:12px;color:#7dd3fc;margin-top:3px;">Focus: ${esc(r.customGoal)}</div>` : ""}
+                  ${r.customGoal ? `<div style="font-size:12px;color:var(--brand);margin-top:3px;">Focus: ${esc(r.customGoal)}</div>` : ""}
                 </div>
                 <button class="btn btn-sm btn-primary" type="button" data-open-ms-run="${esc(r.id)}">Open Deliverable &amp; Tasks &rarr;</button>
               </div>
@@ -4025,7 +4006,7 @@ async function renderSkillsLibrary(container) {
               <span class="badge badge-emerald">OpenBot Production Skill</span>
               <code style="font-size:11px;">v${esc(s.version || 1)}</code>
             </div>
-            <strong style="font-size:14.5px;color:#fff;">${esc(s.name)}</strong>
+            <strong style="font-size:14.5px;color:var(--text);">${esc(s.name)}</strong>
             <div style="font-size:12px;color:var(--text-soft);">${esc(s.upgradeNote || s.notes || "")}</div>
           </div>
         `).join("")}
@@ -4182,11 +4163,11 @@ function renderMoqConceptLab(container, cur, moq) {
         ${(moq?.whatWeKeep?.length || moq?.whatWeChange?.length) ? `
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
             <div style="padding:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:8px;font-size:12px;">
-              <strong style="color:#6ee7b7;">Keep From Reference</strong>
+              <strong style="color:var(--emerald);">Keep From Reference</strong>
               <ul style="margin:5px 0 0;padding-left:16px;">${(moq.whatWeKeep || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
             </div>
             <div style="padding:10px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.3);border-radius:8px;font-size:12px;">
-              <strong style="color:#7dd3fc;">Our Custom MOQ Upgrade</strong>
+              <strong style="color:var(--brand);">Our Custom MOQ Upgrade</strong>
               <ul style="margin:5px 0 0;padding-left:16px;">${(moq.whatWeChange || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
             </div>
           </div>
@@ -4222,7 +4203,7 @@ function renderMoqConceptLab(container, cur, moq) {
           ${concepts.map((c) => `
             <div style="background:var(--bg-elevated);border:1px solid ${c.approved ? "var(--emerald)" : "var(--border)"};border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <strong style="color:#fff;font-size:14px;">${esc(c.title)}</strong>
+                <strong style="color:var(--text);font-size:14px;">${esc(c.title)}</strong>
                 <span class="badge ${c.approved ? "badge-emerald" : "badge-slate"}">${c.approved ? "Approved ✓" : "Concept Preview"}</span>
               </div>
               <a href="${esc(c.imageUrl)}" target="_blank" rel="noopener">
@@ -4247,7 +4228,7 @@ function renderMoqConceptLab(container, cur, moq) {
           ${engNotes.map((n) => `
             <div style="padding:10px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;">
               <div style="display:flex;justify-content:space-between;gap:6px;">
-                <strong style="color:#fff;font-size:13px;">${esc(n.title)}</strong>
+                <strong style="color:var(--text);font-size:13px;">${esc(n.title)}</strong>
                 <span class="badge badge-blue">${esc(n.tag || "Engineering")}</span>
               </div>
               <div style="font-size:12px;color:var(--text-soft);margin-top:4px;line-height:1.5;">${esc(n.detail)}</div>
@@ -4627,7 +4608,7 @@ async function fetchState(silent = false) {
     if (!silent) showToast("Synced live data");
   } catch (err) {
     try {
-      const snap = await fetch("/state-snapshot.json?v=142");
+      const snap = await fetch("/state-snapshot.json?v=151");
       if (snap.ok) {
         state.data = await snap.json();
         syncChrome();
