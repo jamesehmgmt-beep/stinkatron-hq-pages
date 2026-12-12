@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updatedAt": "2026-12-11T22:37:09.460Z",
+  "updatedAt": "2026-12-12T09:33:30.425Z",
   "dailyAllocationPolicy": {
     "videosPerDayTarget": 50,
     "coreFormatsVideosPerDay": 38,
@@ -96,7 +96,75 @@
       "estMin": "2–4m"
     }
   ],
-  "videoJobs": [],
+  "videoJobs": [
+    {
+      "id": "PHL_VID_MXK7VZXD",
+      "brandSlug": "floating-wall-pod",
+      "brandName": "Pheeloa",
+      "sku": "PHL-BLK-V3",
+      "title": "PHL-SOP-VID-01 · Where is the hidden string? Slide white card clean thr",
+      "formatId": "PHL-SOP-VID-01",
+      "formatTier": "Harvested · Pheeloa Core Physics",
+      "hypothesis": "Testing Pheeloa 22mm Credit-Card Air-Gap Pass → 3-Disc Inner Heel Reveal (4 Cuts · 14s) on Matte Black Bar + Unbranded Sneaker ($89) with locked M0 physics & 22mm air-gap proof.",
+      "targetChannels": [
+        "Organic Raw <35%",
+        "TikTok Shop (Orange Cart)",
+        "Meta Paid (9:16 + 4:5)",
+        "Google/YT Shorts",
+        "Amazon SBV"
+      ],
+      "currentStage": 3,
+      "status": "generating_keyframes_stage_1_to_4",
+      "liveSubStatus": "Stage 3/8: Generating 2K M0-chained Keyframe Cut 1/4 on Flow :4399...",
+      "keyframeGateEnabled": true,
+      "aiScoreTarget": "< 35% (24mm iPhone ISP)",
+      "qaRulesPassed": "Running 5-Rule Physics Gate...",
+      "voiceoverUrl": "/media/v1-pheeloa/audio/PHL_VID_MXK7VZXD.mp3",
+      "voiceoverDurationSec": 19.92,
+      "spokenScript": "Where is the hidden string? Slide white card clean through 22mm empty air gap above floating sneaker heel You tuck three 22mm N52 magnets inside the heel cup, hold your matte charcoal-gray knit athletic sneaker twenty-two millimeters under the flush wall bar, and let go into pure empty air.",
+      "customHook": "Where is the hidden string? Slide white card clean through 22mm empty air gap above floating sneaker heel",
+      "cuts": [
+        {
+          "cutNum": 1,
+          "timeRange": "0.0s–3.4s",
+          "whyCutExists": "Where is the hidden string? Slide white card clean through 22mm empty air gap above floating sneaker heel",
+          "captionText": "Where is the hidden string? Slide white card",
+          "keyframeUrl": "/media/v1-pheeloa/m0-plates/M1_V1_SHOE_PLUMB_DAY_9x16.jpg",
+          "sceneCacheKey": "731c3f7a4ee76974",
+          "physicsCheck": "Generating 2K keyframe on :4399..."
+        },
+        {
+          "cutNum": 2,
+          "timeRange": "3.4s–6.8s",
+          "whyCutExists": "Close-up hands on peach desk mat showing three 22mm N52 magnets inside the heel cup",
+          "captionText": "Hidden N52 discs lock inside in 2 seconds",
+          "keyframeUrl": "/media/v1-pheeloa/m0-plates/M0_V1_EMPTY_BAR_DAYLIGHT_9x16.jpg",
+          "sceneCacheKey": "3100c224e17948fb",
+          "physicsCheck": "Queued on :4399..."
+        },
+        {
+          "cutNum": 3,
+          "timeRange": "6.8s–10.2s",
+          "whyCutExists": "Hands release unbranded matte charcoal-gray knit athletic sneaker 22mm beneath the 90° outward wall bar into magnetic hover",
+          "captionText": "Catch the 22mm sweet spot & let go",
+          "keyframeUrl": "/media/v1-pheeloa/m0-plates/M1_V1_SHOE_PLUMB_DAY_9x16.jpg",
+          "sceneCacheKey": "98142bcecfaa99a1",
+          "physicsCheck": "Queued on :4399..."
+        },
+        {
+          "cutNum": 4,
+          "timeRange": "10.2s–13.5s",
+          "whyCutExists": "Lights-off RGBIC room glow reveal — floating & slowly spinning 24/7",
+          "captionText": "Floats & spins 24/7 day or night",
+          "keyframeUrl": "/media/v1-pheeloa/m0-plates/M4_V1_SHOE_NIGHT_RGBIC_9x16.jpg",
+          "sceneCacheKey": "2783b61dcc45c4eb",
+          "physicsCheck": "Queued on :4399..."
+        }
+      ],
+      "createdAt": "2026-12-12T09:33:20.959Z",
+      "updatedAt": "2026-12-12T09:33:30.425Z"
+    }
+  ],
   "paidStatics": [
     {
       "id": "STATIC_01_US_VS_THEM",

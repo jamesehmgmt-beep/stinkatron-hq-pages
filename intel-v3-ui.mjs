@@ -15,11 +15,27 @@ export function initTrendTrackV3Ui({
   let explorerEntity = "shops";
   let explorerPreset = "all";
   let activeShopDeepDive = null;
+  let deepDiveTab = "overview"; // overview | products | ads | lps | emails
   let tvMode = "for_you";
   let tvIndex = 0;
   let tvList = [];
-  let btSubTab = "tracked"; // tracked | activity | compare | folders | voc
+  let btSubTab = "tracked"; // tracked | compare | activity | folders | voc
   let selectedFolderId = "all";
+
+  function renderMiniSparkline(visits = 25000, growthPct = 6) {
+    const g = Number(growthPct || 0);
+    const slope = Math.max(-0.25, Math.min(0.35, g / 100));
+    const vals = [0.72, 0.78, 0.82, 0.89, 0.94, 1.0].map((v, i) =>
+      Math.max(0.2, v - slope * (5 - i) * 0.14)
+    );
+    const maxV = Math.max(...vals, 1);
+    const color = g < 0 ? "#B54708" : "#635BFF";
+    const bars = vals.map((v, i) => {
+      const h = Math.max(4, Math.round((v / maxV) * 20));
+      return `<rect x="${i * 8}" y="${22 - h}" width="5.5" height="${h}" rx="1.5" fill="${color}" opacity="${0.5 + i * 0.1}"></rect>`;
+    }).join("");
+    return `<svg width="46" height="22" viewBox="0 0 46 22" style="display:inline-block;vertical-align:middle;margin-right:6px;" aria-hidden="true">${bars}</svg>`;
+  }
 
   function esc(s) {
     return String(s ?? "")
@@ -119,26 +135,110 @@ export function initTrendTrackV3Ui({
       };
     }
 
+    deepDiveTab = "overview";
     renderExplorer();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function renderShopDeepDivePanel(d) {
     const spy = d.adSpyLinks || buildSpy(d.domain, d.brandName);
+    const prods = d.products || [];
+    const shopAds = d.ads || [];
+    const lps = d.landingPages || [];
+    const emails = d.emails || [];
+
+    let bodyHtml = "";
+    if (deepDiveTab === "products") {
+      bodyHtml = `
+        <div class="grid-3">
+          ${prods.map((p) => `
+            <article class="card" style="padding:13px;display:flex;flex-direction:column;gap:8px;box-shadow:none;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill pill-accent">Rank #${p.bestsellerRank}</span>
+                <strong>$${Number(p.price || 0).toFixed(2)}</strong>
+              </div>
+              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;border:1px solid var(--line);">` : ""}
+              <a href="${esc(p.productUrl)}" target="_blank" rel="noopener" style="font-weight:600;font-size:13px;color:var(--ink);text-decoration:none;">${esc(p.title)} &nearr;</a>
+              <div style="font-size:12px;color:var(--text);display:flex;justify-content:space-between;margin-top:auto;">
+                <span>~${fmtNum(p.estUnitsMonthly)} units/mo</span>
+                <strong style="color:var(--green-ink);">$${fmtNum(p.estRevenueMonthlyUsd)}/mo</strong>
+              </div>
+            </article>
+          `).join("") || `<div style="font-size:13px;color:var(--muted);">No public /products.json items exposed on this domain.</div>`}
+        </div>
+      `;
+    } else if (deepDiveTab === "ads") {
+      bodyHtml = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <a class="btn" href="${esc(spy.meta || spy.metaAdLibraryUrl)}" target="_blank" rel="noopener">Open Meta Ad Library &nearr;</a>
+          <a class="btn" href="${esc(spy.google || spy.googleAdsTransparencyUrl)}" target="_blank" rel="noopener">Open Google Ads Transparency &nearr;</a>
+          <a class="btn" href="${esc(spy.tiktok || spy.tiktokCreativeCenterUrl)}" target="_blank" rel="noopener">Open TikTok Creative Center &nearr;</a>
+        </div>
+        <div class="grid-2">
+          ${shopAds.map((a) => `
+            <div style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--subtle);display:grid;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill pill-accent">${esc(a.platform)}</span>
+                <span class="pill pill-green">Active ${a.days_running}d &middot; $${fmtNum(a.est_ad_spend_usd)}</span>
+              </div>
+              <strong>“${esc(a.hook_headline)}”</strong>
+              <div style="font-size:12.5px;color:var(--text);">${esc(a.ad_copy)}</div>
+              <div style="display:flex;gap:6px;margin-top:4px;">
+                <button class="btn btn-primary" type="button" data-clone-ad-fmt="${esc(a.matched_format_id || "FMT-02")}">Clone Structure &rarr; Pheeloa Ad</button>
+                <a class="btn" href="${esc(a.external_preview_url || spy.meta || spy.metaAdLibraryUrl)}" target="_blank" rel="noopener">Inspect Live &nearr;</a>
+              </div>
+            </div>
+          `).join("") || `<div style="font-size:13px;color:var(--muted);">Use the live Meta, Google/YouTube, and TikTok buttons above to view all ${fmtNum(d.activeMetaAds)} active creatives for ${esc(d.brandName)}.</div>`}
+        </div>
+      `;
+    } else if (deepDiveTab === "lps") {
+      bodyHtml = `
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead><tr><th>Funnel Type</th><th>Secret Sitemap Path &amp; Link</th><th>Last Modified</th></tr></thead>
+            <tbody>
+              ${lps.map((lp) => `
+                <tr>
+                  <td><span class="pill pill-accent">${esc(lp.funnel_type)}</span></td>
+                  <td><strong>${esc(lp.page_title)}</strong><br><a href="${esc(lp.url)}" target="_blank" rel="noopener" style="color:var(--accent);font-size:12px;">${esc(lp.url)} &nearr;</a></td>
+                  <td style="font-size:12px;color:var(--muted);">${lp.lastmod ? esc(String(lp.lastmod).slice(0, 10)) : "Active"}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="3" style="color:var(--muted);">No /pages/* sub-sitemap exposed on ${esc(d.domain)}.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (deepDiveTab === "emails") {
+      bodyHtml = `
+        <div class="grid-2">
+          ${emails.map((em) => `
+            <div style="padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--subtle);display:grid;gap:6px;">
+              <div style="display:flex;justify-content:space-between;"><span class="pill pill-accent">${esc(em.campaign_type)}</span><span class="pill pill-green">${esc(em.discount_offer)}</span></div>
+              <strong>Subject: “${esc(em.subject_line)}”</strong>
+              <div style="font-size:12.5px;color:var(--text);">${esc(em.preview_text)}</div>
+            </div>
+          `).join("") || `<div style="font-size:13px;color:var(--muted);">Detected retention stack: ${esc((d.categorizedApps || []).map((a) => a.name).join(", ") || "Direct Email/SMS")}.</div>`}
+        </div>
+      `;
+    }
+
     return `
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <button class="btn" type="button" id="closeDeepDiveBtn">&larr; Back to Explorer</button>
-              <h2 style="margin:0;font-size:19px;">${esc(d.brandName)}</h2>
-              ${d.isShopifyPlus ? `<span class="pill pill-accent">Shopify Plus</span>` : `<span class="pill pill-neutral">${esc(d.category)}</span>`}
-              <span class="pill pill-green">${esc(d.storeAgeLabel || "Active Store")}</span>
-            </div>
-            <div style="margin-top:6px;font-size:13px;color:var(--text);">
-              <a href="https://${esc(d.domain)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">${esc(d.domain)} &nearr;</a>
-              &middot; ${d.productsCount || d.products?.length || 0} Products &middot; ~$${Math.round(d.medianPriceAov || 68)} AOV
-              ${d.pixels?.length ? ` &middot; Pixels: ${esc(d.pixels.join(", "))}` : ""}
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d.domain)}&sz=64" alt="" style="width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:4px;margin-top:2px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button class="btn" type="button" id="closeDeepDiveBtn">&larr; Back to Explorer</button>
+                <h2 style="margin:0;font-size:19px;">${esc(d.brandName)}</h2>
+                ${d.isShopifyPlus ? `<span class="pill pill-accent">Shopify Plus</span>` : `<span class="pill pill-neutral">${esc(d.category)}</span>`}
+                <span class="pill pill-green">${esc(d.storeAgeLabel || "Active Store")}</span>
+              </div>
+              <div style="margin-top:6px;font-size:13px;color:var(--text);">
+                <a href="https://${esc(d.domain)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">${esc(d.domain)} &nearr;</a>
+                &middot; ${d.productsCount || prods.length || 0} Products &middot; ~$${Math.round(d.medianPriceAov || 68)} AOV
+                ${d.pixels?.length ? ` &middot; Pixels: ${esc(d.pixels.join(", "))}` : ""}
+              </div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -146,6 +246,20 @@ export function initTrendTrackV3Ui({
             <a class="btn" href="${esc((getApiBase() || "") + "/api/v1/intel/export/products.csv?domain=" + encodeURIComponent(d.domain))}" download>Export SKUs CSV</a>
           </div>
         </div>
+
+        <!-- Shop Deep-Dive Sub-Tabs (1:1 TrendTrack Shop View) -->
+        <div style="margin:12px 0;">
+          <div class="segmented">
+            <button class="seg-btn ${deepDiveTab === "overview" ? "active" : ""}" type="button" data-dd-tab="overview">Overview &amp; Charts</button>
+            <button class="seg-btn ${deepDiveTab === "products" ? "active" : ""}" type="button" data-dd-tab="products">Products (${prods.length})</button>
+            <button class="seg-btn ${deepDiveTab === "ads" ? "active" : ""}" type="button" data-dd-tab="ads">Ads (${fmtNum(d.activeMetaAds)})</button>
+            <button class="seg-btn ${deepDiveTab === "lps" ? "active" : ""}" type="button" data-dd-tab="lps">Landing Pages (${lps.length})</button>
+            <button class="seg-btn ${deepDiveTab === "emails" ? "active" : ""}" type="button" data-dd-tab="emails">Emails (${emails.length})</button>
+          </div>
+        </div>
+
+        ${deepDiveTab !== "overview" ? bodyHtml + `</div>` : ``}
+        ${deepDiveTab !== "overview" ? "" : `
 
         <!-- Top KPI Strip -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0;">
@@ -258,8 +372,7 @@ export function initTrendTrackV3Ui({
             </div>
           </div>
         </div>
-      </div>
-    `;
+      </div>`}`;
   }
 
   async function renderExplorer() {
@@ -270,6 +383,8 @@ export function initTrendTrackV3Ui({
     const v3 = st.v3 || {};
     const q = (document.getElementById("v3SearchInput")?.value || "").trim();
     const cat = document.getElementById("v3CategorySelect")?.value || "";
+    const app = document.getElementById("v3AppSelect")?.value || "";
+    const minVisits = document.getElementById("v3TrafficSelect")?.value || "";
     const priceRange = document.getElementById("v3PriceSelect")?.value || "";
     const sortBy = document.getElementById("v3SortSelect")?.value || "winningScore";
 
@@ -294,6 +409,10 @@ export function initTrendTrackV3Ui({
     });
     const presetRow = document.getElementById("v3ShopsPresetsRow");
     if (presetRow) presetRow.hidden = explorerEntity !== "shops";
+    const appSel = document.getElementById("v3AppSelect");
+    if (appSel) appSel.hidden = explorerEntity !== "shops";
+    const trafSel = document.getElementById("v3TrafficSelect");
+    if (trafSel) trafSel.hidden = explorerEntity !== "shops";
     const priceSel = document.getElementById("v3PriceSelect");
     if (priceSel) priceSel.hidden = explorerEntity !== "products";
 
@@ -302,6 +421,15 @@ export function initTrendTrackV3Ui({
       document.getElementById("closeDeepDiveBtn")?.addEventListener("click", () => {
         activeShopDeepDive = null;
         renderExplorer();
+      });
+      container.querySelectorAll("[data-dd-tab]").forEach((b) => {
+        b.addEventListener("click", () => {
+          deepDiveTab = b.getAttribute("data-dd-tab");
+          renderExplorer();
+        });
+      });
+      container.querySelectorAll("[data-clone-ad-fmt]").forEach((b) => {
+        b.addEventListener("click", () => jumpToCreateWithFormat(b.getAttribute("data-clone-ad-fmt")));
       });
       container.querySelectorAll("[data-open-shop]").forEach((b) => {
         b.addEventListener("click", () => openShopDeepDive(b.getAttribute("data-open-shop")));
@@ -323,6 +451,8 @@ export function initTrendTrackV3Ui({
       preset: explorerPreset,
       q,
       category: cat,
+      app,
+      minVisits,
       priceRange,
       sortBy,
       limit: "90"
@@ -386,29 +516,45 @@ export function initTrendTrackV3Ui({
                 const units = s.estMonthlyUnits || Math.round(salesMo / (s.medianPriceAov || 68));
                 const activeMeta = s.activeMetaAds || s.activeAds || 16;
                 const spendMo = s.estAdSpendMonthly || Math.round(((s.monthlyVisits || 20000) * 0.32 / 1000) * 9 * 2.15);
+                const thumbs = (s.bestSellers || []).filter((b) => b.imageUrl).slice(0, 3);
+                const appPills = (s.apps || []).slice(0, 3);
                 return `
                   <tr>
                     <td>
-                      <button class="chip-btn" style="border:none;background:transparent;padding:0;font-size:13.5px;font-weight:700;color:var(--ink);" type="button" data-open-shop="${esc(s.domain)}">${esc(s.brandName || s.domain)}</button>
-                      ${s.isShopifyPlus ? `<span class="pill pill-accent" style="font-size:10px;margin-left:4px;">Plus</span>` : ""}
-                      <div><a href="https://${esc(s.domain)}" target="_blank" rel="noopener" style="color:var(--accent);font-size:12px;text-decoration:none;">${esc(s.domain)} &nearr;</a></div>
-                      <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;">
-                        <button class="spy-link" style="cursor:pointer;" type="button" data-open-shop="${esc(s.domain)}">Brandback Deep-Dive</button>
-                        <button class="spy-link" style="cursor:pointer;" type="button" data-bt-toggle="${esc(s.domain)}">${s.inBrandtracker ? "Tracked ✓" : "+ Track"}</button>
+                      <div style="display:flex;align-items:flex-start;gap:10px;">
+                        <img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(s.domain)}&sz=64" alt="" loading="lazy" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:#fff;padding:3px;flex-shrink:0;margin-top:4px;">
+                        <div>
+                          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                            <button class="chip-btn" style="border:none;background:transparent;padding:0;font-size:13.5px;font-weight:700;color:var(--ink);" type="button" data-open-shop="${esc(s.domain)}">${esc(s.brandName || s.domain)}</button>
+                            ${s.isShopifyPlus ? `<span class="pill pill-accent" style="font-size:10px;">Plus</span>` : ""}
+                          </div>
+                          <div><a href="https://${esc(s.domain)}" target="_blank" rel="noopener" style="color:var(--accent);font-size:12px;text-decoration:none;">${esc(s.domain)} &nearr;</a></div>
+                          <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;">
+                            <button class="spy-link" style="cursor:pointer;" type="button" data-open-shop="${esc(s.domain)}">Brandback Deep-Dive</button>
+                            <button class="spy-link" style="cursor:pointer;" type="button" data-bt-toggle="${esc(s.domain)}">${s.inBrandtracker ? "Tracked ✓" : "+ Track"}</button>
+                          </div>
+                        </div>
                       </div>
                     </td>
-                    <td><span class="pill pill-neutral">${esc(s.category || "DTC")}</span></td>
+                    <td>
+                      <span class="pill pill-neutral">${esc(s.category || "DTC")}</span>
+                      ${appPills.length ? `<div style="font-size:11px;color:var(--muted);margin-top:5px;">${esc(appPills.join(" · "))}</div>` : ""}
+                    </td>
                     <td style="font-size:12px;">
+                      ${thumbs.length ? `<div style="display:flex;gap:4px;margin-bottom:5px;">${thumbs.map((t) => `<img src="${esc(t.imageUrl)}" alt="" loading="lazy" style="width:32px;height:32px;object-fit:cover;border-radius:5px;border:1px solid var(--line);">`).join("")}</div>` : ""}
                       <strong>${s.productsCount || 0}</strong> Products &middot; ~$${Math.round(s.medianPriceAov || 68)} AOV
-                      ${s.bestSellers?.[0]?.title ? `<div style="color:var(--text);margin-top:2px;">#1: ${esc(s.bestSellers[0].title.slice(0, 36))}</div>` : ""}
+                      ${s.bestSellers?.[0]?.title ? `<div style="color:var(--text);margin-top:2px;">#1: ${esc(s.bestSellers[0].title.slice(0, 34))}</div>` : ""}
                     </td>
                     <td>
                       <strong>$${fmtNum(salesMo)}</strong>
                       <div style="font-size:11px;color:var(--muted);">$${fmtNum(daily)}/d &middot; ${fmtNum(units)} units/mo</div>
                     </td>
                     <td>
-                      <strong>${fmtNum(s.monthlyVisits || 18500)}</strong>
-                      <div style="font-size:11px;color:${Number(s.growth30d) < 0 ? "var(--amber-ink)" : "var(--green-ink)"};">
+                      <div style="display:flex;align-items:center;">
+                        ${renderMiniSparkline(s.monthlyVisits || 18500, s.growth30d || 5)}
+                        <strong>${fmtNum(s.monthlyVisits || 18500)}</strong>
+                      </div>
+                      <div style="font-size:11px;margin-top:2px;color:${Number(s.growth30d) < 0 ? "var(--amber-ink)" : "var(--green-ink)"};">
                         ${s.trancoRank ? `#${Number(s.trancoRank).toLocaleString()}` : "DTC Tier"}
                         ${s.growth30d ? ` (${Number(s.growth30d) >= 0 ? "+" : ""}${Number(s.growth30d).toFixed(1)}%)` : ""}
                       </div>
@@ -460,18 +606,24 @@ export function initTrendTrackV3Ui({
           ${items.slice(0, 60).map((a) => `
             <article class="card" style="display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                <div>
+                <div style="display:flex;align-items:center;gap:7px;">
+                  <img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(a.domain)}&sz=64" alt="" style="width:20px;height:20px;border-radius:4px;">
                   <strong>${esc(a.brand_name)}</strong>
-                  <span style="font-size:12px;color:var(--muted);margin-left:4px;">${esc(a.domain)}</span>
+                  <span style="font-size:12px;color:var(--muted);">${esc(a.domain)}</span>
                 </div>
                 <div style="display:flex;gap:4px;">
                   <span class="pill pill-accent">${esc(a.platform)}</span>
                   <span class="pill pill-green">Active ${a.days_running}d &middot; $${fmtNum(a.est_ad_spend_usd)} spend</span>
                 </div>
               </div>
-              <div style="font-size:13.5px;font-weight:600;">“${esc(a.hook_headline)}”</div>
-              <div style="font-size:12.5px;color:var(--text);">${esc(a.ad_copy)}</div>
-              <div style="font-size:11.5px;color:var(--muted);">Creative Reuse: ${a.duplicates_count} sets &middot; Source: ${esc(a.source_api)}</div>
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                ${a.image_url ? `<img src="${esc(a.image_url)}" alt="" loading="lazy" style="width:84px;height:105px;object-fit:cover;border-radius:7px;border:1px solid var(--line);flex-shrink:0;background:#F8FAFC;">` : ""}
+                <div style="display:grid;gap:5px;">
+                  <div style="font-size:13.5px;font-weight:600;">“${esc(a.hook_headline)}”</div>
+                  <div style="font-size:12.5px;color:var(--text);">${esc(a.ad_copy)}</div>
+                  <div style="font-size:11.5px;color:var(--muted);">Creative Reuse: ${a.duplicates_count} sets &middot; Format <code>${esc(a.matched_format_id || "FMT-02")}</code></div>
+                </div>
+              </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
                 <button class="btn btn-primary" type="button" data-clone-ad-fmt="${esc(a.matched_format_id || "FMT-02")}">Clone Structure &rarr; Pheeloa Ad</button>
                 <a class="btn" href="${esc(a.external_preview_url || a.landing_page_url)}" target="_blank" rel="noopener">Live Creative &nearr;</a>
@@ -745,7 +897,41 @@ export function initTrendTrackV3Ui({
       b.classList.toggle("active", b.getAttribute("data-bt-sub") === btSubTab);
     });
 
-    if (btSubTab === "tracked" || btSubTab === "compare") {
+    if (btSubTab === "compare") {
+      const cols = (bt.watchlist || []).slice(0, 4);
+      mount.innerHTML = `
+        <div class="card table-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:15.5px;">Side-by-Side Competitor Comparison Matrix (Top 4 Watched Brands)</h3>
+            <span class="pill pill-accent">1:1 TrendTrack Brandtracker Compare</span>
+          </div>
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                ${cols.map((c) => `<th><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.domain)}&sz=64" alt="" style="width:16px;height:16px;vertical-align:middle;margin-right:5px;border-radius:3px;">${esc(c.brandName)}<div style="font-size:11px;font-weight:400;text-transform:none;color:var(--accent);">${esc(c.domain)}</div></th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Niche</strong></td>${cols.map((c) => `<td><span class="pill pill-neutral">${esc(c.niche)}</span></td>`).join("")}</tr>
+              <tr><td><strong>Monthly Visits</strong></td>${cols.map((c) => `<td><strong>${fmtNum(c.monthlyVisits)}</strong>/mo</td>`).join("")}</tr>
+              <tr><td><strong>Est. Monthly Revenue</strong></td>${cols.map((c) => `<td><strong style="color:var(--green-ink);">$${fmtNum(c.estMonthlySalesUsd)}</strong>/mo</td>`).join("")}</tr>
+              <tr><td><strong>Catalog &amp; Median AOV</strong></td>${cols.map((c) => `<td>${c.productsCount} SKUs &middot; ~$${Math.round(c.medianPriceAov || 68)}</td>`).join("")}</tr>
+              <tr><td><strong>Active Ads &amp; Spend</strong></td>${cols.map((c) => `<td><strong>${fmtNum(c.activeMetaAds)}</strong> ads &middot; $${fmtNum(c.estAdSpendUsd)}/mo</td>`).join("")}</tr>
+              <tr><td><strong>Firing Ad Pixels</strong></td>${cols.map((c) => `<td style="font-size:12px;">${esc((c.pixels || []).join(", ") || "Meta, Google")}</td>`).join("")}</tr>
+              <tr><td><strong>#1 Best-Seller</strong></td>${cols.map((c) => `<td style="font-size:12px;">${esc(c.topProduct ? c.topProduct.slice(0, 44) : "Flagship Offer")}</td>`).join("")}</tr>
+              <tr><td><strong>Brandback Deep-Dive</strong></td>${cols.map((c) => `<td><button class="btn" type="button" data-bt-open="${esc(c.domain)}">Open Deep-Dive</button></td>`).join("")}</tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      mount.querySelectorAll("[data-bt-open]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelector('[data-intel-pane="explorer"]')?.click();
+          openShopDeepDive(b.getAttribute("data-bt-open"));
+        });
+      });
+    } else if (btSubTab === "tracked") {
       mount.innerHTML = `
         <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
@@ -912,24 +1098,77 @@ export function initTrendTrackV3Ui({
       "/api/v1/intel/usage"
     ])) || getIntelState()?.v3?.apiUsage || { totals: {}, externalConnectors: [], byProvider: [], restEndpoints: [] };
 
+    const mcp = rep.mcpServer || {
+      name: "stinkatron-intel-mcp",
+      status: "active",
+      localHttpUrl: "http://127.0.0.1:4280/mcp",
+      stdioCommand: "node C:/Users/risky/OpenBot/Shared/ecom-command-os/app/src/intel-mcp-server.mjs",
+      toolsCount: 10,
+      tools: []
+    };
+    const liveMcpEndpoint = apiBase ? `${apiBase}/mcp` : "http://127.0.0.1:4280/mcp";
+    const mcpConfigSnippet = JSON.stringify({
+      mcpServers: {
+        "stinkatron-intel": {
+          url: liveMcpEndpoint,
+          transport: "http"
+        }
+      }
+    }, null, 2);
+
     mount.innerHTML = `
       <!-- KPI Row -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin-bottom:16px;">
         <div class="card" style="padding:14px;">
           <div class="tiny-label" style="margin:0;">TrendTrack Dependency</div>
-          <div style="font-size:20px;font-weight:700;color:var(--green-ink);">0% (100% Independent)</div>
+          <div style="font-size:19px;font-weight:700;color:var(--green-ink);">0% (100% Independent)</div>
         </div>
         <div class="card" style="padding:14px;">
-          <div class="tiny-label" style="margin:0;">Logged API Calls</div>
-          <div style="font-size:20px;font-weight:700;">${fmtNum(rep.totals?.totalRequests || 0)} <span style="font-size:12px;color:var(--muted);">(${fmtNum(rep.totals?.externalApiCalls || 0)} ext)</span></div>
+          <div class="tiny-label" style="margin:0;">MCP Server &amp; Tools</div>
+          <div style="font-size:19px;font-weight:700;color:var(--accent);">${mcp.toolsCount || 10} MCP Tools Live</div>
+        </div>
+        <div class="card" style="padding:14px;">
+          <div class="tiny-label" style="margin:0;">Logged API &amp; MCP Calls</div>
+          <div style="font-size:19px;font-weight:700;">${fmtNum(rep.totals?.totalRequests || 0)} <span style="font-size:12px;color:var(--muted);">(${fmtNum(rep.totals?.inboundMcpCalls || 0)} mcp · ${fmtNum(rep.totals?.externalApiCalls || 0)} ext)</span></div>
         </div>
         <div class="card" style="padding:14px;">
           <div class="tiny-label" style="margin:0;">External Data Spend</div>
-          <div style="font-size:20px;font-weight:700;color:var(--green-ink);">$${Number(rep.totals?.totalUsdSpent || 0).toFixed(2)}</div>
+          <div style="font-size:19px;font-weight:700;color:var(--green-ink);">$${Number(rep.totals?.totalUsdSpent || 0).toFixed(2)}</div>
         </div>
-        <div class="card" style="padding:14px;">
-          <div class="tiny-label" style="margin:0;">Your Local REST Endpoints</div>
-          <div style="font-size:20px;font-weight:700;">${(rep.restEndpoints || []).length} Active</div>
+      </div>
+
+      <!-- 1:1 TrendTrack API & MCP Connection Card (100% Self-Hosted) -->
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;font-size:16px;">Stinkatron Independent MCP Server (<code>/mcp</code>)</h3>
+              <span class="pill pill-green">Connected &middot; Streamable HTTP + Stdio</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text);margin-top:4px;">
+              Connect OpenBot, Claude, Cursor, or any AI agent directly to your 1,161+ shops, 27,900+ products, 649+ secret LPs, and 132 ad Format SOPs with unlimited calls at $0.
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" id="runLiveMcpTestBtn">Run Live MCP Tool Test</button>
+            <button class="btn" type="button" id="copyMcpConfigBtn">Copy MCP JSON Config</button>
+          </div>
+        </div>
+        <div class="grid-2" style="align-items:start;">
+          <div style="display:grid;gap:6px;max-height:215px;overflow-y:auto;">
+            ${(mcp.tools || []).map((t) => `
+              <div style="padding:7px 10px;background:var(--subtle);border:1px solid var(--line);border-radius:6px;">
+                <code style="font-size:12px;font-weight:700;color:var(--accent);">${esc(t.name)}</code>
+                <div style="font-size:11.5px;color:var(--text);">${esc(t.desc)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div>
+            <div class="tiny-label" style="margin-left:0;">MCP Client Config (HTTP &amp; Local Stdio)</div>
+            <pre id="mcpConfigPre" style="margin:0;padding:10px;background:#0A2540;color:#ECFDF3;border-radius:6px;font-size:11.5px;overflow:auto;">${esc(mcpConfigSnippet)}</pre>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">Local Stdio: <code>${esc(mcp.stdioCommand)}</code></div>
+            <pre id="mcpLiveCallOutput" hidden style="margin:8px 0 0;padding:10px;background:#0A2540;color:#ABEFC6;border-radius:6px;font-size:11px;max-height:165px;overflow:auto;"></pre>
+          </div>
         </div>
       </div>
 
@@ -1018,6 +1257,44 @@ export function initTrendTrackV3Ui({
         </table>
       </div>
     `;
+
+    document.getElementById("copyMcpConfigBtn")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(mcpConfigSnippet);
+        showToast("Copied Stinkatron MCP JSON config to clipboard");
+      } catch {
+        showToast("Select and copy the JSON snippet from the dark box");
+      }
+    });
+
+    document.getElementById("runLiveMcpTestBtn")?.addEventListener("click", async () => {
+      const outBox = document.getElementById("mcpLiveCallOutput");
+      if (!outBox) return;
+      outBox.hidden = false;
+      outBox.textContent = "POST /mcp -> tools/call (intel_search_shops, preset='top_scaling', limit=3)...";
+      const targets = apiBase ? [`${apiBase}/mcp`, "/mcp"] : ["/mcp"];
+      for (const u of targets) {
+        try {
+          const r = await fetch(u, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              jsonrpc: "2.0",
+              id: 1,
+              method: "tools/call",
+              params: { name: "intel_search_shops", arguments: { preset: "top_scaling", limit: 3 } }
+            })
+          });
+          if (r.ok) {
+            const j = await r.json();
+            outBox.textContent = JSON.stringify(j, null, 2).slice(0, 1600);
+            showToast("Live MCP tools/call succeeded (logged to SQLite ledger)");
+            return;
+          }
+        } catch {}
+      }
+      outBox.textContent = "Connect local :4280 daemon / tunnel to execute live JSON-RPC MCP calls.";
+    });
 
     mount.querySelectorAll("[data-test-ep]").forEach((btn) => {
       btn.addEventListener("click", async () => {

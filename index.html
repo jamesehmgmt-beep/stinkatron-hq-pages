@@ -434,7 +434,7 @@
           <span>Brandtracker &amp; Folders</span>
         </button>
         <button class="nav-btn" type="button" data-intel-pane="usage">
-          <span>API Usage &amp; Tools</span>
+          <span>API &amp; MCP</span>
         </button>
       </nav>
 
@@ -474,7 +474,7 @@
         <button class="nav-btn active" type="button" data-intel-pane="explorer">Explorer</button>
         <button class="nav-btn" type="button" data-intel-pane="tv">TV Ads</button>
         <button class="nav-btn" type="button" data-intel-pane="brandtracker">Brandtracker</button>
-        <button class="nav-btn" type="button" data-intel-pane="usage">API &amp; Tools</button>
+        <button class="nav-btn" type="button" data-intel-pane="usage">API &amp; MCP</button>
       </div>
 
       <main class="content">
@@ -662,10 +662,29 @@
             <div class="card" style="margin-bottom:12px;padding:14px;">
               <form id="v3SearchForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <input class="input" id="v3SearchInput" style="flex:1;min-width:220px;" placeholder="Search any shop, SKU, hook, advertiser, LP, or type any domain to X-Ray live...">
-                <select class="input" id="v3CategorySelect" style="width:185px;max-width:100%;">
+                <select class="input" id="v3CategorySelect" style="width:175px;max-width:100%;">
                   <option value="">All Categories (1,161+)</option>
                   <option value="__PHEELOA__">Pheeloa Direct Overlap</option>
                   <option value="__LIVE_SHOPIFY__">Open Shopify Catalogs</option>
+                </select>
+                <select class="input" id="v3AppSelect" style="width:155px;max-width:100%;">
+                  <option value="">All Tech Stacks</option>
+                  <option value="Shopify Plus">Shopify Plus</option>
+                  <option value="Klaviyo">Klaviyo</option>
+                  <option value="Triple Whale">Triple Whale</option>
+                  <option value="Rebuy">Rebuy Upsells</option>
+                  <option value="Judge.me">Judge.me</option>
+                  <option value="Okendo">Okendo</option>
+                  <option value="Recharge">Recharge</option>
+                  <option value="Attentive">Attentive SMS</option>
+                  <option value="TikTok">TikTok Pixel</option>
+                </select>
+                <select class="input" id="v3TrafficSelect" style="width:145px;max-width:100%;">
+                  <option value="">All Traffic</option>
+                  <option value="50000">50K+ Visits/Mo</option>
+                  <option value="100000">100K+ Visits/Mo</option>
+                  <option value="500000">500K+ Visits/Mo</option>
+                  <option value="1000000">1M+ Visits/Mo</option>
                 </select>
                 <select class="input" id="v3PriceSelect" style="width:145px;max-width:100%;" hidden>
                   <option value="">All Prices</option>
@@ -674,10 +693,12 @@
                   <option value="100-200">$100 &rarr; $200</option>
                   <option value="200+">$200+</option>
                 </select>
-                <select class="input" id="v3SortSelect" style="width:175px;max-width:100%;">
+                <select class="input" id="v3SortSelect" style="width:165px;max-width:100%;">
                   <option value="winningScore">Sort: Winning Score</option>
                   <option value="monthlyVisits">Sort: Visits / Month</option>
+                  <option value="growth30d">Sort: 30d Growth %</option>
                   <option value="estMonthlySales">Sort: Est. Revenue</option>
+                  <option value="activeAds">Sort: Active Ads</option>
                   <option value="productsCount">Sort: SKU Count</option>
                 </select>
                 <button class="btn btn-primary" type="submit" id="v3SearchBtn">Search / X-Ray Live</button>
@@ -724,6 +745,7 @@
               </div>
               <div class="segmented" aria-label="Brandtracker Views">
                 <button class="seg-btn active" type="button" data-bt-sub="tracked">Watchlist</button>
+                <button class="seg-btn" type="button" data-bt-sub="compare">Compare Matrix</button>
                 <button class="seg-btn" type="button" data-bt-sub="activity">Move Feed</button>
                 <button class="seg-btn" type="button" data-bt-sub="folders">Swipe Folders</button>
                 <button class="seg-btn" type="button" data-bt-sub="voc">Customer Words</button>
@@ -732,12 +754,12 @@
             <div id="v3BrandtrackerMount"></div>
           </section>
 
-          <!-- INTEL 4: API USAGE LEDGER, 10 EXTERNAL APIS, REST TESTER & ROAS CALCULATOR -->
+          <!-- INTEL 4: API & MCP SERVER, 10 EXTERNAL APIS, REST TESTER & ROAS CALCULATOR -->
           <section id="intel-usage" hidden>
             <div class="section-bar">
               <div>
-                <h1 class="section-title">Independent External API Stack, Live Usage Ledger &amp; ROAS Tools</h1>
-                <p class="section-sub">Real-time SQLite request &amp; cost ledger across 10 external public/Vault APIs, self-hosted <code>/api/v1/intel/*</code> REST tester, and unit-profit ROAS calculator.</p>
+                <h1 class="section-title">API &amp; MCP Server &middot; Independent External Stack &amp; Usage Ledger</h1>
+                <p class="section-sub">Live Streamable HTTP <code>/mcp</code> server (10 tools for OpenBot/Claude/Cursor), self-hosted <code>/api/v1/intel/*</code> REST API, 10 external $0 connectors, and ROAS calculator.</p>
               </div>
             </div>
             <div id="v3ApiUsageMount"></div>
@@ -1314,6 +1336,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div>
               <span class="pill ${isPhl ? "pill-accent" : "pill-neutral"}">${esc(scopeLabel)}</span>
+              ${f.harvestedAt ? `<span class="pill pill-green" style="margin-left:4px;">Harvested ${fmtAgo(f.harvestedAt)}</span>` : ""}
               <h3 style="margin:6px 0 0;font-size:14.5px;">${esc(f.title)}</h3>
             </div>
             <span class="pill pill-green">${f.mediaType === "image" ? "Static" : `${f.durationSec || 13}s Video`}</span>
@@ -1753,6 +1776,8 @@
       }, 220);
     });
     document.getElementById("v3CategorySelect").addEventListener("change", () => v3Ui.renderExplorer());
+    document.getElementById("v3AppSelect").addEventListener("change", () => v3Ui.renderExplorer());
+    document.getElementById("v3TrafficSelect").addEventListener("change", () => v3Ui.renderExplorer());
     document.getElementById("v3PriceSelect").addEventListener("change", () => v3Ui.renderExplorer());
     document.getElementById("v3SortSelect").addEventListener("change", () => v3Ui.renderExplorer());
 

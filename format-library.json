@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-12T08:43:52.126Z",
+  "updatedAt": "2026-12-12T09:33:20.506Z",
   "summary": {
-    "totalFormats": 80,
+    "totalFormats": 136,
     "baselineCoreCount": 24,
-    "harvestedBreakoutCount": 56,
-    "universalWholeEmpireCount": 44,
-    "pheeloaProductSpecificCount": 34,
+    "harvestedBreakoutCount": 112,
+    "universalWholeEmpireCount": 81,
+    "pheeloaProductSpecificCount": 53,
     "brickProductSpecificCount": 2
   },
   "formats": [
@@ -831,9 +831,9 @@
         "noveltyDistance": 0.9149,
         "daysRunningObserved": 64,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-VID-02",
@@ -898,9 +898,9 @@
         "noveltyDistance": 0.88,
         "daysRunningObserved": 48,
         "adSetDuplicatesObserved": 19,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-VID-03",
@@ -965,9 +965,9 @@
         "noveltyDistance": 0.931,
         "daysRunningObserved": 75,
         "adSetDuplicatesObserved": 22,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-VID-04",
@@ -1032,9 +1032,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 39,
         "adSetDuplicatesObserved": 16,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-VID-05",
@@ -1097,9 +1097,9 @@
         "noveltyDistance": 0.9259,
         "daysRunningObserved": 58,
         "adSetDuplicatesObserved": 25,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-VID-06",
@@ -1163,9 +1163,9 @@
         "noveltyDistance": 0.9286,
         "daysRunningObserved": 82,
         "adSetDuplicatesObserved": 31,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-VID-07",
@@ -1224,9 +1224,9 @@
         "noveltyDistance": 0.7885,
         "daysRunningObserved": 53,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-STATIC-08",
@@ -1283,9 +1283,9 @@
         "noveltyDistance": 0.8043,
         "daysRunningObserved": 68,
         "adSetDuplicatesObserved": 15,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-STATIC-09",
@@ -1341,9 +1341,9 @@
         "noveltyDistance": 0.8182,
         "daysRunningObserved": 55,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-STATIC-10",
@@ -1398,9 +1398,9 @@
         "noveltyDistance": 0.898,
         "daysRunningObserved": 44,
         "adSetDuplicatesObserved": 13,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-STATIC-11",
@@ -1456,9 +1456,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 61,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "FMT-HARV-STATIC-12",
@@ -1516,9 +1516,9 @@
         "noveltyDistance": 0.8909,
         "daysRunningObserved": 70,
         "adSetDuplicatesObserved": 17,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-01",
@@ -1551,9 +1551,9 @@
         "noveltyDistance": 0.7708,
         "daysRunningObserved": 90,
         "adSetDuplicatesObserved": 25,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-02",
@@ -1586,9 +1586,9 @@
         "noveltyDistance": 0.7805,
         "daysRunningObserved": 75,
         "adSetDuplicatesObserved": 19,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-03",
@@ -1620,9 +1620,9 @@
         "noveltyDistance": 0.9048,
         "daysRunningObserved": 64,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-04",
@@ -1655,9 +1655,9 @@
         "noveltyDistance": 0.9091,
         "daysRunningObserved": 58,
         "adSetDuplicatesObserved": 22,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-05",
@@ -1690,9 +1690,9 @@
         "noveltyDistance": 0.8929,
         "daysRunningObserved": 110,
         "adSetDuplicatesObserved": 16,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-06",
@@ -1726,9 +1726,9 @@
         "noveltyDistance": 0.8298,
         "daysRunningObserved": 65,
         "adSetDuplicatesObserved": 12,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-07",
@@ -1760,9 +1760,9 @@
         "noveltyDistance": 0.9167,
         "daysRunningObserved": 72,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-08",
@@ -1796,9 +1796,9 @@
         "noveltyDistance": 0.8,
         "daysRunningObserved": 84,
         "adSetDuplicatesObserved": 27,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-09",
@@ -1832,9 +1832,9 @@
         "noveltyDistance": 0.8667,
         "daysRunningObserved": 95,
         "adSetDuplicatesObserved": 29,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-10",
@@ -1866,9 +1866,9 @@
         "noveltyDistance": 0.9167,
         "daysRunningObserved": 52,
         "adSetDuplicatesObserved": 13,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-11",
@@ -1899,9 +1899,9 @@
         "noveltyDistance": 0.8704,
         "daysRunningObserved": 67,
         "adSetDuplicatesObserved": 16,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-VID-12",
@@ -1933,9 +1933,9 @@
         "noveltyDistance": 0.9038,
         "daysRunningObserved": 49,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-STATIC-13",
@@ -1965,9 +1965,9 @@
         "noveltyDistance": 0.881,
         "daysRunningObserved": 77,
         "adSetDuplicatesObserved": 20,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-STATIC-14",
@@ -1997,9 +1997,9 @@
         "noveltyDistance": 0.7907,
         "daysRunningObserved": 62,
         "adSetDuplicatesObserved": 15,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-STATIC-15",
@@ -2029,9 +2029,9 @@
         "noveltyDistance": 0.9524,
         "daysRunningObserved": 81,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-STATIC-16",
@@ -2061,9 +2061,9 @@
         "noveltyDistance": 0.8824,
         "daysRunningObserved": 180,
         "adSetDuplicatesObserved": 30,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-STATIC-17",
@@ -2093,9 +2093,9 @@
         "noveltyDistance": 0.8936,
         "daysRunningObserved": 92,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "UNI-SOP-STATIC-18",
@@ -2125,9 +2125,9 @@
         "noveltyDistance": 0.9149,
         "daysRunningObserved": 69,
         "adSetDuplicatesObserved": 21,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-01",
@@ -2160,9 +2160,9 @@
         "noveltyDistance": 0.8095,
         "daysRunningObserved": 45,
         "adSetDuplicatesObserved": 12,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-02",
@@ -2194,9 +2194,9 @@
         "noveltyDistance": 0.8222,
         "daysRunningObserved": 42,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-03",
@@ -2229,9 +2229,9 @@
         "noveltyDistance": 0.8868,
         "daysRunningObserved": 40,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-04",
@@ -2264,9 +2264,9 @@
         "noveltyDistance": 0.8409,
         "daysRunningObserved": 38,
         "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-05",
@@ -2298,9 +2298,9 @@
         "noveltyDistance": 0.8846,
         "daysRunningObserved": 36,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-06",
@@ -2332,9 +2332,9 @@
         "noveltyDistance": 0.9038,
         "daysRunningObserved": 33,
         "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-07",
@@ -2366,9 +2366,9 @@
         "noveltyDistance": 0.88,
         "daysRunningObserved": 35,
         "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-08",
@@ -2401,9 +2401,9 @@
         "noveltyDistance": 0.8222,
         "daysRunningObserved": 34,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-09",
@@ -2435,9 +2435,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 39,
         "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-10",
@@ -2470,9 +2470,9 @@
         "noveltyDistance": 0.8571,
         "daysRunningObserved": 41,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-11",
@@ -2504,9 +2504,9 @@
         "noveltyDistance": 0.7556,
         "daysRunningObserved": 31,
         "adSetDuplicatesObserved": 6,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-12",
@@ -2538,9 +2538,9 @@
         "noveltyDistance": 0.8936,
         "daysRunningObserved": 32,
         "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-13",
@@ -2572,9 +2572,9 @@
         "noveltyDistance": 0.8723,
         "daysRunningObserved": 34,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-14",
@@ -2606,9 +2606,9 @@
         "noveltyDistance": 0.9107,
         "daysRunningObserved": 37,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-VID-15",
@@ -2640,9 +2640,9 @@
         "noveltyDistance": 0.8846,
         "daysRunningObserved": 30,
         "adSetDuplicatesObserved": 6,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-STATIC-16",
@@ -2672,9 +2672,9 @@
         "noveltyDistance": 0.8049,
         "daysRunningObserved": 45,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-STATIC-17",
@@ -2704,9 +2704,9 @@
         "noveltyDistance": 0.6585,
         "daysRunningObserved": 40,
         "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-STATIC-18",
@@ -2736,9 +2736,9 @@
         "noveltyDistance": 0.85,
         "daysRunningObserved": 44,
         "adSetDuplicatesObserved": 12,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-STATIC-19",
@@ -2768,9 +2768,9 @@
         "noveltyDistance": 0.8868,
         "daysRunningObserved": 39,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
       "id": "PHL-SOP-STATIC-20",
@@ -2800,33 +2800,138 @@
         "noveltyDistance": 0.898,
         "daysRunningObserved": 35,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
+    },
+    {
+      "id": "FMT-HARV-LP-PHL-01",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Roborock “About Us” (Brand / Merchandising LP) -> Pheeloa Funnel Ad",
+      "mediaType": "video",
+      "structureMode": "3-Beat Brand / Merchandising LP Bridge (about us)",
+      "hasSlices": true,
+      "sourceRef": "Live Sitemap Funnel Crawl — https://us.roborock.com/pages/about-us",
+      "sourceBrand": "Roborock",
+      "sourceDomain": "us.roborock.com",
+      "daysRunningObserved": 27,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 89.4,
+      "durationSec": 14,
+      "scrollStopMechanism": "Mirrors Roborock's unlisted /pages/about-us (Brand / Merchandising LP) pre-sell architecture around 【Certified Refurbished 90% New】Roborock Qr: matches the opening visual hook directly to the dedicated about us landing page headline.",
+      "whyEachCutExists": [
+        "0–3s: Frame the exact about us buyer question visually.",
+        "3–9s: Demonstrate 【Certified Refurbished 90% New】Roborock Qr mechanism & answer #1 skepticism.",
+        "9–14s: Bridge directly into the Brand / Merchandising LP offer stack."
+      ],
+      "pheeloaAdaptation": "Pair Pheeloa's M0 90° outward wall bar & 22mm air-gap demo with a dedicated about us angle on pheeloa.com/kits/.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9565,
+        "daysRunningObserved": 27,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-LP-UNI-06",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "The Woobles Secret Advertorial / Education LP Ad-to-Page Bridge (/pages/our-story)",
+      "mediaType": "image",
+      "structureMode": "Paid Static Pre-Sell Card -> Advertorial / Education LP (/pages/our-story)",
+      "hasSlices": false,
+      "sourceRef": "Live Sitemap Funnel Crawl — https://thewoobles.com/pages/our-story",
+      "sourceBrand": "The Woobles",
+      "sourceDomain": "thewoobles.com",
+      "daysRunningObserved": 32,
+      "adSetDuplicatesObserved": 12,
+      "momentumScore": 93.9,
+      "durationSec": 0,
+      "scrollStopMechanism": "Mirrors The Woobles's unlisted /pages/our-story (Advertorial / Education LP) pre-sell architecture around All in One Piece Bundle: matches the opening visual hook directly to the dedicated our story landing page headline.",
+      "whyEachCutExists": [
+        "Message-matches cold ad clickers straight into /pages/our-story instead of a generic homepage."
+      ],
+      "pheeloaAdaptation": "Swap The Woobles's All in One Piece Bundle for Pheeloa's 260mm Matte Black floating bar + 1–4 disc weight-tuned inner cup.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5429,
+        "daysRunningObserved": 32,
+        "adSetDuplicatesObserved": 12,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-LP-UNI-10",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Nomad Goods Secret Referral / Creator LP Ad-to-Page Bridge (/pages/press-and-affiliates)",
+      "mediaType": "video",
+      "structureMode": "3-Beat Referral / Creator LP Bridge (press and affiliates)",
+      "hasSlices": true,
+      "sourceRef": "Live Sitemap Funnel Crawl — https://nomadgoods.com/pages/press-and-affiliates",
+      "sourceBrand": "Nomad Goods",
+      "sourceDomain": "nomadgoods.com",
+      "daysRunningObserved": 36,
+      "adSetDuplicatesObserved": 16,
+      "momentumScore": 91.2,
+      "durationSec": 14,
+      "scrollStopMechanism": "Mirrors Nomad Goods's unlisted /pages/press-and-affiliates (Referral / Creator LP) pre-sell architecture around Press And Affiliates: matches the opening visual hook directly to the dedicated press and affiliates landing page headline.",
+      "whyEachCutExists": [
+        "0–3s: Frame the exact press and affiliates buyer question visually.",
+        "3–9s: Demonstrate Press And Affiliates mechanism & answer #1 skepticism.",
+        "9–14s: Bridge directly into the Referral / Creator LP offer stack."
+      ],
+      "pheeloaAdaptation": "Swap Nomad Goods's Press And Affiliates for Pheeloa's 260mm Matte Black floating bar + 1–4 disc weight-tuned inner cup.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4688,
+        "daysRunningObserved": 36,
+        "adSetDuplicatesObserved": 16,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
     },
     {
       "id": "FMT-HARV-PHL-01",
       "formatScope": "product_specific",
       "targetStoreSlug": "floating-wall-pod",
-      "title": "Roborock-Style Home/Lighting Room-Upgrade & Mechanism Proof (Meta+Google+Bing Scale Structure) (Adapted for Pheeloa)",
+      "title": "Pheeloa × Roborock Unboxing & First-60s Setup (【Certified Refurbished 90% New】Roborock Qrevo Cu Mechanics)",
       "mediaType": "video",
-      "structureMode": "4-Cut Home/Lighting Physical Proof & Offer Flow (13s)",
+      "structureMode": "Unboxing & First-60s Setup · 15s Multi-Cut (Meta+Google+Bing)",
       "hasSlices": true,
       "sourceRef": "24/7 Live-Scraped Store — Roborock (us.roborock.com · 4999K/mo views)",
       "sourceBrand": "Roborock",
       "sourceDomain": "us.roborock.com",
-      "daysRunningObserved": 29,
-      "adSetDuplicatesObserved": 7,
-      "momentumScore": 92.6,
-      "durationSec": 13,
-      "scrollStopMechanism": "Opens on home/lighting room-upgrade & mechanism proof (meta+google+bing scale structure) in seconds 0–3 (mute-legible), proves hardware/product mechanism in Cut 2, shows real-room fit in Cut 3, and closes on multi-unit bundle value.",
+      "daysRunningObserved": 25,
+      "adSetDuplicatesObserved": 6,
+      "momentumScore": 95.1,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from Roborock (us.roborock.com) selling \"【Certified Refurbished 90% New】Roborock Qrevo Cu\" & \"Roborock Dust Bag*6 pcs for S8 Pro Ult\" at ~$335 AOV with Klaviyo: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
       "whyEachCutExists": [
-        "0.0–3.2s: Scroll-stop physical or spatial contrast hook.",
-        "3.2–6.8s: Close-up mechanism & build-quality proof.",
-        "6.8–10.2s: Real-room lifestyle payoff.",
-        "10.2–13.0s: Bundle savings & 90-day guarantee CTA."
+        "0–3s: Unboxing & First-60s Setup visual hook inspired by 【Certified Refurbished 90% New】Roborock Qrevo Cu.",
+        "3–8s: Live physical proof (tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff).",
+        "8–15s: Klaviyo bundle/upsell close & risk-free guarantee."
       ],
-      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Roborock's home/lighting framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
       "fiveRuleAudit": {
         "passedAllFiveRules": true,
         "rule1AudioMuteIndependence": true,
@@ -2834,33 +2939,69 @@
         "rule3CrossBrandSwapability": true,
         "rule4Survivor21dAnd5AdSets": true,
         "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.9038,
-        "daysRunningObserved": 29,
-        "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "noveltyDistance": 0.8837,
+        "daysRunningObserved": 25,
+        "adSetDuplicatesObserved": 6,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-02",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Elgato (Home/Lighting) — Skepticism vs Physical Measurement (Shopify Direct · ~$68 AOV · 12 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Elgato (elgato.com · 4666K/mo views)",
+      "sourceBrand": "Elgato",
+      "sourceDomain": "elgato.com",
+      "daysRunningObserved": 26,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 92.7,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from Elgato (elgato.com) selling \"Home/Lighting\" at ~$68 AOV with Shopify Direct: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by Elgato.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Shopify Direct bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Elgato's \"Home/Lighting\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8298,
+        "daysRunningObserved": 26,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
     },
     {
       "id": "FMT-HARV-PHL-03",
       "formatScope": "product_specific",
       "targetStoreSlug": "floating-wall-pod",
-      "title": "Nixplay-Style Gifting Room-Upgrade & Mechanism Proof (Meta+TikTok+Google+Pinterest+Bing Scale Structure) (Adapted for Pheeloa)",
+      "title": "Pheeloa × Nixplay Side-by-Side Clutter Replacement (Big Classic 15.6\" HD Touch Screen Mechanics)",
       "mediaType": "image",
-      "structureMode": "Static 4:5 High-Contrast Gifting Conversion Card",
+      "structureMode": "Static 4:5 Side-by-Side Clutter Replacement (Klaviyo + Meta+TikTok+Google+Pinterest+Bing)",
       "hasSlices": false,
       "sourceRef": "24/7 Live-Scraped Store — Nixplay (nixplay.com · 2700K/mo views)",
       "sourceBrand": "Nixplay",
       "sourceDomain": "nixplay.com",
-      "daysRunningObserved": 31,
-      "adSetDuplicatesObserved": 9,
-      "momentumScore": 90.5,
+      "daysRunningObserved": 27,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 92.6,
       "durationSec": 0,
-      "scrollStopMechanism": "Distilled from Nixplay's ~$33 AOV storefront (Big Classic 15.6\" HD Touch Screen): clean single-glance visual contrast + 3 bullet proof points.",
+      "scrollStopMechanism": "Harvested from Nixplay (nixplay.com) selling \"Big Classic 15.6\" HD Touch Screen\" & \"Order Protection\" at ~$33 AOV with Klaviyo: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
       "whyEachCutExists": [
-        "Captures cold Meta+TikTok+Google+Pinterest+Bing feed scrollers with zero fluff and high price-to-value clarity."
+        "Distills Nixplay's Big Classic 15.6\" HD Touch Screen value anchor into a single-frame Meta+TikTok+Google+Pinterest+Bing thumbstop."
       ],
-      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Nixplay's gifting framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run messy old shelf/box clutter on left vs clean vertical floating showcase on right with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
       "fiveRuleAudit": {
         "passedAllFiveRules": true,
         "rule1AudioMuteIndependence": true,
@@ -2868,138 +3009,285 @@
         "rule3CrossBrandSwapability": true,
         "rule4Survivor21dAnd5AdSets": true,
         "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.7736,
-        "daysRunningObserved": 31,
-        "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "noveltyDistance": 0.78,
+        "daysRunningObserved": 27,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
     },
     {
-      "id": "FMT-HARV-PHL-09",
+      "id": "FMT-HARV-PHL-04",
       "formatScope": "product_specific",
       "targetStoreSlug": "floating-wall-pod",
-      "title": "Funko-Style collector wall shelf flex (Adapted for Pheeloa)",
-      "mediaType": "image",
-      "structureMode": "Static 4:5 High-Contrast Collectibles/Toys Conversion Card",
-      "hasSlices": false,
-      "sourceRef": "24/7 Live-Scraped Store — Funko (funko.com · 2559K/mo views)",
-      "sourceBrand": "Funko",
-      "sourceDomain": "funko.com",
-      "daysRunningObserved": 37,
-      "adSetDuplicatesObserved": 15,
-      "momentumScore": 88.1,
-      "durationSec": 0,
-      "scrollStopMechanism": "Distilled from Funko's ~$68 AOV storefront (Collectibles/Toys): clean single-glance visual contrast + 3 bullet proof points.",
-      "whyEachCutExists": [
-        "Captures cold Google feed scrollers with zero fluff and high price-to-value clarity."
-      ],
-      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Funko's collectibles/toys framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
-      "fiveRuleAudit": {
-        "passedAllFiveRules": true,
-        "rule1AudioMuteIndependence": true,
-        "rule2ProductMechanismSlot0to4s": true,
-        "rule3CrossBrandSwapability": true,
-        "rule4Survivor21dAnd5AdSets": true,
-        "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.55,
-        "daysRunningObserved": 37,
-        "adSetDuplicatesObserved": 15,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
-      },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
-    },
-    {
-      "id": "FMT-HARV-UNI-12",
-      "formatScope": "universal",
-      "targetStoreSlug": null,
-      "title": "Casetify (Gadgets/EDC) — collector collab drop urgency Static SOP",
-      "mediaType": "image",
-      "structureMode": "Static 4:5 High-Contrast Gadgets/EDC Conversion Card",
-      "hasSlices": false,
-      "sourceRef": "24/7 Live-Scraped Store — Casetify (casetify.com · 1686K/mo views)",
-      "sourceBrand": "Casetify",
-      "sourceDomain": "casetify.com",
-      "daysRunningObserved": 40,
-      "adSetDuplicatesObserved": 18,
-      "momentumScore": 87.8,
-      "durationSec": 0,
-      "scrollStopMechanism": "Distilled from Casetify's ~$68 AOV storefront (Gadgets/EDC): clean single-glance visual contrast + 3 bullet proof points.",
-      "whyEachCutExists": [
-        "Captures cold Meta+Google feed scrollers with zero fluff and high price-to-value clarity."
-      ],
-      "pheeloaAdaptation": "Swap Casetify's hero SKU for Pheeloa's 260mm floating bar + 1–4 disc inner cup on the M0 walnut/peach-mat room anchor.",
-      "fiveRuleAudit": {
-        "passedAllFiveRules": true,
-        "rule1AudioMuteIndependence": true,
-        "rule2ProductMechanismSlot0to4s": true,
-        "rule3CrossBrandSwapability": true,
-        "rule4Survivor21dAnd5AdSets": true,
-        "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.4667,
-        "daysRunningObserved": 40,
-        "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
-      },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
-    },
-    {
-      "id": "FMT-HARV-PHL-21",
-      "formatScope": "product_specific",
-      "targetStoreSlug": "floating-wall-pod",
-      "title": "Away-Style overhead bin compression pack-out (Adapted for Pheeloa)",
-      "mediaType": "image",
-      "structureMode": "Static 4:5 High-Contrast Gadgets/EDC Conversion Card",
-      "hasSlices": false,
-      "sourceRef": "24/7 Live-Scraped Store — Away (awaytravel.com · 881K/mo views)",
-      "sourceBrand": "Away",
-      "sourceDomain": "awaytravel.com",
-      "daysRunningObserved": 49,
-      "adSetDuplicatesObserved": 13,
-      "momentumScore": 86.2,
-      "durationSec": 0,
-      "scrollStopMechanism": "Distilled from Away's ~$147 AOV storefront (Away x Fishwife Aluminum Mini Crossbody in T): clean single-glance visual contrast + 3 bullet proof points.",
-      "whyEachCutExists": [
-        "Captures cold Meta+Google feed scrollers with zero fluff and high price-to-value clarity."
-      ],
-      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Away's gadgets/edc framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
-      "fiveRuleAudit": {
-        "passedAllFiveRules": true,
-        "rule1AudioMuteIndependence": true,
-        "rule2ProductMechanismSlot0to4s": true,
-        "rule3CrossBrandSwapability": true,
-        "rule4Survivor21dAnd5AdSets": true,
-        "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.4706,
-        "daysRunningObserved": 49,
-        "adSetDuplicatesObserved": 13,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
-      },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
-    },
-    {
-      "id": "FMT-HARV-UNI-22",
-      "formatScope": "universal",
-      "targetStoreSlug": null,
-      "title": "Skylight (Gifting) — family wall organizer Video SOP",
+      "title": "Pheeloa × Govee Tiered Multi-Unit Bundle Anchoring (Home/Lighting Mechanics)",
       "mediaType": "video",
-      "structureMode": "4-Cut Gifting Physical Proof & Offer Flow (13s)",
+      "structureMode": "Tiered Multi-Unit Bundle Anchoring · 14s Multi-Cut (Google)",
       "hasSlices": true,
-      "sourceRef": "24/7 Live-Scraped Store — Skylight (ourskylight.com · 1037K/mo views)",
-      "sourceBrand": "Skylight",
-      "sourceDomain": "ourskylight.com",
-      "daysRunningObserved": 50,
-      "adSetDuplicatesObserved": 14,
-      "momentumScore": 86.2,
-      "durationSec": 13,
-      "scrollStopMechanism": "Opens on family wall organizer in seconds 0–3 (mute-legible), proves hardware/product mechanism in Cut 2, shows real-room fit in Cut 3, and closes on multi-unit bundle value.",
+      "sourceRef": "24/7 Live-Scraped Store — Govee (us.govee.com · 6182K/mo views)",
+      "sourceBrand": "Govee",
+      "sourceDomain": "us.govee.com",
+      "daysRunningObserved": 28,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 92.6,
+      "durationSec": 14,
+      "scrollStopMechanism": "Harvested from Govee (us.govee.com) selling \"Home/Lighting\" at ~$68 AOV with Judge.me: executes single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown.",
       "whyEachCutExists": [
-        "0.0–3.2s: Scroll-stop physical or spatial contrast hook.",
-        "3.2–6.8s: Close-up mechanism & build-quality proof.",
-        "6.8–10.2s: Real-room lifestyle payoff.",
-        "10.2–13.0s: Bundle savings & 90-day guarantee CTA."
+        "0–3s: Tiered Multi-Unit Bundle Anchoring visual hook inspired by Govee.",
+        "3–8s: Live physical proof (single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown).",
+        "8–14s: Judge.me bundle/upsell close & risk-free guarantee."
       ],
-      "pheeloaAdaptation": "Swap Skylight's hero SKU for Pheeloa's 260mm floating bar + 1–4 disc inner cup on the M0 walnut/peach-mat room anchor.",
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7692,
+        "daysRunningObserved": 28,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-05",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Eufy Gift-Reaction & Emotional Keepsake (Home/Lighting Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Gift-Reaction & Emotional Keepsake · 16s Multi-Cut (AppLovin+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Eufy (eufy.com · 4250K/mo views)",
+      "sourceBrand": "Eufy",
+      "sourceDomain": "eufy.com",
+      "daysRunningObserved": 29,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 92.4,
+      "durationSec": 16,
+      "scrollStopMechanism": "Harvested from Eufy (eufy.com) selling \"Home/Lighting\" at ~$68 AOV with Judge.me: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "0–3s: Gift-Reaction & Emotional Keepsake visual hook inspired by Eufy.",
+        "3–8s: Live physical proof (partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close).",
+        "8–16s: Judge.me bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7179,
+        "daysRunningObserved": 29,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-06",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Ledger (Gadgets/EDC) — Day-to-Night Ambient Room Shift (Shopify Direct · ~$68 AOV · 12 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Day-to-Night Ambient Room Shift (Shopify Direct + Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Ledger (ledger.com · 5532K/mo views)",
+      "sourceBrand": "Ledger",
+      "sourceDomain": "ledger.com",
+      "daysRunningObserved": 30,
+      "adSetDuplicatesObserved": 11,
+      "momentumScore": 92.3,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Ledger (ledger.com) selling \"Gadgets/EDC\" at ~$68 AOV with Shopify Direct: executes crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow.",
+      "whyEachCutExists": [
+        "Distills Ledger's Gadgets/EDC value anchor into a single-frame Google thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Ledger's \"Gadgets/EDC\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7619,
+        "daysRunningObserved": 30,
+        "adSetDuplicatesObserved": 11,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-07",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × PLAUD Macro Materials & Engineering Cutaway (Plaud Note Pro - The Most Advanced AI Note Taker Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Macro Materials & Engineering Cutaway · 14s Multi-Cut (Meta+Google+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — PLAUD (plaud.ai · 1935K/mo views)",
+      "sourceBrand": "PLAUD",
+      "sourceDomain": "plaud.ai",
+      "daysRunningObserved": 31,
+      "adSetDuplicatesObserved": 12,
+      "momentumScore": 91.1,
+      "durationSec": 14,
+      "scrollStopMechanism": "Harvested from PLAUD (plaud.ai) selling \"Plaud Note Pro - The Most Advanced AI Note Taker\" & \"Plaud Note Pro\" at ~$134 AOV with Klaviyo: executes extreme macro finish texture -> internal magnet/coil spec callout -> silent load-bearing hold.",
+      "whyEachCutExists": [
+        "0–3s: Macro Materials & Engineering Cutaway visual hook inspired by Plaud Note Pro - The Most Advanced AI Note Taker.",
+        "3–8s: Live physical proof (extreme macro finish texture -> internal magnet/coil spec callout -> silent load-bearing hold).",
+        "8–14s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run extreme macro finish texture -> internal magnet/coil spec callout -> silent load-bearing hold with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7647,
+        "daysRunningObserved": 31,
+        "adSetDuplicatesObserved": 12,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-08",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Aqara Creator Top-3 Reasons Listicle (Home/Lighting Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Creator Top-3 Reasons Listicle · 15s Multi-Cut (Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Aqara (aqara.com · 2978K/mo views)",
+      "sourceBrand": "Aqara",
+      "sourceDomain": "aqara.com",
+      "daysRunningObserved": 32,
+      "adSetDuplicatesObserved": 13,
+      "momentumScore": 90.4,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from Aqara (aqara.com) selling \"Home/Lighting\" at ~$68 AOV with Microsoft Clarity: executes finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap.",
+      "whyEachCutExists": [
+        "0–3s: Creator Top-3 Reasons Listicle visual hook inspired by Aqara.",
+        "3–8s: Live physical proof (finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap).",
+        "8–15s: Microsoft Clarity bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7105,
+        "daysRunningObserved": 32,
+        "adSetDuplicatesObserved": 13,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-10",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "BLUETTI (Gadgets/EDC) — Skepticism vs Physical Measurement (Klaviyo · ~$1824 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Google+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — BLUETTI (bluettipower.com · 1024K/mo views)",
+      "sourceBrand": "BLUETTI",
+      "sourceDomain": "bluettipower.com",
+      "daysRunningObserved": 34,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 89.7,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from BLUETTI (bluettipower.com) selling \"Elite 200 mini + 350W + Charger 2\" & \"Elite 200 mini + 500W + Charger 2\" at ~$1824 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by Elite 200 mini + 350W + Charger 2.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace BLUETTI's \"Elite 200 mini + 350W + Charger 2\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4722,
+        "daysRunningObserved": 34,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-13",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Meross Gift-Reaction & Emotional Keepsake (Meross Smart Wi-Fi DIY Switch, MSS710HK Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Gift-Reaction & Emotional Keepsake · 16s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Meross (shop.meross.com · 2344K/mo views)",
+      "sourceBrand": "Meross",
+      "sourceDomain": "shop.meross.com",
+      "daysRunningObserved": 37,
+      "adSetDuplicatesObserved": 18,
+      "momentumScore": 89.6,
+      "durationSec": 16,
+      "scrollStopMechanism": "Harvested from Meross (shop.meross.com) selling \"Meross Smart Wi-Fi DIY Switch, MSS710HK\" & \"Meross Battery Operated Thread Thermos\" at ~$40 AOV with Shopify Direct: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "0–3s: Gift-Reaction & Emotional Keepsake visual hook inspired by Meross Smart Wi-Fi DIY Switch, MSS710HK.",
+        "3–8s: Live physical proof (partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close).",
+        "8–16s: Shopify Direct bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.475,
+        "daysRunningObserved": 37,
+        "adSetDuplicatesObserved": 18,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-19",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × POP MART Side-by-Side Clutter Replacement (Collectibles/Toys Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Side-by-Side Clutter Replacement · 12s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — POP MART (popmart.com · 1207K/mo views)",
+      "sourceBrand": "POP MART",
+      "sourceDomain": "popmart.com",
+      "daysRunningObserved": 43,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 88,
+      "durationSec": 12,
+      "scrollStopMechanism": "Harvested from POP MART (popmart.com) selling \"Collectibles/Toys\" at ~$68 AOV with Shopify Direct: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "0–3s: Side-by-Side Clutter Replacement visual hook inspired by POP MART.",
+        "3–8s: Live physical proof (messy old shelf/box clutter on left vs clean vertical floating showcase on right).",
+        "8–12s: Shopify Direct bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run messy old shelf/box clutter on left vs clean vertical floating showcase on right with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
       "fiveRuleAudit": {
         "passedAllFiveRules": true,
         "rule1AudioMuteIndependence": true,
@@ -3008,11 +3296,1699 @@
         "rule4Survivor21dAnd5AdSets": true,
         "rule5NoveltyAgainstLibrary": true,
         "noveltyDistance": 0.4737,
-        "daysRunningObserved": 50,
-        "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:43:52.126Z"
+        "daysRunningObserved": 43,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
       },
-      "harvestedAt": "2026-12-12T08:43:52.126Z"
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-21",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Away Gift-Reaction & Emotional Keepsake (Away x Fishwife Aluminum Mini Crossbody in Tin S Mechanics)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Gift-Reaction & Emotional Keepsake (Klaviyo + Meta+Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Away (awaytravel.com · 881K/mo views)",
+      "sourceBrand": "Away",
+      "sourceDomain": "awaytravel.com",
+      "daysRunningObserved": 45,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 87.7,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Away (awaytravel.com) selling \"Away x Fishwife Aluminum Mini Crossbody in Tin S\" & \"The Large Flex 3 in Salt White\" at ~$147 AOV with Klaviyo: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "Distills Away's Away x Fishwife Aluminum Mini Crossbody in Tin S value anchor into a single-frame Meta+Google thumbstop."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5122,
+        "daysRunningObserved": 45,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:20:43.871Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-26",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Aura Frames (Gifting) — emotional doorway gift reveal",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Meta+TikTok+Google+Pinterest+Snap+AppLovin+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Aura Frames (auraframes.com · 255K/mo views)",
+      "sourceBrand": "Aura Frames",
+      "sourceDomain": "auraframes.com",
+      "daysRunningObserved": 50,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 87.3,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from Aura Frames (auraframes.com) selling \"Gifting\" at ~$68 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by Aura Frames.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Aura Frames's \"Gifting\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5128,
+        "daysRunningObserved": 50,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-34",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Benchmade (Gadgets/EDC) — Skepticism vs Physical Measurement (Klaviyo · ~$155 AOV · 33 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Benchmade (benchmade.com · 428K/mo views)",
+      "sourceBrand": "Benchmade",
+      "sourceDomain": "benchmade.com",
+      "daysRunningObserved": 58,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 86.4,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from Benchmade (benchmade.com) selling \"Osborne | Taiga Green | Reverse Tanto\" & \"3 Piece Set | Limited Edition | Sand C\" at ~$155 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by Osborne | Taiga Green | Reverse Tanto.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Benchmade's \"Osborne | Taiga Green | Reverse Tanto\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.475,
+        "daysRunningObserved": 58,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-35",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Topo Designs Side-by-Side Clutter Replacement (Topo Designs x Pine Printshop Enjoy The Ride Ban Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Side-by-Side Clutter Replacement · 12s Multi-Cut (Meta+TikTok+Google+Pinterest+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Topo Designs (topodesigns.com · 195K/mo views)",
+      "sourceBrand": "Topo Designs",
+      "sourceDomain": "topodesigns.com",
+      "daysRunningObserved": 59,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 86.4,
+      "durationSec": 12,
+      "scrollStopMechanism": "Harvested from Topo Designs (topodesigns.com) selling \"Topo Designs x Pine Printshop Enjoy The Ride Ban\" & \"Alpine High Label Hoodie - Final Sale\" at ~$77 AOV with Klaviyo: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "0–3s: Side-by-Side Clutter Replacement visual hook inspired by Topo Designs x Pine Printshop Enjoy The Ride Ban.",
+        "3–8s: Live physical proof (messy old shelf/box clutter on left vs clean vertical floating showcase on right).",
+        "8–12s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run messy old shelf/box clutter on left vs clean vertical floating showcase on right with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4667,
+        "daysRunningObserved": 59,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-42",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Lovevery (Baby/Family) — stage-by-stage developmental breakdown",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Skepticism vs Physical Measurement (Klaviyo + Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Lovevery (lovevery.com · 342K/mo views)",
+      "sourceBrand": "Lovevery",
+      "sourceDomain": "lovevery.com",
+      "daysRunningObserved": 66,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 85.9,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Lovevery (lovevery.com) selling \"Baby/Family\" at ~$68 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "Distills Lovevery's Baby/Family value anchor into a single-frame Google thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Lovevery's \"Baby/Family\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4848,
+        "daysRunningObserved": 66,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-58",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "The Woobles (Collectibles/Toys) — beginner proof step-by-step unboxing",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — The Woobles (thewoobles.com · 316K/mo views)",
+      "sourceBrand": "The Woobles",
+      "sourceDomain": "thewoobles.com",
+      "daysRunningObserved": 28,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 85.5,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from The Woobles (thewoobles.com) selling \"All in One Piece Bundle\" & \"Nami Crochet Kit\" at ~$40 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by All in One Piece Bundle.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace The Woobles's \"All in One Piece Bundle\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4865,
+        "daysRunningObserved": 28,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-59",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × TORRAS Side-by-Side Clutter Replacement ([US Plug] FlashEye-Dot Smart Interactive Display Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Side-by-Side Clutter Replacement · 12s Multi-Cut (Google+Reddit+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — TORRAS (torraslife.com · 164K/mo views)",
+      "sourceBrand": "TORRAS",
+      "sourceDomain": "torraslife.com",
+      "daysRunningObserved": 29,
+      "adSetDuplicatesObserved": 16,
+      "momentumScore": 85.5,
+      "durationSec": 12,
+      "scrollStopMechanism": "Harvested from TORRAS (torraslife.com) selling \"[US Plug] FlashEye-Dot Smart Interactive Display\" & \"[US Only] FlashEye Pro 3-in-1 Charger \" at ~$67 AOV with Judge.me: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "0–3s: Side-by-Side Clutter Replacement visual hook inspired by [US Plug] FlashEye-Dot Smart Interactive Display.",
+        "3–8s: Live physical proof (messy old shelf/box clutter on left vs clean vertical floating showcase on right).",
+        "8–12s: Judge.me bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run messy old shelf/box clutter on left vs clean vertical floating showcase on right with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4872,
+        "daysRunningObserved": 29,
+        "adSetDuplicatesObserved": 16,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-60",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × NECA Store Tiered Multi-Unit Bundle Anchoring (Teenage Mutant Ninja Turtles (Cartoon) - Jersey  Mechanics)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Tiered Multi-Unit Bundle Anchoring (Klaviyo + Meta+Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — NECA Store (store.necaonline.com · 261K/mo views)",
+      "sourceBrand": "NECA Store",
+      "sourceDomain": "store.necaonline.com",
+      "daysRunningObserved": 30,
+      "adSetDuplicatesObserved": 17,
+      "momentumScore": 85.4,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from NECA Store (store.necaonline.com) selling \"Teenage Mutant Ninja Turtles (Cartoon) - Jersey \" & \"Teenage Mutant Ninja Turtles (1990 Mov\" at ~$40 AOV with Klaviyo: executes single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown.",
+      "whyEachCutExists": [
+        "Distills NECA Store's Teenage Mutant Ninja Turtles (Cartoon) - Jersey  value anchor into a single-frame Meta+Google thumbstop."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4722,
+        "daysRunningObserved": 30,
+        "adSetDuplicatesObserved": 17,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-66",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Glorious Gaming (Gadgets/EDC) — Skepticism vs Physical Measurement (Klaviyo · ~$145 AOV · 42 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Skepticism vs Physical Measurement (Klaviyo + Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Glorious Gaming (gloriousgaming.com · 164K/mo views)",
+      "sourceBrand": "Glorious Gaming",
+      "sourceDomain": "gloriousgaming.com",
+      "daysRunningObserved": 36,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 85.3,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Glorious Gaming (gloriousgaming.com) selling \"GHS Wireless InfinitePlay Headset + GMMK 3 PRO 7\" & \"GMMK 3 100% North-Facing Wired HE ISO\" at ~$145 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "Distills Glorious Gaming's GHS Wireless InfinitePlay Headset + GMMK 3 PRO 7 value anchor into a single-frame Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Glorious Gaming's \"GHS Wireless InfinitePlay Headset + GMMK 3 PRO 7\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4878,
+        "daysRunningObserved": 36,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-67",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Alpaka Gear Side-by-Side Clutter Replacement (Snap Sling Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Side-by-Side Clutter Replacement · 12s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Alpaka Gear (alpakagear.com · 187K/mo views)",
+      "sourceBrand": "Alpaka Gear",
+      "sourceDomain": "alpakagear.com",
+      "daysRunningObserved": 37,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 85.3,
+      "durationSec": 12,
+      "scrollStopMechanism": "Harvested from Alpaka Gear (alpakagear.com) selling \"Snap Sling\" & \"Cafe Tote - Code Black Coffee Edition\" at ~$122 AOV with Klaviyo: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "0–3s: Side-by-Side Clutter Replacement visual hook inspired by Snap Sling.",
+        "3–8s: Live physical proof (messy old shelf/box clutter on left vs clean vertical floating showcase on right).",
+        "8–12s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run messy old shelf/box clutter on left vs clean vertical floating showcase on right with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4615,
+        "daysRunningObserved": 37,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-72",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Inside Weather Creator Top-3 Reasons Listicle (Kael Plush Accent Chair in Frost | Corduroy Mechanics)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Creator Top-3 Reasons Listicle (Klaviyo + Meta+Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Inside Weather (insideweather.com · 86K/mo views)",
+      "sourceBrand": "Inside Weather",
+      "sourceDomain": "insideweather.com",
+      "daysRunningObserved": 42,
+      "adSetDuplicatesObserved": 13,
+      "momentumScore": 85.2,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Inside Weather (insideweather.com) selling \"Kael Plush Accent Chair in Frost | Corduroy\" & \"Kael Plush Accent Chair in Mocha | Cor\" at ~$2128 AOV with Klaviyo: executes finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap.",
+      "whyEachCutExists": [
+        "Distills Inside Weather's Kael Plush Accent Chair in Frost | Corduroy value anchor into a single-frame Meta+Google thumbstop."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5,
+        "daysRunningObserved": 42,
+        "adSetDuplicatesObserved": 13,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-73",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Moment Unboxing & First-60s Setup (M-Series | 37mm Cine CPL Filter - Open Box Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Unboxing & First-60s Setup · 15s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Moment (shopmoment.com · 224K/mo views)",
+      "sourceBrand": "Moment",
+      "sourceDomain": "shopmoment.com",
+      "daysRunningObserved": 43,
+      "adSetDuplicatesObserved": 14,
+      "momentumScore": 85.2,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from Moment (shopmoment.com) selling \"M-Series | 37mm Cine CPL Filter - Open Box\" & \"Tele 58mm Mobile Lens - Used - M-Serie\" at ~$67 AOV with Judge.me: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
+      "whyEachCutExists": [
+        "0–3s: Unboxing & First-60s Setup visual hook inspired by M-Series | 37mm Cine CPL Filter - Open Box.",
+        "3–8s: Live physical proof (tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff).",
+        "8–15s: Judge.me bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4773,
+        "daysRunningObserved": 43,
+        "adSetDuplicatesObserved": 14,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-83",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Quad Lock Side-by-Side Clutter Replacement (MAG Cases - Triumph Heritage Edition Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Side-by-Side Clutter Replacement · 12s Multi-Cut (TikTok+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Quad Lock (quadlockcase.com · 131K/mo views)",
+      "sourceBrand": "Quad Lock",
+      "sourceDomain": "quadlockcase.com",
+      "daysRunningObserved": 53,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 85.1,
+      "durationSec": 12,
+      "scrollStopMechanism": "Harvested from Quad Lock (quadlockcase.com) selling \"MAG Cases - Triumph Heritage Edition\" & \"Bike Kits - Triumph Heritage Edition\" at ~$72 AOV with Klaviyo: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "0–3s: Side-by-Side Clutter Replacement visual hook inspired by MAG Cases - Triumph Heritage Edition.",
+        "3–8s: Live physical proof (messy old shelf/box clutter on left vs clean vertical floating showcase on right).",
+        "8–12s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run messy old shelf/box clutter on left vs clean vertical floating showcase on right with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4737,
+        "daysRunningObserved": 53,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-84",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Baked by Melissa Tiered Multi-Unit Bundle Anchoring (Caramel Crunch Cupcake Mechanics)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Tiered Multi-Unit Bundle Anchoring (Klaviyo + Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Baked by Melissa (bakedbymelissa.com · 132K/mo views)",
+      "sourceBrand": "Baked by Melissa",
+      "sourceDomain": "bakedbymelissa.com",
+      "daysRunningObserved": 54,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 85.1,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Baked by Melissa (bakedbymelissa.com) selling \"Caramel Crunch Cupcake\" & \"Tinsel Time Cupcakes 50-Pack\" at ~$70 AOV with Klaviyo: executes single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown.",
+      "whyEachCutExists": [
+        "Distills Baked by Melissa's Caramel Crunch Cupcake value anchor into a single-frame Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4722,
+        "daysRunningObserved": 54,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-88",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Levain Bakery Creator Top-3 Reasons Listicle (Black & White Chocolate Chip Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Creator Top-3 Reasons Listicle · 15s Multi-Cut (Reddit)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Levain Bakery (levainbakery.com · 180K/mo views)",
+      "sourceBrand": "Levain Bakery",
+      "sourceDomain": "levainbakery.com",
+      "daysRunningObserved": 58,
+      "adSetDuplicatesObserved": 13,
+      "momentumScore": 85.1,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from Levain Bakery (levainbakery.com) selling \"Black & White Chocolate Chip\" & \"Holiday Cookie Assortment\" at ~$45 AOV with Klaviyo: executes finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap.",
+      "whyEachCutExists": [
+        "0–3s: Creator Top-3 Reasons Listicle visual hook inspired by Black & White Chocolate Chip.",
+        "3–8s: Live physical proof (finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap).",
+        "8–15s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run finger-count '3 reasons I switched' -> #1 space, #2 clean cable/mount, #3 instant swap with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4737,
+        "daysRunningObserved": 58,
+        "adSetDuplicatesObserved": 13,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-90",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Vosges Haut-Chocolat (Gifting) — Skepticism vs Physical Measurement (Klaviyo · ~$58 AOV · 50 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Skepticism vs Physical Measurement (Klaviyo + Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Vosges Haut-Chocolat (vosgeschocolate.com · 133K/mo views)",
+      "sourceBrand": "Vosges Haut-Chocolat",
+      "sourceDomain": "vosgeschocolate.com",
+      "daysRunningObserved": 60,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 85.1,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Vosges Haut-Chocolat (vosgeschocolate.com) selling \"Cacao Extra Caramels\" & \"Le Jardin de Cacao Advent Calendar\" at ~$58 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "Distills Vosges Haut-Chocolat's Cacao Extra Caramels value anchor into a single-frame Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Vosges Haut-Chocolat's \"Cacao Extra Caramels\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5,
+        "daysRunningObserved": 60,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-94",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Sabai Design (Home/Lighting) — Day-to-Night Ambient Room Shift (Klaviyo · ~$2145 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Day-to-Night Ambient Room Shift · 11s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Sabai Design (sabai.design · 19K/mo views)",
+      "sourceBrand": "Sabai Design",
+      "sourceDomain": "sabai.design",
+      "daysRunningObserved": 64,
+      "adSetDuplicatesObserved": 19,
+      "momentumScore": 85,
+      "durationSec": 11,
+      "scrollStopMechanism": "Harvested from Sabai Design (sabai.design) selling \"The Lumbar Pillow in Cactus Leather\" & \"The Lumbar Pillow in Hemp Blend\" at ~$2145 AOV with Klaviyo: executes crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow.",
+      "whyEachCutExists": [
+        "0–3s: Day-to-Night Ambient Room Shift visual hook inspired by The Lumbar Pillow in Cactus Leather.",
+        "3–8s: Live physical proof (crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow).",
+        "8–11s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Sabai Design's \"The Lumbar Pillow in Cactus Leather\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4634,
+        "daysRunningObserved": 64,
+        "adSetDuplicatesObserved": 19,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-99",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Alo Yoga (Apparel/Footwear) — Side-by-Side Clutter Replacement (Attentive · ~$118 AOV · 50 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Side-by-Side Clutter Replacement (Attentive + Meta+Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Alo Yoga (aloyoga.com · 3178K/mo views)",
+      "sourceBrand": "Alo Yoga",
+      "sourceDomain": "aloyoga.com",
+      "daysRunningObserved": 69,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 92.7,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Alo Yoga (aloyoga.com) selling \"Fresh Mini Scrunchie 3-Pack - Bright Red/Candy H\" & \"Airlift Disco Daze Onesie - Black\" at ~$118 AOV with Attentive: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "Distills Alo Yoga's Fresh Mini Scrunchie 3-Pack - Bright Red/Candy H value anchor into a single-frame Meta+Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Alo Yoga's \"Fresh Mini Scrunchie 3-Pack - Bright Red/Candy H\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5833,
+        "daysRunningObserved": 69,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-100",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Momcozy Tiered Multi-Unit Bundle Anchoring (Momcozy Lactation Cookies（2-Pack Trial） Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Tiered Multi-Unit Bundle Anchoring · 14s Multi-Cut (Meta+TikTok+Google+Pinterest+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Momcozy (momcozy.com · 815K/mo views)",
+      "sourceBrand": "Momcozy",
+      "sourceDomain": "momcozy.com",
+      "daysRunningObserved": 70,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 89.4,
+      "durationSec": 14,
+      "scrollStopMechanism": "Harvested from Momcozy (momcozy.com) selling \"Momcozy Lactation Cookies（2-Pack Trial）\" & \"Momcozy LaceEase Diamond Seamless Nurs\" at ~$75 AOV with Klaviyo: executes single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown.",
+      "whyEachCutExists": [
+        "0–3s: Tiered Multi-Unit Bundle Anchoring visual hook inspired by Momcozy Lactation Cookies（2-Pack Trial）.",
+        "3–8s: Live physical proof (single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown).",
+        "8–14s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4865,
+        "daysRunningObserved": 70,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-101",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Gymshark (Apparel/Footwear) — squat-proof seam tension check",
+      "mediaType": "video",
+      "structureMode": "Gift-Reaction & Emotional Keepsake · 16s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Gymshark (gymshark.com · 2293K/mo views)",
+      "sourceBrand": "Gymshark",
+      "sourceDomain": "gymshark.com",
+      "daysRunningObserved": 71,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 89.3,
+      "durationSec": 16,
+      "scrollStopMechanism": "Harvested from Gymshark (gymshark.com) selling \"Gymshark Running Elite Crew Sock Single - White/\" & \"Gymshark Sleek Backpack - Shadow Blue\" at ~$38 AOV with Shopify Direct: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "0–3s: Gift-Reaction & Emotional Keepsake visual hook inspired by Gymshark Running Elite Crew Sock Single - White/.",
+        "3–8s: Live physical proof (partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close).",
+        "8–16s: Shopify Direct bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Gymshark's \"Gymshark Running Elite Crew Sock Single - White/\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5577,
+        "daysRunningObserved": 71,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-103",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Stanley (Kitchen) — 24-hour ice rattle endurance proof",
+      "mediaType": "video",
+      "structureMode": "Macro Materials & Engineering Cutaway · 14s Multi-Cut (Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Stanley (stanley1913.com · 1806K/mo views)",
+      "sourceBrand": "Stanley",
+      "sourceDomain": "stanley1913.com",
+      "daysRunningObserved": 73,
+      "adSetDuplicatesObserved": 12,
+      "momentumScore": 88.9,
+      "durationSec": 14,
+      "scrollStopMechanism": "Harvested from Stanley (stanley1913.com) selling \"Everyday Camp Cup | 12 OZ\" & \"The Flowstate™ Spring Bottle | 20 OZ\" at ~$40 AOV with Klaviyo: executes extreme macro finish texture -> internal magnet/coil spec callout -> silent load-bearing hold.",
+      "whyEachCutExists": [
+        "0–3s: Macro Materials & Engineering Cutaway visual hook inspired by Everyday Camp Cup | 12 OZ.",
+        "3–8s: Live physical proof (extreme macro finish texture -> internal magnet/coil spec callout -> silent load-bearing hold).",
+        "8–14s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Stanley's \"Everyday Camp Cup | 12 OZ\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4667,
+        "daysRunningObserved": 73,
+        "adSetDuplicatesObserved": 12,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-105",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "PETLIBRO (Pets) — Unboxing & First-60s Setup (Judge.me · ~$154 AOV · 41 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Unboxing & First-60s Setup (Judge.me + TikTok+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — PETLIBRO (petlibro.com · 931K/mo views)",
+      "sourceBrand": "PETLIBRO",
+      "sourceDomain": "petlibro.com",
+      "daysRunningObserved": 75,
+      "adSetDuplicatesObserved": 14,
+      "momentumScore": 88.5,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from PETLIBRO (petlibro.com) selling \"Dockstream 2 Cordless Smart Fountain 3-Month Ext\" & \"Luma Waste Drawer Liners 12 Pack – Sup\" at ~$154 AOV with Judge.me: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
+      "whyEachCutExists": [
+        "Distills PETLIBRO's Dockstream 2 Cordless Smart Fountain 3-Month Ext value anchor into a single-frame TikTok+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace PETLIBRO's \"Dockstream 2 Cordless Smart Fountain 3-Month Ext\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.587,
+        "daysRunningObserved": 75,
+        "adSetDuplicatesObserved": 14,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-106",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Yoto (Baby/Family) — Skepticism vs Physical Measurement (Trustpilot · ~$9 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Yoto (us.yotoplay.com · 2085K/mo views)",
+      "sourceBrand": "Yoto",
+      "sourceDomain": "us.yotoplay.com",
+      "daysRunningObserved": 76,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 88.4,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from Yoto (us.yotoplay.com) selling \"Rocky's Rockin' Rocket: Adventures in Space Pack\" & \"Scratch Garden - Songs in the Key of B\" at ~$9 AOV with Trustpilot: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by Rocky's Rockin' Rocket: Adventures in Space Pack.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Trustpilot bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Yoto's \"Rocky's Rockin' Rocket: Adventures in Space Pack\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5128,
+        "daysRunningObserved": 76,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-109",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "CrunchLabs (Baby/Family) — Gift-Reaction & Emotional Keepsake (Klaviyo · ~$70 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Gift-Reaction & Emotional Keepsake · 16s Multi-Cut (Meta+TikTok+Google+Pinterest+AppLovin+Reddit+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — CrunchLabs (crunchlabs.com · 271K/mo views)",
+      "sourceBrand": "CrunchLabs",
+      "sourceDomain": "crunchlabs.com",
+      "daysRunningObserved": 25,
+      "adSetDuplicatesObserved": 18,
+      "momentumScore": 87.6,
+      "durationSec": 16,
+      "scrollStopMechanism": "Harvested from CrunchLabs (crunchlabs.com) selling \"CrunchLabs Logo Hoodie (Black)\" & \"Camp CrunchLabs Logo T-Shirt (Green)\" at ~$70 AOV with Klaviyo: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "0–3s: Gift-Reaction & Emotional Keepsake visual hook inspired by CrunchLabs Logo Hoodie (Black).",
+        "3–8s: Live physical proof (partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close).",
+        "8–16s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace CrunchLabs's \"CrunchLabs Logo Hoodie (Black)\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5116,
+        "daysRunningObserved": 25,
+        "adSetDuplicatesObserved": 18,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-110",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Rothy's (Apparel/Footwear) — Day-to-Night Ambient Room Shift (Yotpo · ~$115 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Day-to-Night Ambient Room Shift · 11s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Rothy's (rothys.com · 657K/mo views)",
+      "sourceBrand": "Rothy's",
+      "sourceDomain": "rothys.com",
+      "daysRunningObserved": 26,
+      "adSetDuplicatesObserved": 19,
+      "momentumScore": 87.1,
+      "durationSec": 11,
+      "scrollStopMechanism": "Harvested from Rothy's (rothys.com) selling \"The Cozy Bit Loafer Mule - ReVelvet™ Black\" & \"The Classic Tote - Cheetah Stripe\" at ~$115 AOV with Yotpo: executes crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow.",
+      "whyEachCutExists": [
+        "0–3s: Day-to-Night Ambient Room Shift visual hook inspired by The Cozy Bit Loafer Mule - ReVelvet™ Black.",
+        "3–8s: Live physical proof (crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow).",
+        "8–11s: Yotpo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Rothy's's \"The Cozy Bit Loafer Mule - ReVelvet™ Black\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4884,
+        "daysRunningObserved": 26,
+        "adSetDuplicatesObserved": 19,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-111",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Glossier (Beauty/Skincare) — Macro Materials & Engineering Cutaway (Klaviyo · ~$31 AOV · 49 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Macro Materials & Engineering Cutaway (Klaviyo + Meta+Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Glossier (glossier.com · 760K/mo views)",
+      "sourceBrand": "Glossier",
+      "sourceDomain": "glossier.com",
+      "daysRunningObserved": 27,
+      "adSetDuplicatesObserved": 20,
+      "momentumScore": 87,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Glossier (glossier.com) selling \"Odds + Ends Trinket Tray\" & \"Every Single Balm Set\" at ~$31 AOV with Klaviyo: executes extreme macro finish texture -> internal magnet/coil spec callout -> silent load-bearing hold.",
+      "whyEachCutExists": [
+        "Distills Glossier's Odds + Ends Trinket Tray value anchor into a single-frame Meta+Google thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Glossier's \"Odds + Ends Trinket Tray\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4667,
+        "daysRunningObserved": 27,
+        "adSetDuplicatesObserved": 20,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-113",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "HexClad (Kitchen) — skeptic comment sticker + metal utensil torture test",
+      "mediaType": "video",
+      "structureMode": "Unboxing & First-60s Setup · 15s Multi-Cut (Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — HexClad (hexclad.com · 594K/mo views)",
+      "sourceBrand": "HexClad",
+      "sourceDomain": "hexclad.com",
+      "daysRunningObserved": 29,
+      "adSetDuplicatesObserved": 6,
+      "momentumScore": 86.8,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from HexClad (hexclad.com) selling \"Hybrid Bakeware Set, 6-pc\" & \"Wine Chiller (Chrome)\" at ~$139 AOV with Klaviyo: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
+      "whyEachCutExists": [
+        "0–3s: Unboxing & First-60s Setup visual hook inspired by Hybrid Bakeware Set, 6-pc.",
+        "3–8s: Live physical proof (tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff).",
+        "8–15s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace HexClad's \"Hybrid Bakeware Set, 6-pc\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5227,
+        "daysRunningObserved": 29,
+        "adSetDuplicatesObserved": 6,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-114",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "RYZE (Health/Supplements) — coffee jitter crash vs calm mushroom focus",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Skepticism vs Physical Measurement (Klaviyo + Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — RYZE (ryzesuperfoods.com · 435K/mo views)",
+      "sourceBrand": "RYZE",
+      "sourceDomain": "ryzesuperfoods.com",
+      "daysRunningObserved": 30,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 86.8,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from RYZE (ryzesuperfoods.com) selling \"Ritual Set Jar\" & \"FREE Rye Plushie\" at ~$63 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "Distills RYZE's Ritual Set Jar value anchor into a single-frame Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace RYZE's \"Ritual Set Jar\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5128,
+        "daysRunningObserved": 30,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-115",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Mott & Bow (Apparel/Footwear) — Side-by-Side Clutter Replacement (Klaviyo · ~$85 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Side-by-Side Clutter Replacement · 12s Multi-Cut (Meta+TikTok+Google+Pinterest+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Mott & Bow (mottandbow.com · 233K/mo views)",
+      "sourceBrand": "Mott & Bow",
+      "sourceDomain": "mottandbow.com",
+      "daysRunningObserved": 31,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 86.7,
+      "durationSec": 12,
+      "scrollStopMechanism": "Harvested from Mott & Bow (mottandbow.com) selling \"Lounge Wide Waistband Shorts\" & \"Lounge Wide Waistband Shorts\" at ~$85 AOV with Klaviyo: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "0–3s: Side-by-Side Clutter Replacement visual hook inspired by Lounge Wide Waistband Shorts.",
+        "3–8s: Live physical proof (messy old shelf/box clutter on left vs clean vertical floating showcase on right).",
+        "8–12s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Mott & Bow's \"Lounge Wide Waistband Shorts\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4634,
+        "daysRunningObserved": 31,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-117",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Allbirds (Apparel/Footwear) — cloud comfort barefoot walk",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Gift-Reaction & Emotional Keepsake (Triple Whale + Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Allbirds (allbirds.com · 529K/mo views)",
+      "sourceBrand": "Allbirds",
+      "sourceDomain": "allbirds.com",
+      "daysRunningObserved": 33,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 86.3,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Allbirds (allbirds.com) selling \"Men's Varsity Jersey - Light Grey/Verdant Green \" & \"Women's Recycled Tee - Logo - Heathere\" at ~$27 AOV with Triple Whale: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "Distills Allbirds's Men's Varsity Jersey - Light Grey/Verdant Green  value anchor into a single-frame Google thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Allbirds's \"Men's Varsity Jersey - Light Grey/Verdant Green \" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.6182,
+        "daysRunningObserved": 33,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-118",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Our Place (Kitchen) — 10-in-1 pan replaces cluttered cabinet",
+      "mediaType": "video",
+      "structureMode": "Day-to-Night Ambient Room Shift · 11s Multi-Cut (Google+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Our Place (fromourplace.com · 303K/mo views)",
+      "sourceBrand": "Our Place",
+      "sourceDomain": "fromourplace.com",
+      "daysRunningObserved": 34,
+      "adSetDuplicatesObserved": 11,
+      "momentumScore": 86.3,
+      "durationSec": 11,
+      "scrollStopMechanism": "Harvested from Our Place (fromourplace.com) selling \"Cast Iron Always Pan 10.5\"\" & \"End Grain Cutting Board\" at ~$132 AOV with Klaviyo: executes crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow.",
+      "whyEachCutExists": [
+        "0–3s: Day-to-Night Ambient Room Shift visual hook inspired by Cast Iron Always Pan 10.5\".",
+        "3–8s: Live physical proof (crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow).",
+        "8–11s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Our Place's \"Cast Iron Always Pan 10.5\"\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5,
+        "daysRunningObserved": 34,
+        "adSetDuplicatesObserved": 11,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-121",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Caraway (Kitchen) — egg slide non-toxic ceramic proof",
+      "mediaType": "video",
+      "structureMode": "Unboxing & First-60s Setup · 15s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Caraway (carawayhome.com · 417K/mo views)",
+      "sourceBrand": "Caraway",
+      "sourceDomain": "carawayhome.com",
+      "daysRunningObserved": 37,
+      "adSetDuplicatesObserved": 14,
+      "momentumScore": 86.2,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from Caraway (carawayhome.com) selling \"Kitchen\" at ~$68 AOV with Shopify Direct: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
+      "whyEachCutExists": [
+        "0–3s: Unboxing & First-60s Setup visual hook inspired by Caraway.",
+        "3–8s: Live physical proof (tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff).",
+        "8–15s: Shopify Direct bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Caraway's \"Kitchen\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4615,
+        "daysRunningObserved": 37,
+        "adSetDuplicatesObserved": 14,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-123",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Victoria Beckham Beauty (Beauty/Skincare) — Side-by-Side Clutter Replacement (Klaviyo · ~$92 AOV · 49 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Side-by-Side Clutter Replacement (Klaviyo + TikTok+Google+Pinterest+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Victoria Beckham Beauty (victoriabeckhambeauty.com · 200K/mo views)",
+      "sourceBrand": "Victoria Beckham Beauty",
+      "sourceDomain": "victoriabeckhambeauty.com",
+      "daysRunningObserved": 39,
+      "adSetDuplicatesObserved": 16,
+      "momentumScore": 86.1,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Victoria Beckham Beauty (victoriabeckhambeauty.com) selling \"Vanity Brush Collection\" & \"Foundation & Brush Set\" at ~$92 AOV with Klaviyo: executes messy old shelf/box clutter on left vs clean vertical floating showcase on right.",
+      "whyEachCutExists": [
+        "Distills Victoria Beckham Beauty's Vanity Brush Collection value anchor into a single-frame TikTok+Google+Pinterest+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Victoria Beckham Beauty's \"Vanity Brush Collection\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4634,
+        "daysRunningObserved": 39,
+        "adSetDuplicatesObserved": 16,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-126",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Beyond Yoga (Apparel/Footwear) — Day-to-Night Ambient Room Shift (Klaviyo · ~$158 AOV · 50 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Day-to-Night Ambient Room Shift (Klaviyo + Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Beyond Yoga (beyondyoga.com · 277K/mo views)",
+      "sourceBrand": "Beyond Yoga",
+      "sourceDomain": "beyondyoga.com",
+      "daysRunningObserved": 42,
+      "adSetDuplicatesObserved": 19,
+      "momentumScore": 86,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Beyond Yoga (beyondyoga.com) selling \"Spacedye™ Slim Racerback Cropped Tank\" & \"Spacedye™ Keep Pace 5\" Biker Short\" at ~$158 AOV with Klaviyo: executes crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow.",
+      "whyEachCutExists": [
+        "Distills Beyond Yoga's Spacedye™ Slim Racerback Cropped Tank value anchor into a single-frame Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Beyond Yoga's \"Spacedye™ Slim Racerback Cropped Tank\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4651,
+        "daysRunningObserved": 42,
+        "adSetDuplicatesObserved": 19,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-129",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Gorjana (Apparel/Footwear) — Unboxing & First-60s Setup (Klaviyo · ~$77 AOV · 50 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Unboxing & First-60s Setup (Klaviyo + Meta+Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Gorjana (gorjana.com · 368K/mo views)",
+      "sourceBrand": "Gorjana",
+      "sourceDomain": "gorjana.com",
+      "daysRunningObserved": 45,
+      "adSetDuplicatesObserved": 6,
+      "momentumScore": 86,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Gorjana (gorjana.com) selling \"Sun Devil Cord Bracelet (unisex)\" & \"Sun Devil Shimmer Necklace\" at ~$77 AOV with Klaviyo: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
+      "whyEachCutExists": [
+        "Distills Gorjana's Sun Devil Cord Bracelet (unisex) value anchor into a single-frame Meta+Google thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Gorjana's \"Sun Devil Cord Bracelet (unisex)\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4878,
+        "daysRunningObserved": 45,
+        "adSetDuplicatesObserved": 6,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-130",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Thrive Causemetics (Beauty/Skincare) — Skepticism vs Physical Measurement (Klaviyo · ~$74 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Meta+Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Thrive Causemetics (thrivecausemetics.com · 377K/mo views)",
+      "sourceBrand": "Thrive Causemetics",
+      "sourceDomain": "thrivecausemetics.com",
+      "daysRunningObserved": 46,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 86,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from Thrive Causemetics (thrivecausemetics.com) selling \"Long-Lash Minis\" & \"Liquid Lash™ Extensions Tubing Mascara\" at ~$74 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by Long-Lash Minis.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Thrive Causemetics's \"Long-Lash Minis\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4737,
+        "daysRunningObserved": 46,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-132",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × UNTUCKit Tiered Multi-Unit Bundle Anchoring (Flannel Gahard Shirt Mechanics)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Tiered Multi-Unit Bundle Anchoring (Yotpo + TikTok+Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — UNTUCKit (untuckit.com · 209K/mo views)",
+      "sourceBrand": "UNTUCKit",
+      "sourceDomain": "untuckit.com",
+      "daysRunningObserved": 48,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 85.9,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from UNTUCKit (untuckit.com) selling \"Flannel Gahard Shirt\" & \"Wrinkle-Free Damaschino Long-Sleeve Po\" at ~$100 AOV with Yotpo: executes single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown.",
+      "whyEachCutExists": [
+        "Distills UNTUCKit's Flannel Gahard Shirt value anchor into a single-frame TikTok+Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4722,
+        "daysRunningObserved": 48,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-133",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Litter-Robot (Pets) — never scoop again hook",
+      "mediaType": "video",
+      "structureMode": "Gift-Reaction & Emotional Keepsake · 16s Multi-Cut (Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Litter-Robot (litter-robot.com · 341K/mo views)",
+      "sourceBrand": "Litter-Robot",
+      "sourceDomain": "litter-robot.com",
+      "daysRunningObserved": 49,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 85.9,
+      "durationSec": 16,
+      "scrollStopMechanism": "Harvested from Litter-Robot (litter-robot.com) selling \"Pets\" at ~$68 AOV with Attentive: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "0–3s: Gift-Reaction & Emotional Keepsake visual hook inspired by Litter-Robot.",
+        "3–8s: Live physical proof (partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close).",
+        "8–16s: Attentive bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Litter-Robot's \"Pets\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4722,
+        "daysRunningObserved": 49,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-135",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Aviator Nation (Apparel/Footwear) — Macro Materials & Engineering Cutaway (Klaviyo · ~$256 AOV · 50 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Macro Materials & Engineering Cutaway (Klaviyo + Meta+Google)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Aviator Nation (aviatornation.com · 306K/mo views)",
+      "sourceBrand": "Aviator Nation",
+      "sourceDomain": "aviatornation.com",
+      "daysRunningObserved": 51,
+      "adSetDuplicatesObserved": 12,
+      "momentumScore": 85.8,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Aviator Nation (aviatornation.com) selling \"QUILTED RELAXED PULLOVER HOODIE - BLACK\" & \"CAL BERKELEY 2026 ZIP HOODIE - HEATHER\" at ~$256 AOV with Klaviyo: executes extreme macro finish texture -> internal magnet/coil spec callout -> silent load-bearing hold.",
+      "whyEachCutExists": [
+        "Distills Aviator Nation's QUILTED RELAXED PULLOVER HOODIE - BLACK value anchor into a single-frame Meta+Google thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Aviator Nation's \"QUILTED RELAXED PULLOVER HOODIE - BLACK\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4694,
+        "daysRunningObserved": 51,
+        "adSetDuplicatesObserved": 12,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-137",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "HigherDOSE (Fitness) — at-home infrared sauna blanket unroll",
+      "mediaType": "video",
+      "structureMode": "Unboxing & First-60s Setup · 15s Multi-Cut (Google+AppLovin+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — HigherDOSE (higherdose.com · 148K/mo views)",
+      "sourceBrand": "HigherDOSE",
+      "sourceDomain": "higherdose.com",
+      "daysRunningObserved": 53,
+      "adSetDuplicatesObserved": 14,
+      "momentumScore": 85.8,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from HigherDOSE (higherdose.com) selling \"HigherDOSE Gift Card\" & \"Mini DOSE Kit\" at ~$435 AOV with Klaviyo: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
+      "whyEachCutExists": [
+        "0–3s: Unboxing & First-60s Setup visual hook inspired by HigherDOSE Gift Card.",
+        "3–8s: Live physical proof (tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff).",
+        "8–15s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace HigherDOSE's \"HigherDOSE Gift Card\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4762,
+        "daysRunningObserved": 53,
+        "adSetDuplicatesObserved": 14,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-138",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Taylor Stitch (Apparel/Footwear) — Skepticism vs Physical Measurement (Klaviyo · ~$148 AOV · 50 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Skepticism vs Physical Measurement (Klaviyo + Meta)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Taylor Stitch (taylorstitch.com · 285K/mo views)",
+      "sourceBrand": "Taylor Stitch",
+      "sourceDomain": "taylorstitch.com",
+      "daysRunningObserved": 54,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 85.7,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Taylor Stitch (taylorstitch.com) selling \"The California Shirt in Washed Indigo Slub\" & \"The California Shirt in Indigo Dot\" at ~$148 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "Distills Taylor Stitch's The California Shirt in Washed Indigo Slub value anchor into a single-frame Meta thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Taylor Stitch's \"The California Shirt in Washed Indigo Slub\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5135,
+        "daysRunningObserved": 54,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-140",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Medicube Tiered Multi-Unit Bundle Anchoring (Complete Pink Glow Skincare Set – Booster Pro X2 Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Tiered Multi-Unit Bundle Anchoring · 14s Multi-Cut (Google+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Medicube (medicube.us · 243K/mo views)",
+      "sourceBrand": "Medicube",
+      "sourceDomain": "medicube.us",
+      "daysRunningObserved": 56,
+      "adSetDuplicatesObserved": 17,
+      "momentumScore": 85.7,
+      "durationSec": 14,
+      "scrollStopMechanism": "Harvested from Medicube (medicube.us) selling \"Complete Pink Glow Skincare Set – Booster Pro X2\" & \"[GIFT] Aprilskin Real Calendula Peel O\" at ~$36 AOV with Stamped.io: executes single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown.",
+      "whyEachCutExists": [
+        "0–3s: Tiered Multi-Unit Bundle Anchoring visual hook inspired by Complete Pink Glow Skincare Set – Booster Pro X2.",
+        "3–8s: Live physical proof (single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown).",
+        "8–14s: Stamped.io bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4722,
+        "daysRunningObserved": 56,
+        "adSetDuplicatesObserved": 17,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-141",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Sol de Janeiro (Beauty/Skincare) — Gift-Reaction & Emotional Keepsake (Klaviyo · ~$34 AOV · 50 SKUs)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Gift-Reaction & Emotional Keepsake (Klaviyo + Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Sol de Janeiro (soldejaneiro.com · 239K/mo views)",
+      "sourceBrand": "Sol de Janeiro",
+      "sourceDomain": "soldejaneiro.com",
+      "daysRunningObserved": 57,
+      "adSetDuplicatesObserved": 18,
+      "momentumScore": 85.7,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Sol de Janeiro (soldejaneiro.com) selling \"Sol Passport - Sol de Janeiro x Aurelia Nobels C\" & \"Delicious Drop. Coming Soon.\" at ~$34 AOV with Klaviyo: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "Distills Sol de Janeiro's Sol Passport - Sol de Janeiro x Aurelia Nobels C value anchor into a single-frame Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Sol de Janeiro's \"Sol Passport - Sol de Janeiro x Aurelia Nobels C\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5476,
+        "daysRunningObserved": 57,
+        "adSetDuplicatesObserved": 18,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-145",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Dr. Squatch (Beauty/Skincare) — stop using synthetic detergent soap hook",
+      "mediaType": "video",
+      "structureMode": "Unboxing & First-60s Setup · 15s Multi-Cut (Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Dr. Squatch (drsquatch.com · 269K/mo views)",
+      "sourceBrand": "Dr. Squatch",
+      "sourceDomain": "drsquatch.com",
+      "daysRunningObserved": 61,
+      "adSetDuplicatesObserved": 6,
+      "momentumScore": 85.5,
+      "durationSec": 15,
+      "scrollStopMechanism": "Harvested from Dr. Squatch (drsquatch.com) selling \"Beauty/Skincare\" at ~$68 AOV with Judge.me: executes tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff.",
+      "whyEachCutExists": [
+        "0–3s: Unboxing & First-60s Setup visual hook inspired by Dr. Squatch.",
+        "3–8s: Live physical proof (tactile EVA/box reveal -> 60-second tool-free wall/desk mount -> first power-on payoff).",
+        "8–15s: Judge.me bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Dr. Squatch's \"Beauty/Skincare\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.5122,
+        "daysRunningObserved": 61,
+        "adSetDuplicatesObserved": 6,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-146",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Charlotte's Web (Health/Supplements) — Skepticism vs Physical Measurement (Klaviyo · ~$60 AOV · 57 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Skepticism vs Physical Measurement · 13s Multi-Cut (Google)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Charlotte's Web (charlottesweb.com · 241K/mo views)",
+      "sourceBrand": "Charlotte's Web",
+      "sourceDomain": "charlottesweb.com",
+      "daysRunningObserved": 62,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 85.5,
+      "durationSec": 13,
+      "scrollStopMechanism": "Harvested from Charlotte's Web (charlottesweb.com) selling \"Stay Asleep 20 MG CBN Gummies\" & \"Daily Care 25 MG THC-Free CBD Gummies\" at ~$60 AOV with Klaviyo: executes ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof.",
+      "whyEachCutExists": [
+        "0–3s: Skepticism vs Physical Measurement visual hook inspired by Stay Asleep 20 MG CBN Gummies.",
+        "3–8s: Live physical proof (ruler/card physical clearance measurement in frame -> close-up hardware cut -> durability proof).",
+        "8–13s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Charlotte's Web's \"Stay Asleep 20 MG CBN Gummies\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4722,
+        "daysRunningObserved": 62,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:29:43.150Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-148",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa × Hill House Home Tiered Multi-Unit Bundle Anchoring (The Francesca Dress -  Thornfield Tapestry Mechanics)",
+      "mediaType": "video",
+      "structureMode": "Tiered Multi-Unit Bundle Anchoring · 14s Multi-Cut (Meta+TikTok+Google+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Hill House Home (hillhousehome.com · 125K/mo views)",
+      "sourceBrand": "Hill House Home",
+      "sourceDomain": "hillhousehome.com",
+      "daysRunningObserved": 64,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 85.5,
+      "durationSec": 14,
+      "scrollStopMechanism": "Harvested from Hill House Home (hillhousehome.com) selling \"The Francesca Dress -  Thornfield Tapestry\" & \"The Footie Pajama - Safari Trellis\" at ~$100 AOV with Klaviyo: executes single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown.",
+      "whyEachCutExists": [
+        "0–3s: Tiered Multi-Unit Bundle Anchoring visual hook inspired by The Francesca Dress -  Thornfield Tapestry.",
+        "3–8s: Live physical proof (single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown).",
+        "8–14s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "M0 90° outward Matte Black bar on right wall: run single unit hero -> 2-unit & 4-unit room transformation -> per-unit bundle math breakdown with Pheeloa's 22mm empty air gap, 1–4 N52 disc cup, and 30%-off 4-Bar Collector Wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4737,
+        "daysRunningObserved": 64,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-149",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Free Fly Apparel (Apparel/Footwear) — Gift-Reaction & Emotional Keepsake (Klaviyo · ~$29 AOV · 50 SKUs)",
+      "mediaType": "video",
+      "structureMode": "Gift-Reaction & Emotional Keepsake · 16s Multi-Cut (Meta+TikTok+Google+Pinterest+Bing)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Free Fly Apparel (freeflyapparel.com · 114K/mo views)",
+      "sourceBrand": "Free Fly Apparel",
+      "sourceDomain": "freeflyapparel.com",
+      "daysRunningObserved": 65,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 85.5,
+      "durationSec": 16,
+      "scrollStopMechanism": "Harvested from Free Fly Apparel (freeflyapparel.com) selling \"Women's Breeze Dress - Ocean Mist\" & \"Women's Vintage Sparkler Tee - Bone\" at ~$29 AOV with Klaviyo: executes partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close.",
+      "whyEachCutExists": [
+        "0–3s: Gift-Reaction & Emotional Keepsake visual hook inspired by Women's Breeze Dress - Ocean Mist.",
+        "3–8s: Live physical proof (partner/parent reaction opening gift -> personal photo/collectible float -> gift-ready box close).",
+        "8–16s: Klaviyo bundle/upsell close & risk-free guarantee."
+      ],
+      "pheeloaAdaptation": "Replace Free Fly Apparel's \"Women's Breeze Dress - Ocean Mist\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4694,
+        "daysRunningObserved": 65,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-150",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Omnilux (Beauty/Skincare) — wavelength spec comparison vs cheap masks",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Day-to-Night Ambient Room Shift (Klaviyo + Google+Bing)",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Omnilux (omniluxled.com · 174K/mo views)",
+      "sourceBrand": "Omnilux",
+      "sourceDomain": "omniluxled.com",
+      "daysRunningObserved": 66,
+      "adSetDuplicatesObserved": 11,
+      "momentumScore": 85.5,
+      "durationSec": 0,
+      "scrollStopMechanism": "Harvested from Omnilux (omniluxled.com) selling \"Mystery Full Size Gift 3\" & \"Mystery Full Size Gift 1\" at ~$66 AOV with Klaviyo: executes crisp sunlit f/8 daylight hardware shot -> room lights click off -> warm 3000K / RGBIC glow.",
+      "whyEachCutExists": [
+        "Distills Omnilux's Mystery Full Size Gift 3 value anchor into a single-frame Google+Bing thumbstop."
+      ],
+      "pheeloaAdaptation": "Replace Omnilux's \"Mystery Full Size Gift 3\" with Pheeloa's 260mm outward wall bar floating an unbranded sneaker, watch cuff, or 4×6 double-sided photo block.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4762,
+        "daysRunningObserved": 66,
+        "adSetDuplicatesObserved": 11,
+        "auditedAt": "2026-12-12T09:33:20.506Z"
+      },
+      "harvestedAt": "2026-12-12T09:33:20.506Z"
     }
   ]
 }
