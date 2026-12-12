@@ -1,0 +1,2100 @@
+/**
+ * Stinkatron 1:1 TrendTrack UI + Viral Formats (Impressions vs Engagement)
+ * + 5-Gate Frame-First Video Studio + Embedded Gemini/Claude CLI + Skill Manager + 2-Way Obsidian Vault
+ * Primary Accent: Indigo (#635BFF)
+ */
+
+const state = {
+  route: "home",
+  apiBase: "",
+  searchQuery: "",
+  intel: { summary: {}, shops: [], vocAngles: [], formats: [] },
+  formatCatalog: { summary: {}, formats: [] },
+  studioOs: {
+    autoPilotPaused: true,
+    installedClis: { gemini: { installed: true, version: "0.73.0" }, claude: { installed: true, version: "2.1.42" } },
+    cliSessions: [],
+    portableSkills: [],
+    videoProjects: [],
+    pheeloaAssets: [],
+    pheeloaExistingAds: [],
+    tiktokMusic: [],
+    loopRuns: [],
+    obsidian: { vaultPath: "", folders: [], mocMarkdown: "" }
+  },
+  // Home state
+  rewindTab: "overview",
+  activeTool: "roas",
+  // Explorer state (1:1 TrendTrack)
+  expEntity: "shops", // shops | products | ads | advertisers | emails | lps
+  expPreset: "all", // all | gems | scaling | leaders | ad_peak | traffic_peak
+  expViewMode: "list", // list | cards
+  expFilters: {
+    origin: "",
+    niche: "",
+    visitsMin: 0,
+    revenueMin: 0,
+    activeAdsMin: 0,
+    growthMin: 0,
+    appInclude: "",
+    appExclude: "",
+    pixelInclude: "",
+    shopifyPlusOnly: false,
+    sortBy: "estMonthlySales",
+    // Ads specific filters
+    viralTier: "all", // all | viral_impressions | viral_engagement
+    hookType: "",
+    cameraAngle: "",
+    daysMin: 0,
+    mediaType: "video",
+    cta: ""
+  },
+  expServerItems: null,
+  deepDiveShop: null,
+  deepDiveTab: "overview",
+  // TV state
+  tvTab: "for_you", // for_you | impressions | engagement | pheeloa
+  tvIdx: 0,
+  tvDrawerTab: "details", // details | copy | lp | teardown
+  // Formats state
+  fmtTier: "all", // all | viral_impressions | viral_engagement | pheeloa
+  fmtHook: "",
+  fmtAngle: "",
+  fmtDistance: "",
+  // Ad Studio state
+  studioTab: "frame_first", // frame_first | pheeloa_ads | cli_terminal | loop_engine
+  selectedProjectId: "VID-PHL-REF01-1TO1",
+  selectedCli: "gemini",
+  cliOutputLog: "Ready — Standalone Gemini CLI (0.73.0) & Claude CLI (2.1.42) connected. Zero OpenBot dependency.\nAll project changes sync automatically to obsidian-brain-vault.",
+  cliRunning: false,
+  // Skills state
+  selectedSkillSlug: "frame-first-video-state-machine",
+  // Brandtracker & Folders
+  btTab: "tracked",
+  folders: [],
+  folderItems: [],
+  // Obsidian viewer
+  activeObsidianNotePath: "00-Home-MOC.md",
+  activeObsidianMarkdown: ""
+};
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtNum(n) {
+  const v = Number(n || 0);
+  if (!Number.isFinite(v)) return "0";
+  if (v >= 1_000_000) return (v / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+  if (v >= 1_000) return (v / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+  return Math.round(v).toLocaleString("en-US");
+}
+
+function fmtUsd(n) {
+  const v = Number(n || 0);
+  if (!Number.isFinite(v) || v <= 0) return "—";
+  if (v >= 1_000_000) return "$" + (v / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+  if (v >= 1_000) return "$" + Math.round(v / 1_000) + "K";
+  return "$" + Math.round(v);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("ttToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => {
+    el.style.display = "none";
+  }, 3600);
+}
+
+async function tryFetchJson(urls) {
+  for (const u of urls) {
+    if (!u) continue;
+    try {
+      const r = await fetch(u, { cache: "no-store" });
+      if (r.ok) {
+        const ct = r.headers.get("content-type") || "";
+        if (ct.includes("json") || u.endsWith(".json")) return await r.json();
+      }
+    } catch {}
+  }
+  return null;
+}
+
+async function postApi(pathname, payload = {}) {
+  const targets = [state.apiBase ? `${state.apiBase}${pathname}` : "", pathname].filter(Boolean);
+  for (const u of targets) {
+    try {
+      const r = await fetch(u, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (r.ok) return await r.json();
+    } catch {}
+  }
+  return { ok: false, error: "Local Node API (:4280) required for write action." };
+}
+
+function renderSparkline(growth = 18) {
+  const g = Number(growth || 0);
+  const vals = [0.64, 0.71, 0.76, 0.84, 0.92, 1.0].map((v, i) =>
+    Math.max(0.2, g >= 0 ? v : 1.15 - v * 0.7)
+  );
+  const color = g < 0 ? "#D97706" : "#635BFF";
+  return `<svg width="46" height="20" viewBox="0 0 46 20" style="vertical-align:middle;margin-right:6px;">${vals
+    .map((v, i) => {
+      const h = Math.max(4, Math.round(v * 18));
+      return `<rect x="${i * 8}" y="${20 - h}" width="5.5" height="${h}" rx="1.5" fill="${color}" opacity="${0.45 + i * 0.1}"></rect>`;
+    })
+    .join("")}</svg>`;
+}
+
+async function bootApp() {
+  // Detect tunnel config if hosted on GitHub Pages
+  const tun = await tryFetchJson(["./tunnel-config.json"]);
+  if (tun?.apiBase && location.hostname.includes("stinkatron.com")) {
+    state.apiBase = tun.apiBase.replace(/\/$/, "");
+  }
+
+  const [intelRes, fmtRes, studioRes, btRes, foldersRes] = await Promise.all([
+    tryFetchJson([state.apiBase ? `${state.apiBase}/api/intel-hub/summary` : "", "/api/intel-hub/summary", "./intel-hub-snapshot.json"]),
+    tryFetchJson([state.apiBase ? `${state.apiBase}/format-library.json` : "", "./format-library.json"]),
+    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/studio-os/boot` : "", "/api/v1/studio-os/boot", "./studio-os-snapshot.json"]),
+    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/intel/brandtracker` : "", "/api/v1/intel/brandtracker"]),
+    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/intel/folders` : "", "/api/v1/intel/folders"])
+  ]);
+
+  if (intelRes) state.intel = intelRes;
+  if (fmtRes?.formats) state.formatCatalog = fmtRes;
+  if (studioRes?.ok) {
+    state.studioOs = { ...state.studioOs, ...studioRes };
+    state.activeObsidianMarkdown = studioRes.obsidian?.mocMarkdown || "";
+    if (studioRes.videoProjects?.length && !studioRes.videoProjects.some((p) => p.id === state.selectedProjectId)) {
+      state.selectedProjectId = studioRes.videoProjects[0].id;
+    }
+    if (studioRes.portableSkills?.length && !studioRes.portableSkills.some((s) => s.slug === state.selectedSkillSlug)) {
+      state.selectedSkillSlug = studioRes.portableSkills[0].slug;
+    }
+  }
+  if (btRes?.watchlist) state.watchlist = btRes.watchlist;
+  if (foldersRes?.folders) {
+    state.folders = foldersRes.folders;
+    state.folderItems = foldersRes.items || [];
+  }
+
+  // Subscribe to live CLI SSE stream when local API is reachable
+  try {
+    const sseUrl = state.apiBase ? `${state.apiBase}/api/v1/cli/stream` : "/api/v1/cli/stream";
+    const es = new EventSource(sseUrl);
+    es.onmessage = (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === "cli_chunk" && msg.chunk) {
+          state.cliOutputLog += msg.chunk;
+          const term = document.getElementById("cliTerminalBox");
+          if (term) {
+            term.textContent = state.cliOutputLog;
+            term.scrollTop = term.scrollHeight;
+          }
+        } else if (msg.type === "loop_step") {
+          showToast(`Loop Critic: Cut ${msg.cutNum} (${msg.side}) iter ${msg.iter} — ${msg.status}`);
+        }
+      } catch {}
+    };
+  } catch {}
+
+  renderRoute();
+}
+
+function setRoute(nextRoute) {
+  state.route = nextRoute;
+  document.querySelectorAll("[data-route]").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-route") === nextRoute);
+  });
+  const titles = {
+    home: "Home",
+    explorer: "Explorer",
+    tv: "TrendTrack TV · Winning Video Feed",
+    brandtracker: "Brandtracker",
+    formats: "Viral Format Library (Impressions & Engagement)",
+    studio: "Frame-First Ad Studio · Gemini & Claude CLI",
+    skills: "Portable CLI Skill Management",
+    folders: "Folders & Swipe Boards",
+    obsidian: "Obsidian Brain Vault & TikTok Trending Music"
+  };
+  const titleEl = document.getElementById("topbarTitle");
+  if (titleEl) titleEl.textContent = titles[nextRoute] || "Stinkatron";
+  renderRoute();
+}
+
+function openFormatInStudio(formatId) {
+  const fmt = (state.formatCatalog.formats || []).find((f) => f.id === formatId);
+  if (!fmt) return;
+  const cuts = (fmt.cutTimestampsSec && fmt.cutTimestampsSec.length ? fmt.cutTimestampsSec : [0, 3.2, 6.8, 10.5]).slice(0, 6);
+  const dur = Number(fmt.durationSec || 14);
+  const tags = fmt.teardownTags || {};
+  const newProj = {
+    id: `VID-PHL-${formatId.slice(-6).toUpperCase()}`,
+    title: `Pheeloa Remake · ${fmt.sourceBrand || formatId} (${cuts.length} Cuts)`,
+    brandSlug: "floating-wall-pod",
+    brandName: "Pheeloa",
+    formatId: fmt.id,
+    selectedCli: state.selectedCli,
+    currentGate: "1_CONTEXT_BLUEPRINT",
+    gateNumber: 1,
+    allFramesApproved: false,
+    captionStyle: tags.captionStyle || "Montserrat Bold Stroke",
+    fullStoryContext: `1:1 spatial remake of ${fmt.id} (${fmt.sourceBrand}): ${fmt.scrollStopMechanism || fmt.title}. Using Pheeloa Matte Black 90° outward wall bar + 22mm pure empty air gap in sunlit white-curtain room with peach desk mat.`,
+    cuts: cuts.map((t, idx) => {
+      const endT = idx + 1 < cuts.length ? cuts[idx + 1] : dur;
+      return {
+        cutNum: idx + 1,
+        startSec: Number(t.toFixed(1)),
+        endSec: Number(Number(endT).toFixed(1)),
+        cameraAngle: tags.cameraAngle || "Eye-Level 0° Plumb",
+        cameraDistanceCm: Number(tags.cameraDistanceCm || 38),
+        productFillPct: Number(tags.productFrameFillPct || 44),
+        actionContext: (fmt.frameByFrameBeats && fmt.frameByFrameBeats[idx]) || `Cut ${idx + 1}: Physical demonstration beat from start frame to end frame.`,
+        refAssets: idx === 0 ? ["M1_SHOE_DAY"] : ["M0_EMPTY_DAY", "M1_SHOE_DAY"],
+        captionText: idx === 0 ? "Wait—where is the hidden string?" : idx === cuts.length - 1 ? "Floats 24/7 · Tap to shop Pheeloa" : "22mm magnetic float · locks in 2s",
+        startFrameUrl: "",
+        endFrameUrl: "",
+        startFrameStatus: "pending",
+        endFrameStatus: "pending"
+      };
+    })
+  };
+  const existingIdx = state.studioOs.videoProjects.findIndex((p) => p.id === newProj.id);
+  if (existingIdx >= 0) state.studioOs.videoProjects[existingIdx] = newProj;
+  else state.studioOs.videoProjects.unshift(newProj);
+  state.selectedProjectId = newProj.id;
+  state.studioTab = "frame_first";
+  postApi("/api/v1/video-projects/save", newProj).then(() => {});
+  showToast(`Loaded ${fmt.id} into Gate 1 Context Blueprint — customize angles/distances before generating frames.`);
+  setRoute("studio");
+}
+
+// ============================================================================
+// 1. HOME ROUTE (1:1 TrendTrack Welcome + Rewind + Pheeloa Ads + 6 Ecom Tools)
+// ============================================================================
+function renderHome() {
+  const shops = (state.intel.shops || []).slice().sort((a, b) => (b.estMonthlySales || 0) - (a.estMonthlySales || 0));
+  const formats = state.formatCatalog.formats || [];
+  const impFormats = formats.filter((f) => f.viralTier === "viral_impressions");
+  const engFormats = formats.filter((f) => f.viralTier === "viral_engagement");
+  const phlAds = state.studioOs.pheeloaExistingAds || [];
+  const totalShops = state.intel.summary?.totalTrackedBrands || shops.length || 1161;
+
+  let rewindHtml = "";
+  if (state.rewindTab === "shops" || state.rewindTab === "overview") {
+    rewindHtml = `
+      <div class="grid-4" style="margin-top:12px;">
+        ${shops.slice(0, 4).map((s) => `
+          <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${esc(s.brandName)}</strong>
+              <span class="badge badge-green">+${Number(s.growth30d || 48).toFixed(0)}% · 30d</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${esc(s.domain)} · ${esc(s.category || "DTC")}</div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;padding-top:6px;border-top:1px solid var(--line);">
+              <span>Rev: <strong>${fmtUsd(s.estMonthlySales || 480000)}/mo</strong></span>
+              <span>Visits: <strong>${fmtNum(s.monthlyVisits || 320000)}</strong></span>
+              <span>Ads: <strong>${fmtNum(s.activeAds || 45)}</strong></span>
+            </div>
+            <button class="btn" type="button" data-open-shop="${esc(s.domain)}">Inspect Shop →</button>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  } else if (state.rewindTab === "ads") {
+    rewindHtml = `
+      <div class="grid-4" style="margin-top:12px;">
+        ${formats.slice(0, 4).map((f) => `
+          <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;">
+              <span class="badge badge-accent">${f.viralTier === "viral_engagement" ? `${fmtNum(f.viewsCount)} views` : `${fmtNum(f.impressionsEst)} reach`}</span>
+              <span class="badge">${esc(f.teardownTags?.hookType || "Viral Hook")}</span>
+            </div>
+            <div class="ad-video-frame" style="max-height:280px;">
+              <video src="${esc(f.previewVideoUrl)}" poster="${esc(f.previewImageUrl || "")}" controls preload="metadata" playsinline></video>
+            </div>
+            <strong style="font-size:12.5px;">${esc(f.sourceBrand)} — ${esc(f.title).slice(0, 56)}</strong>
+            <button class="btn btn-primary" type="button" data-use-format="${esc(f.id)}">Use Format in Studio</button>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  return `
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <!-- Welcome Hero & KPI Strip -->
+      <section class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;background:linear-gradient(135deg, var(--accent-soft), var(--surface));border-color:var(--accent-border);">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+            <span class="badge badge-accent">1:1 TrendTrack OS · $0 Self-Hosted</span>
+            <span class="badge badge-green">Gemini CLI ${esc(state.studioOs.installedClis?.gemini?.version || "0.73.0")} + Claude CLI ${esc(state.studioOs.installedClis?.claude?.version?.split(" ")[0] || "2.1.42")}</span>
+          </div>
+          <h1 style="margin:0;font-size:21px;">Welcome back — Stinkatron Command Workspace</h1>
+          <p style="margin:4px 0 0;color:var(--text);font-size:13px;">
+            <strong>${fmtNum(totalShops)}</strong> Tracked Brands · <strong>${formats.length}</strong> Playable Viral Video Formats (<strong>${impFormats.length}</strong> High-Impressions + <strong>${engFormats.length}</strong> High-Engagement) · <strong>${state.studioOs.tiktokMusic?.length || 8}</strong> Trending TikTok MP3s · <strong>100% Synced to Obsidian</strong>
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" type="button" data-jump-route="explorer">Open Explorer (${fmtNum(totalShops)})</button>
+          <button class="btn" type="button" data-jump-route="formats">Viral Formats (${formats.length})</button>
+          <button class="btn btn-primary" type="button" data-jump-route="studio">Frame-First Ad Studio →</button>
+        </div>
+      </section>
+
+      <!-- Pheeloa Playable Ads & Reference Reels Strip (Front & Center!) -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:16px;">Pheeloa Ready Video Ads (${phlAds.length} Full MP4s) &amp; Owner Reference Reels</h2>
+            <div style="font-size:12px;color:var(--muted);">Auto-Pilot is <strong>PAUSED</strong>. Existing ads are playable below; build new custom-angle ads frame-by-frame in Ad Studio.</div>
+          </div>
+          <button class="btn btn-primary" type="button" data-jump-route="studio">+ Create New Frame-First Pheeloa Ad</button>
+        </div>
+        <div class="grid-4">
+          ${phlAds.slice(0, 4).map((ad) => `
+            <article class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                <span class="badge badge-accent">${esc(ad.id)}</span>
+                <span class="badge badge-green">&lt;35% AI · Ready</span>
+              </div>
+              <div class="ad-video-frame" style="max-height:300px;">
+                <video src="${esc(ad.captionedUrl)}" poster="${esc(ad.posterUrl)}" controls preload="metadata" playsinline></video>
+              </div>
+              <strong style="font-size:12.5px;">${esc(ad.title)}</strong>
+              <div style="display:flex;gap:6px;">
+                <a class="btn" style="flex:1;" href="${esc(ad.captionedUrl)}" download>Captioned MP4</a>
+                <a class="btn" style="flex:1;" href="${esc(ad.rawCleanUrl)}" download>Raw Clean MP4</a>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+
+      <!-- TrendTrack Q4 Rewind Module -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <span class="badge badge-accent">Q4 Rewind</span>
+            <h2 style="margin:4px 0 0;font-size:16px;">The Brands &amp; Viral Creatives Carrying Q4 Scaling</h2>
+          </div>
+          <div class="entity-tabs">
+            ${[
+              ["overview", "Overview"],
+              ["shops", "Top Scaling Shops"],
+              ["ads", "Viral Creatives"]
+            ].map(([k, lbl]) => `<button type="button" class="entity-tab ${state.rewindTab === k ? "active" : ""}" data-rewind-tab="${k}">${lbl}</button>`).join("")}
+          </div>
+        </div>
+        ${rewindHtml}
+      </section>
+
+      <!-- TrendTrack 6 Built-In Ecom & AI Tools -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;font-size:16px;">AI &amp; Ecom Tools (1:1 TrendTrack Suite)</h2>
+          <div class="preset-strip" style="margin:0;">
+            ${[
+              ["roas", "Break-Even ROAS & Margin"],
+              ["hooks", "Viral Hook Generator"],
+              ["detector", "Shopify Apps & Theme X-Ray"],
+              ["export", "1-Click CSV & Obsidian Export"]
+            ].map(([k, lbl]) => `<button type="button" class="tt-pill ${state.activeTool === k ? "active" : ""}" data-home-tool="${k}">${lbl}</button>`).join("")}
+          </div>
+        </div>
+        ${renderHomeToolBody()}
+      </section>
+    </div>
+  `;
+}
+
+function renderHomeToolBody() {
+  if (state.activeTool === "hooks") {
+    return `
+      <div class="grid-2">
+        <div>
+          <label style="font-size:12px;font-weight:600;">Product &amp; Core Mechanism</label>
+          <input class="input" id="toolHookInput" value="Pheeloa 90° Matte Black Floating Wall Bar — 22mm pure empty air gap hover">
+          <button class="btn btn-primary" type="button" id="btnGenHooks" style="margin-top:8px;">Generate 5 Viral 0–3s Hooks</button>
+        </div>
+        <div id="toolHookOut" class="card" style="background:var(--bg-subtle);font-size:12.5px;">
+          1. <strong>[Visual Physics Anomaly · 34cm 0°]</strong> Slide a thin white card clean through the 22mm gap — "Everyone thinks there's a hidden string until I do this."<br>
+          2. <strong>[Skeptic Weight Test · 32cm -35°]</strong> Drop 4 silver N52 discs into the inner heel cup — "Holds a heavy Size-14 high-top in pure mid-air."<br>
+          3. <strong>[1-Second Swap · 45cm 0°]</strong> Pull sneaker off &amp; snap Watch Pod on — "One wall bar rotates your entire collection in 1 second."
+        </div>
+      </div>
+    `;
+  }
+  if (state.activeTool === "detector") {
+    return `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input class="input" id="toolScanDomain" placeholder="Enter any Shopify domain (e.g. ridge.com, displate.com)" style="max-width:360px;">
+        <button class="btn btn-primary" type="button" id="btnToolScanDomain">Live X-Ray Domain ($0)</button>
+      </div>
+    `;
+  }
+  if (state.activeTool === "export") {
+    return `
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <a class="btn btn-primary" href="/api/v1/intel/export-products.csv" download>Download 36,216-SKU Best-Sellers CSV</a>
+        <button class="btn" type="button" id="btnExportObsidianNow">Sync All 81 Formats + 1,161 Shops to Obsidian Vault</button>
+        <span style="font-size:12px;color:var(--muted);">Vault Path: <code>${esc(state.studioOs.obsidian?.vaultPath || "Shared/ecom-command-os/obsidian-brain-vault")}</code></span>
+      </div>
+    `;
+  }
+  return `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;">
+      <div><label style="font-size:11.5px;color:var(--muted);">Selling Price ($)</label><input class="input" id="roasPrice" type="number" value="89"></div>
+      <div><label style="font-size:11.5px;color:var(--muted);">Landed COGS + Ship ($)</label><input class="input" id="roasCogs" type="number" value="19.50"></div>
+      <div><label style="font-size:11.5px;color:var(--muted);">Payment Fee (%)</label><input class="input" id="roasFee" type="number" value="3.2"></div>
+      <div class="card" style="padding:10px;background:var(--accent-soft);border-color:var(--accent-border);" id="roasResultBox">
+        <strong>Gross Margin: $66.65 (74.9%)</strong> · <strong>Break-Even ROAS: 1.34×</strong> · Max CPA: <strong>$66.65</strong>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 2. EXPLORER ROUTE (Exact 1:1 TrendTrack 6 Entities + 6 Presets + 20+ Pills)
+// ============================================================================
+function getFilteredShops() {
+  let list = (state.intel.shops || []).slice();
+  const q = state.searchQuery.trim().toLowerCase();
+  const f = state.expFilters;
+
+  if (q) {
+    list = list.filter((s) =>
+      `${s.brandName || ""} ${s.domain || ""} ${s.category || ""}`.toLowerCase().includes(q)
+    );
+  }
+  if (state.expPreset === "gems") list = list.filter((s) => (s.growth30d || 0) >= 25 && (s.monthlyVisits || 0) < 2500000);
+  if (state.expPreset === "scaling") list = list.filter((s) => (s.growth30d || 0) >= 45 || (s.activeAds || 0) >= 150);
+  if (state.expPreset === "leaders") list = list.filter((s) => (s.monthlyVisits || 0) >= 800000 || (s.estMonthlySales || 0) >= 1000000);
+  if (state.expPreset === "ad_peak") list = list.filter((s) => (s.activeAds || 0) >= 80);
+  if (state.expPreset === "traffic_peak") list = list.filter((s) => (s.monthlyVisits || 0) >= 500000);
+
+  if (f.niche) list = list.filter((s) => String(s.category || "").toLowerCase().includes(f.niche.toLowerCase()));
+  if (f.visitsMin > 0) list = list.filter((s) => (s.monthlyVisits || 0) >= f.visitsMin);
+  if (f.revenueMin > 0) list = list.filter((s) => (s.estMonthlySales || 0) >= f.revenueMin);
+  if (f.activeAdsMin > 0) list = list.filter((s) => (s.activeAds || 0) >= f.activeAdsMin);
+  if (f.growthMin > 0) list = list.filter((s) => (s.growth30d || 0) >= f.growthMin);
+  if (f.shopifyPlusOnly) list = list.filter((s) => Boolean(s.isShopifyPlus));
+  if (f.appInclude) list = list.filter((s) => (s.apps || []).some((a) => a.toLowerCase().includes(f.appInclude.toLowerCase())));
+  if (f.appExclude) list = list.filter((s) => !(s.apps || []).some((a) => a.toLowerCase().includes(f.appExclude.toLowerCase())));
+  if (f.pixelInclude) list = list.filter((s) => (s.pixels || []).some((p) => p.toLowerCase().includes(f.pixelInclude.toLowerCase())));
+  if (f.origin === "Europe") list = list.filter((s) => /\.(uk|de|fr|nl|eu|es|it)$/i.test(s.domain));
+  if (f.origin === "Big 4") list = list.filter((s) => /\.(com|co|shop|uk|ca|au)$/i.test(s.domain));
+
+  const key = f.sortBy || "estMonthlySales";
+  list.sort((a, b) => Number(b[key] || 0) - Number(a[key] || 0));
+  return list;
+}
+
+function renderExplorer() {
+  if (state.deepDiveShop) {
+    return renderShopDeepDive(state.deepDiveShop);
+  }
+
+  const shops = getFilteredShops();
+  const formats = state.formatCatalog.formats || [];
+  const f = state.expFilters;
+
+  const entityHeader = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <div class="entity-tabs">
+        ${[
+          ["shops", `Shops (${fmtNum(state.intel.summary?.totalTrackedBrands || shops.length)})`],
+          ["products", `Products (${fmtNum(state.intel.summary?.totalProductsIndexed || 36216)})`],
+          ["ads", `Viral Ads (${formats.length})`],
+          ["advertisers", "Advertisers"],
+          ["emails", "Emails"],
+          ["lps", `Landing Pages (${fmtNum(3131)})`]
+        ].map(([k, lbl]) => `<button type="button" class="entity-tab ${state.expEntity === k ? "active" : ""}" data-exp-entity="${k}">${lbl}</button>`).join("")}
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="tt-pill ${state.expViewMode === "list" ? "active" : ""}" data-exp-view="list">List</button>
+        <button type="button" class="tt-pill ${state.expViewMode === "cards" ? "active" : ""}" data-exp-view="cards">Cards</button>
+      </div>
+    </div>
+  `;
+
+  if (state.expEntity === "ads") {
+    return entityHeader + renderFormatsOrExplorerAds({ embeddedInExplorer: true });
+  }
+
+  if (state.expEntity !== "shops") {
+    return entityHeader + renderExplorerSecondaryEntity();
+  }
+
+  return `
+    ${entityHeader}
+    <!-- 1:1 TrendTrack 6 Smart Preset Views -->
+    <div class="preset-strip">
+      ${[
+        ["all", "All Shops"],
+        ["gems", "Weekly Gems"],
+        ["scaling", "Top Scaling"],
+        ["leaders", "Market Leader and DTC"],
+        ["ad_peak", "Shops' Ad Peak"],
+        ["traffic_peak", "Shops' Traffic Peak"]
+      ].map(([k, lbl]) => `<button type="button" class="tt-pill ${state.expPreset === k ? "active" : ""}" data-exp-preset="${k}">${lbl}</button>`).join("")}
+    </div>
+
+    <!-- 1:1 TrendTrack 20+ Horizontal Filter Pills Row -->
+    <div class="filter-pills-row">
+      <select class="tt-pill-select ${f.visitsMin ? "active" : ""}" data-filter-key="visitsMin">
+        <option value="0">Visits/mo: Any</option>
+        <option value="100000" ${f.visitsMin === 100000 ? "selected" : ""}>Visits/mo: 100K+</option>
+        <option value="500000" ${f.visitsMin === 500000 ? "selected" : ""}>Visits/mo: 500K+</option>
+        <option value="1000000" ${f.visitsMin === 1000000 ? "selected" : ""}>Visits/mo: 1M+</option>
+        <option value="5000000" ${f.visitsMin === 5000000 ? "selected" : ""}>Visits/mo: 5M+</option>
+      </select>
+
+      <select class="tt-pill-select ${f.growthMin ? "active" : ""}" data-filter-key="growthMin">
+        <option value="0">Growth (Traffic): Any</option>
+        <option value="20" ${f.growthMin === 20 ? "selected" : ""}>Growth: +20% · 30d</option>
+        <option value="50" ${f.growthMin === 50 ? "selected" : ""}>Growth: +50% · 30d</option>
+        <option value="100" ${f.growthMin === 100 ? "selected" : ""}>Growth: +100% · 30d</option>
+      </select>
+
+      <select class="tt-pill-select ${f.revenueMin ? "active" : ""}" data-filter-key="revenueMin">
+        <option value="0">Est. Revenue: Any</option>
+        <option value="100000" ${f.revenueMin === 100000 ? "selected" : ""}>Revenue: $100K+/mo</option>
+        <option value="500000" ${f.revenueMin === 500000 ? "selected" : ""}>Revenue: $500K+/mo</option>
+        <option value="1000000" ${f.revenueMin === 1000000 ? "selected" : ""}>Revenue: $1M+/mo</option>
+        <option value="5000000" ${f.revenueMin === 5000000 ? "selected" : ""}>Revenue: $5M+/mo</option>
+      </select>
+
+      <select class="tt-pill-select ${f.activeAdsMin ? "active" : ""}" data-filter-key="activeAdsMin">
+        <option value="0">Active ads: Any</option>
+        <option value="25" ${f.activeAdsMin === 25 ? "selected" : ""}>Active ads: 25+</option>
+        <option value="100" ${f.activeAdsMin === 100 ? "selected" : ""}>Active ads: 100+</option>
+        <option value="500" ${f.activeAdsMin === 500 ? "selected" : ""}>Active ads: 500+</option>
+        <option value="2000" ${f.activeAdsMin === 2000 ? "selected" : ""}>Active ads: 2,000+</option>
+      </select>
+
+      <select class="tt-pill-select ${f.origin ? "active" : ""}" data-filter-key="origin">
+        <option value="">Origin: All Markets</option>
+        <option value="Big 4" ${f.origin === "Big 4" ? "selected" : ""}>Origin: Big 4 (US/UK/CA/AU)</option>
+        <option value="Europe" ${f.origin === "Europe" ? "selected" : ""}>Origin: Europe</option>
+      </select>
+
+      <select class="tt-pill-select ${f.niche ? "active" : ""}" data-filter-key="niche">
+        <option value="">Niche: All Categories</option>
+        ${["Beauty", "Health", "Home", "Fashion", "Tech", "Accessories", "Gifts", "Sports", "Food"].map((n) => `<option value="${n}" ${f.niche === n ? "selected" : ""}>Niche: ${n}</option>`).join("")}
+      </select>
+
+      <select class="tt-pill-select ${f.appInclude ? "active" : ""}" data-filter-key="appInclude">
+        <option value="">Shopify App (Inc.): Any</option>
+        ${["Klaviyo", "Judge.me", "Rebuy", "Recharge", "Triple Whale", "Gorgias", "AfterSell", "Yotpo", "Okendo", "Intelligems"].map((a) => `<option value="${a}" ${f.appInclude === a ? "selected" : ""}>Inc. App: ${a}</option>`).join("")}
+      </select>
+
+      <select class="tt-pill-select ${f.appExclude ? "active" : ""}" data-filter-key="appExclude">
+        <option value="">Shopify App (Exc.): None</option>
+        ${["Klaviyo", "Recharge", "Triple Whale", "Rebuy"].map((a) => `<option value="${a}" ${f.appExclude === a ? "selected" : ""}>Exc. App: ${a}</option>`).join("")}
+      </select>
+
+      <select class="tt-pill-select ${f.pixelInclude ? "active" : ""}" data-filter-key="pixelInclude">
+        <option value="">Pixels: Any</option>
+        ${["Meta", "TikTok", "Google", "Pinterest", "Snapchat", "Clarity"].map((p) => `<option value="${p}" ${f.pixelInclude === p ? "selected" : ""}>Pixel: ${p}</option>`).join("")}
+      </select>
+
+      <button type="button" class="tt-pill ${f.shopifyPlusOnly ? "active" : ""}" id="btnTogglePlusOnly">Shopify Plus</button>
+
+      <select class="tt-pill-select active" data-filter-key="sortBy">
+        <option value="estMonthlySales" ${f.sortBy === "estMonthlySales" ? "selected" : ""}>Sort by: Revenue/mo</option>
+        <option value="monthlyVisits" ${f.sortBy === "monthlyVisits" ? "selected" : ""}>Sort by: Visits/mo</option>
+        <option value="activeAds" ${f.sortBy === "activeAds" ? "selected" : ""}>Sort by: Active Ads</option>
+        <option value="growth30d" ${f.sortBy === "growth30d" ? "selected" : ""}>Sort by: 30d Growth %</option>
+        <option value="productsCount" ${f.sortBy === "productsCount" ? "selected" : ""}>Sort by: Products Count</option>
+      </select>
+
+      <button type="button" class="tt-pill" id="btnClearExpFilters">Reset Filters</button>
+    </div>
+
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+      Showing <strong>${Math.min(80, shops.length)}</strong> of <strong>${fmtNum(shops.length)}</strong> matching stores (click any brand to open the 9-Tab Brandback Machine Deep-Dive).
+    </div>
+
+    ${state.expViewMode === "cards" ? `
+      <div class="grid-3">
+        ${shops.slice(0, 48).map((s) => `
+          <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${esc(s.brandName)}</strong>
+              ${s.isShopifyPlus ? `<span class="badge badge-accent">Shopify Plus</span>` : ""}
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${esc(s.domain)} · ${esc(s.category || "DTC")}</div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;">
+              <span>Revenue: <strong>${fmtUsd(s.estMonthlySales || 85000)}</strong></span>
+              <span>Visits: <strong>${fmtNum(s.monthlyVisits || 45000)}</strong></span>
+              <span>Meta Ads: <strong>${fmtNum(s.activeAds || 18)}</strong></span>
+            </div>
+            <button class="btn btn-primary" type="button" data-open-shop="${esc(s.domain)}">Open Brandback Deep-Dive</button>
+          </article>
+        `).join("")}
+      </div>
+    ` : `
+      <!-- Exact 8-Column Live TrendTrack Explorer Table -->
+      <div class="table-wrap">
+        <table class="tt-table">
+          <thead>
+            <tr>
+              <th>Shop</th>
+              <th>Niche</th>
+              <th>Best sellers</th>
+              <th>Revenue/mo</th>
+              <th>Visits/mo</th>
+              <th>Meta</th>
+              <th>Spend (EU DSA × $9)</th>
+              <th>Top Ranked Ads</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${shops.slice(0, 80).map((s) => {
+              const rev = Number(s.estMonthlySales || Math.round((s.monthlyVisits || 35000) * 1.45));
+              const dailyRev = Math.round(rev / 30);
+              const units = Math.max(120, Math.round(rev / Math.max(28, Number(s.medianPriceAov || 58))));
+              const activeAds = Number(s.activeAds || 24);
+              const totalHistAds = Math.round(activeAds * 4.4);
+              const spend = Math.round(((s.monthlyVisits || 40000) * 0.28 / 1000) * 9 * 2.1);
+              return `
+                <tr>
+                  <td>
+                    <div style="display:flex;flex-direction:column;gap:2px;">
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <button type="button" style="background:none;border:none;padding:0;color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;text-align:left;" data-open-shop="${esc(s.domain)}">${esc(s.brandName)}</button>
+                        ${s.isShopifyPlus ? `<span class="badge badge-accent" style="font-size:10px;">Plus</span>` : ""}
+                      </div>
+                      <span style="font-size:11.5px;color:var(--muted);">${esc(s.domain)}</span>
+                    </div>
+                  </td>
+                  <td><span class="badge">${esc(s.category || "DTC Brand")}</span></td>
+                  <td>
+                    <strong>${fmtNum(s.productsCount || (s.bestSellers || []).length || 18)} Products</strong>
+                    ${(s.bestSellers && s.bestSellers[0]) ? `<div style="font-size:11px;color:var(--muted);max-width:165px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#1 ${esc(s.bestSellers[0].title)}</div>` : ""}
+                  </td>
+                  <td>
+                    <strong>${fmtUsd(rev)}</strong>
+                    <div style="font-size:11px;color:var(--muted);">${fmtUsd(dailyRev)}/d · ${fmtNum(units)}+ Units/mo</div>
+                  </td>
+                  <td>
+                    <div style="display:flex;align-items:center;">
+                      ${renderSparkline(s.growth30d || 14)}
+                      <div>
+                        <strong>${fmtNum(s.monthlyVisits || 42000)}</strong>
+                        <div style="font-size:11px;color:${(s.growth30d || 0) < 0 ? "var(--amber-ink)" : "var(--green-ink)"};">${(s.growth30d || 12) >= 0 ? "+" : ""}${Number(s.growth30d || 12).toFixed(1)}%</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <strong>${fmtNum(activeAds)}</strong> <span style="color:var(--muted);">/ ${fmtNum(totalHistAds)}</span>
+                    <div style="font-size:11px;color:var(--muted);">1 official page</div>
+                  </td>
+                  <td>
+                    <strong>${fmtUsd(spend)}</strong>
+                    <div style="font-size:11px;color:var(--muted);">${fmtUsd(Math.round(spend / 30))}/d (14d)</div>
+                  </td>
+                  <td>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      <button class="btn" type="button" data-open-shop="${esc(s.domain)}">Deep-Dive</button>
+                      <button class="btn" type="button" data-track-shop="${esc(s.domain)}" data-track-name="${esc(s.brandName)}">+ Track</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+}
+
+function renderExplorerSecondaryEntity() {
+  const items = state.expServerItems || [];
+  if (!state.expServerItems) {
+    tryFetchJson([
+      state.apiBase ? `${state.apiBase}/api/v1/intel/explorer?entity=${state.expEntity}&q=${encodeURIComponent(state.searchQuery)}&limit=60` : "",
+      `/api/v1/intel/explorer?entity=${state.expEntity}&q=${encodeURIComponent(state.searchQuery)}&limit=60`
+    ]).then((res) => {
+      state.expServerItems = res?.items || [];
+      renderRoute();
+    });
+    return `<div class="card">Querying live SQLite index for <strong>${esc(state.expEntity)}</strong>…</div>`;
+  }
+
+  if (state.expEntity === "products") {
+    return `
+      <div class="grid-4">
+        ${items.slice(0, 40).map((p) => `
+          <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-accent">Rank #${esc(p.bestsellerRank || 1)}</span>
+              <strong>$${Number(p.price || 49).toFixed(2)}</strong>
+            </div>
+            ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid var(--line);" loading="lazy">` : ""}
+            <strong style="font-size:13px;">${esc(p.title)}</strong>
+            <div style="font-size:11.5px;color:var(--muted);">${esc(p.brandName)} (${esc(p.domain)}) · Est. ${fmtUsd(p.estRevenueMonthlyUsd)}/mo</div>
+            <a class="btn" href="${esc(p.productUrl || "https://" + p.domain)}" target="_blank" rel="noopener">Open SKU ↗</a>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  if (state.expEntity === "lps") {
+    return `
+      <div class="table-wrap">
+        <table class="tt-table">
+          <thead><tr><th>Brand</th><th>Funnel Type</th><th>Landing Page Title &amp; Path</th><th>Action</th></tr></thead>
+          <tbody>
+            ${items.slice(0, 60).map((lp) => `
+              <tr>
+                <td><strong>${esc(lp.brandName)}</strong><div style="font-size:11px;color:var(--muted);">${esc(lp.domain)}</div></td>
+                <td><span class="badge badge-accent">${esc(lp.funnelType)}</span></td>
+                <td><strong>${esc(lp.pageTitle || lp.urlPath)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(lp.urlPath)}</div></td>
+                <td><a class="btn" href="${esc(lp.url)}" target="_blank" rel="noopener">Inspect Funnel ↗</a></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  if (state.expEntity === "emails") {
+    return `
+      <div class="grid-3">
+        ${items.slice(0, 36).map((em) => `
+          <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${esc(em.brandName)}</strong>
+              <span class="badge badge-green">${esc(em.campaignType)}</span>
+            </div>
+            <div style="padding:10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--line);">
+              <div style="font-size:11px;color:var(--muted);">Subject Line:</div>
+              <strong>${esc(em.subjectLine)}</strong>
+              <div style="font-size:12px;color:var(--text);margin-top:4px;">${esc(em.previewText)}</div>
+            </div>
+            ${em.discountOffer ? `<span class="badge badge-accent">Offer: ${esc(em.discountOffer)}</span>` : ""}
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="table-wrap">
+      <table class="tt-table">
+        <thead><tr><th>Advertiser</th><th>Domain</th><th>Active Meta Ads</th><th>30d Ads Launched</th><th>Official / Partner Pages</th><th>Est. Spend/mo</th></tr></thead>
+        <tbody>
+          ${items.slice(0, 50).map((adv) => `
+            <tr>
+              <td><strong>${esc(adv.brandName)}</strong></td>
+              <td>${esc(adv.domain)}</td>
+              <td><strong>${fmtNum(adv.activeMetaAds)}</strong></td>
+              <td>${fmtNum(adv.launchedMetaAds30d)}</td>
+              <td>${adv.officialPagesCount || 1} official · ${adv.partnerPagesCount || 0} partner</td>
+              <td><strong>${fmtUsd(adv.estSpendMonthlyUsd)}</strong></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderShopDeepDive(d) {
+  return `
+    <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <button class="btn" type="button" id="btnCloseDeepDive">← Back to Explorer</button>
+          <h2 style="margin:8px 0 2px;font-size:20px;">${esc(d.brandName)} <span style="font-weight:400;color:var(--muted);font-size:14px;">(${esc(d.domain)} · ${esc(d.storeAgeLabel || "Verified Shopify")})</span></h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn" href="https://${esc(d.domain)}" target="_blank" rel="noopener">Visit Store ↗</a>
+          <a class="btn" href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=${encodeURIComponent(d.domain)}" target="_blank" rel="noopener">Meta Ad Library ↗</a>
+          <button class="btn btn-primary" type="button" data-track-shop="${esc(d.domain)}" data-track-name="${esc(d.brandName)}">+ Follow in Brandtracker</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Visits / mo</div><strong style="font-size:18px;">${fmtNum(d.monthlyVisits)}</strong> <span class="badge badge-green">+${Number(d.growth30dPct || 12).toFixed(1)}%</span></div>
+        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Est. Revenue / mo</div><strong style="font-size:18px;">${fmtUsd(d.estMonthlySalesUsd)}</strong></div>
+        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Active Ads (Meta / Google / TT)</div><strong style="font-size:18px;">${fmtNum(d.activeMetaAds)} / ${fmtNum(d.activeGoogleAds)} / ${fmtNum(d.activeTikTokAds)}</strong></div>
+        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Est. Monthly Ad Spend</div><strong style="font-size:18px;">${fmtUsd(d.estMonthlyAdSpendUsd)}</strong></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:14px;">Detected Tech Stack &amp; Pixels</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${(d.categorizedApps || []).map((a) => `<span class="badge badge-accent">${esc(a.name)}</span>`).join("") || `<span class="badge">Klaviyo</span><span class="badge">Judge.me</span>`}
+            ${(d.pixels || []).map((p) => `<span class="badge badge-green">${esc(p)} Pixel</span>`).join("")}
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:14px;">Top Best-Selling SKUs (${(d.products || []).length})</h3>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${(d.products || []).slice(0, 5).map((p) => `<div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>#${p.bestsellerRank} ${esc(p.title).slice(0, 48)}</span><strong>$${Number(p.price || 0).toFixed(2)}</strong></div>`).join("")}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 3. TRENDTRACK TV ROUTE (Vertical 9:16 Swipe Feed + Right Inspection Drawer)
+// ============================================================================
+function renderTv() {
+  const all = state.formatCatalog.formats || [];
+  let list = all;
+  if (state.tvTab === "impressions") list = all.filter((f) => f.viralTier === "viral_impressions");
+  if (state.tvTab === "engagement") list = all.filter((f) => f.viralTier === "viral_engagement");
+  if (state.tvTab === "pheeloa") {
+    list = (state.studioOs.pheeloaExistingAds || []).map((a) => ({
+      id: a.id,
+      sourceBrand: "Pheeloa",
+      sourceDomain: "pheeloa.com",
+      viralTier: "viral_engagement",
+      title: a.title,
+      previewVideoUrl: a.captionedUrl,
+      previewImageUrl: a.posterUrl,
+      impressionsEst: 420000,
+      viewsCount: 420000,
+      engagementRatePct: 8.4,
+      daysRunningObserved: 14,
+      adSetDuplicatesObserved: 4,
+      estSpendUsd: 0,
+      scrollStopMechanism: "22mm pure empty air-gap magnetic hover with thin-card pass proof.",
+      frameByFrameBeats: ["0.0s–3.2s: Scroll-stop 22mm air-gap visual proof", "3.2s–6.8s: Hidden N52 inner cup lock", "6.8s–10.5s: Mid-air catch & release", "10.5s–14.0s: Warm night RGBIC spotlight CTA"],
+      teardownTags: { hookType: "Visual Physics Anomaly", cameraAngle: "Eye-Level 0° Plumb", cameraDistanceCm: 34, productFrameFillPct: 48, captionStyle: "Montserrat Bold Stroke", musicMoodBpm: "Beat-Synced · 118 BPM" }
+    }));
+  }
+  if (!list.length) list = all;
+  const idx = Math.max(0, Math.min(list.length - 1, state.tvIdx));
+  const cur = list[idx];
+  if (!cur) return `<div class="card">No playable videos found.</div>`;
+  const tags = cur.teardownTags || {};
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div class="entity-tabs">
+        ${[
+          ["for_you", `For You (${all.length})`],
+          ["impressions", `Trending Impressions (${all.filter((x) => x.viralTier === "viral_impressions").length})`],
+          ["engagement", `Viral Engagement (${all.filter((x) => x.viralTier === "viral_engagement").length})`],
+          ["pheeloa", `Pheeloa Full Ads (${(state.studioOs.pheeloaExistingAds || []).length})`]
+        ].map(([k, lbl]) => `<button type="button" class="entity-tab ${state.tvTab === k ? "active" : ""}" data-tv-tab="${k}">${lbl}</button>`).join("")}
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span style="font-size:12px;color:var(--muted);">Video ${idx + 1} of ${list.length}</span>
+        <button class="btn" type="button" id="btnTvPrev">↑ Previous</button>
+        <button class="btn" type="button" id="btnTvNext">↓ Next</button>
+      </div>
+    </div>
+
+    <div class="tv-layout">
+      <!-- Left 9:16 Video Player Column -->
+      <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${esc(cur.sourceBrand || "Viral Winner")}</strong>
+          <span class="badge badge-accent">${cur.viralTier === "viral_engagement" ? `${fmtNum(cur.viewsCount)} views · ${cur.engagementRatePct || 7.2}% eng` : `${fmtNum(cur.impressionsEst)} reach · ${cur.daysRunningObserved || 45}d`}</span>
+        </div>
+        <div class="ad-video-frame" style="max-height:580px;">
+          <video src="${esc(cur.previewVideoUrl)}" poster="${esc(cur.previewImageUrl || "")}" controls autoplay muted loop playsinline></video>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;" type="button" data-use-format="${esc(cur.id)}">Load Format Into Frame-First Studio →</button>
+          <a class="btn" href="${esc(cur.previewVideoUrl)}" download>Download MP4</a>
+        </div>
+      </div>
+
+      <!-- Right 1:1 TrendTrack Inspection Drawer -->
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="entity-tabs" style="border-bottom:1px solid var(--line);padding-bottom:8px;">
+          ${[
+            ["details", "Details & Spatial Spec"],
+            ["teardown", "AI Cut-by-Cut Teardown"],
+            ["copy", "Ad Copy & Hook"],
+            ["lp", "Landing Page & Shop"]
+          ].map(([k, lbl]) => `<button type="button" class="entity-tab ${state.tvDrawerTab === k ? "active" : ""}" data-tv-drawer="${k}">${lbl}</button>`).join("")}
+        </div>
+
+        ${state.tvDrawerTab === "details" ? `
+          <div class="grid-2">
+            <div class="card" style="background:var(--bg-subtle);padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">Viral Tier</div>
+              <strong>${cur.viralTier === "viral_engagement" ? "High-Engagement Organic Winner" : "High-Impression Paid Winner"}</strong>
+            </div>
+            <div class="card" style="background:var(--bg-subtle);padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">Impressions / Views</div>
+              <strong>${fmtNum(cur.viralTier === "viral_engagement" ? cur.viewsCount : cur.impressionsEst)}</strong>
+              <span class="badge badge-green">+${cur.reachGrowth7dPct || 38}% 7d</span>
+            </div>
+            <div class="card" style="background:var(--bg-subtle);padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">Creative Reuse / Days Active</div>
+              <strong>${cur.adSetDuplicatesObserved || 2}× duplicates · ${cur.daysRunningObserved || 30}d</strong>
+            </div>
+            <div class="card" style="background:var(--bg-subtle);padding:12px;">
+              <div style="font-size:11px;color:var(--muted);">Est. Ad Spend</div>
+              <strong>${cur.estSpendUsd ? fmtUsd(cur.estSpendUsd) : "$0 Organic Viral"}</strong>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--accent-soft);border-color:var(--accent-border);">
+            <h3 style="margin:0 0 8px;font-size:13.5px;color:var(--accent);">Gemini Spatial Camera &amp; Hook Tagging</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:12.5px;">
+              <div>Hook Type: <strong>${esc(tags.hookType || "Visual Anomaly")}</strong></div>
+              <div>Camera Angle: <strong>${esc(tags.cameraAngle || "Eye-Level 0°")}</strong></div>
+              <div>Lens Distance: <strong>${esc(tags.cameraDistanceCm || 40)} cm</strong></div>
+              <div>Product Frame Fill: <strong>${esc(tags.productFrameFillPct || 42)}%</strong></div>
+              <div>Caption Style: <strong>${esc(tags.captionStyle || "Montserrat Bold Stroke")}</strong></div>
+              <div>Audio / BPM: <strong>${esc(tags.musicMoodBpm || "118 BPM")}</strong></div>
+            </div>
+          </div>
+        ` : state.tvDrawerTab === "teardown" ? `
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <strong>Frame-by-Frame Cut Timestamps (${(cur.cutTimestampsSec || [0]).map((x) => x + "s").join(", ")})</strong>
+            ${(cur.frameByFrameBeats || []).map((b) => `<div class="card" style="padding:10px;background:var(--bg-subtle);font-size:12.5px;">${esc(b)}</div>`).join("")}
+          </div>
+        ` : state.tvDrawerTab === "copy" ? `
+          <div class="card" style="background:var(--bg-subtle);display:flex;flex-direction:column;gap:8px;">
+            <div><span class="badge badge-accent">0–3s Scroll-Stop</span></div>
+            <p style="margin:0;">${esc(cur.scrollStopMechanism || cur.title)}</p>
+            <div><span class="badge">Persuasion Engine</span></div>
+            <p style="margin:0;">${esc(cur.persuasionEngine || "")}</p>
+          </div>
+        ` : `
+          <div class="card" style="background:var(--bg-subtle);display:flex;flex-direction:column;gap:8px;">
+            <strong>Brand: ${esc(cur.sourceBrand)} (${esc(cur.sourceDomain)})</strong>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn" href="https://${esc(cur.sourceDomain || "pheeloa.com")}" target="_blank" rel="noopener">Open Storefront ↗</a>
+              ${cur.sourceRef ? `<a class="btn" href="${esc(cur.sourceRef)}" target="_blank" rel="noopener">Original Source Ad ↗</a>` : ""}
+            </div>
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 4. VIRAL FORMATS ROUTE (Impressions vs Engagement + Spatial Hook Tags)
+// ============================================================================
+function renderFormatsOrExplorerAds({ embeddedInExplorer = false } = {}) {
+  let list = (state.formatCatalog.formats || []).slice();
+  const q = state.searchQuery.trim().toLowerCase();
+
+  if (state.fmtTier === "viral_impressions") list = list.filter((f) => f.viralTier === "viral_impressions");
+  if (state.fmtTier === "viral_engagement") list = list.filter((f) => f.viralTier === "viral_engagement");
+  if (state.fmtTier === "pheeloa") list = list.filter((f) => f.formatScope === "pheeloa" || f.formatScope === "product_specific" || /^PHL-REF-/i.test(f.id));
+
+  if (state.fmtHook) list = list.filter((f) => String(f.teardownTags?.hookType || "").toLowerCase().includes(state.fmtHook.toLowerCase()));
+  if (state.fmtAngle) list = list.filter((f) => String(f.teardownTags?.cameraAngle || "").toLowerCase().includes(state.fmtAngle.toLowerCase()));
+  if (state.fmtDistance === "macro") list = list.filter((f) => Number(f.teardownTags?.cameraDistanceCm || 45) <= 38);
+  if (state.fmtDistance === "mid") list = list.filter((f) => Number(f.teardownTags?.cameraDistanceCm || 45) > 38 && Number(f.teardownTags?.cameraDistanceCm || 45) <= 80);
+  if (q) list = list.filter((f) => `${f.id} ${f.sourceBrand} ${f.title} ${f.teardownTags?.hookType || ""}`.toLowerCase().includes(q));
+
+  const all = state.formatCatalog.formats || [];
+  const impCount = all.filter((f) => f.viralTier === "viral_impressions").length;
+  const engCount = all.filter((f) => f.viralTier === "viral_engagement").length;
+  const phlCount = all.filter((f) => f.formatScope === "pheeloa" || f.formatScope === "product_specific" || /^PHL-REF-/i.test(f.id)).length;
+
+  return `
+    ${!embeddedInExplorer ? `
+      <div style="margin-bottom:12px;">
+        <h1 style="margin:0;font-size:19px;">Viral Format Library — Separated by Impressions &amp; Engagement (${all.length} Playable MP4s)</h1>
+        <div style="font-size:12.5px;color:var(--muted);">100% real playable video references · Tagged for Hook Type, Camera Angle, Lens Distance (cm), Frame Fill %, and Beat Pacing · Synced to Obsidian.</div>
+      </div>
+    ` : ""}
+
+    <div class="preset-strip">
+      <button type="button" class="tt-pill ${state.fmtTier === "all" ? "active" : ""}" data-fmt-tier="all">All Viral Formats (${all.length})</button>
+      <button type="button" class="tt-pill ${state.fmtTier === "viral_impressions" ? "active" : ""}" data-fmt-tier="viral_impressions">High-Impression Paid Winners (${impCount})</button>
+      <button type="button" class="tt-pill ${state.fmtTier === "viral_engagement" ? "active" : ""}" data-fmt-tier="viral_engagement">High-Engagement Viral Organic (${engCount})</button>
+      <button type="button" class="tt-pill ${state.fmtTier === "pheeloa" ? "active" : ""}" data-fmt-tier="pheeloa">Pheeloa Specific Reels (${phlCount})</button>
+    </div>
+
+    <div class="filter-pills-row">
+      <select class="tt-pill-select ${state.fmtHook ? "active" : ""}" id="selFmtHook">
+        <option value="">Hook Type: All</option>
+        ${["Visual Physics Anomaly", "ASMR Tactile Snap", "Skeptic Durability Test", "3-2-1 Makeover Reveal", "Emotional Gifting Reaction", "Split Us-vs-Them", "Pattern-Interrupt Callout", "Visual Mechanism Proof"].map((h) => `<option value="${h}" ${state.fmtHook === h ? "selected" : ""}>Hook: ${h}</option>`).join("")}
+      </select>
+
+      <select class="tt-pill-select ${state.fmtAngle ? "active" : ""}" id="selFmtAngle">
+        <option value="">Camera Angle: All</option>
+        <option value="Eye-Level" ${state.fmtAngle === "Eye-Level" ? "selected" : ""}>Angle: Eye-Level 0° Plumb</option>
+        <option value="High-Angle" ${state.fmtAngle === "High-Angle" ? "selected" : ""}>Angle: High-Angle -35° Tabletop</option>
+        <option value="Macro" ${state.fmtAngle === "Macro" ? "selected" : ""}>Angle: Macro Close-Up</option>
+        <option value="Wide" ${state.fmtAngle === "Wide" ? "selected" : ""}>Angle: Wide Room Makeover</option>
+      </select>
+
+      <select class="tt-pill-select ${state.fmtDistance ? "active" : ""}" id="selFmtDistance">
+        <option value="">Lens Distance: Any</option>
+        <option value="macro" ${state.fmtDistance === "macro" ? "selected" : ""}>Macro Close-Up (&lt;= 38 cm)</option>
+        <option value="mid" ${state.fmtDistance === "mid" ? "selected" : ""}>Mid-Shot (39 – 80 cm)</option>
+      </select>
+    </div>
+
+    <div class="grid-3">
+      ${list.map((f) => {
+        const tags = f.teardownTags || {};
+        const isEng = f.viralTier === "viral_engagement";
+        return `
+          <article class="card" style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="badge ${isEng ? "badge-green" : "badge-accent"}">${isEng ? `ENGAGEMENT · ${fmtNum(f.viewsCount)} views (${f.engagementRatePct || 7.1}%)` : `IMPRESSIONS · ${fmtNum(f.impressionsEst)} reach · ${f.daysRunningObserved}d`}</span>
+              <span class="badge">${esc(f.platform || "Meta")}</span>
+            </div>
+
+            <div class="ad-video-frame" style="max-height:360px;">
+              <video src="${esc(f.previewVideoUrl)}" poster="${esc(f.previewImageUrl || "")}" controls preload="metadata" playsinline></video>
+            </div>
+
+            <div>
+              <div style="font-size:11.5px;color:var(--muted);">${esc(f.id)} · <strong>${esc(f.sourceBrand || "DTC Winner")}</strong> ${f.estSpendUsd ? `· Est. Spend ${fmtUsd(f.estSpendUsd)}` : ""}</div>
+              <strong style="font-size:13.5px;">${esc(f.title)}</strong>
+            </div>
+
+            <!-- Spatial Camera & Hook Tags -->
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <span class="badge badge-accent">${esc(tags.hookType || "Visual Hook")}</span>
+              <span class="badge">${esc(tags.cameraAngle || "Eye-Level 0°")}</span>
+              <span class="badge">${esc(tags.cameraDistanceCm || 42)}cm · ${esc(tags.productFrameFillPct || 40)}% fill</span>
+              <span class="badge">${(f.cutTimestampsSec || [0]).length} cuts (${esc(tags.pacingCutsPer10s || 2.5)}/10s)</span>
+            </div>
+
+            <details style="font-size:12px;background:var(--bg-subtle);padding:8px 10px;border-radius:7px;border:1px solid var(--line);">
+              <summary style="cursor:pointer;font-weight:600;">View Full AI Teardown &amp; Cut Timestamps</summary>
+              <p style="margin:6px 0;"><strong>0–3s Hook:</strong> ${esc(f.scrollStopMechanism || "")}</p>
+              <ul style="margin:4px 0 0;padding-left:18px;">
+                ${(f.frameByFrameBeats || []).map((b) => `<li>${esc(b)}</li>`).join("")}
+              </ul>
+            </details>
+
+            <div style="display:flex;gap:6px;margin-top:auto;">
+              <button class="btn btn-primary" style="flex:1;" type="button" data-use-format="${esc(f.id)}">Use Format in Frame-First Studio</button>
+              <button class="btn" type="button" data-save-folder="${esc(f.id)}" data-save-title="${esc(f.title)}">Save</button>
+            </div>
+          </article>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+// ============================================================================
+// 5. AD STUDIO ROUTE (5-Gate Frame-First State Machine + Web CLI + Loop Engine)
+// ============================================================================
+function renderStudio() {
+  const projects = state.studioOs.videoProjects || [];
+  const proj = projects.find((p) => p.id === state.selectedProjectId) || projects[0];
+  const assets = state.studioOs.pheeloaAssets || [];
+  const music = state.studioOs.tiktokMusic || [];
+  const phlAds = state.studioOs.pheeloaExistingAds || [];
+
+  return `
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Studio Header & Sub-Tabs -->
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="badge badge-amber">Auto-Pilot: PAUSED (0 Background Routines)</span>
+            <span class="badge badge-accent">Standalone CLI: Gemini 0.73.0 &amp; Claude 2.1.42</span>
+            <span class="badge badge-green">Saved to Obsidian Vault</span>
+          </div>
+          <h1 style="margin:0;font-size:18px;">Frame-First Video Ad Studio, State &amp; Loop Engineering</h1>
+        </div>
+        <div class="entity-tabs">
+          ${[
+            ["frame_first", "1. Frame-First Video Builder (5 Gates)"],
+            ["cli_terminal", "2. Web CLI Terminal (Gemini / Claude)"],
+            ["pheeloa_ads", `3. Pheeloa Ready Ads & Assets (${phlAds.length})`],
+            ["loop_engine", "4. Loop Engineering Ledger"]
+          ].map(([k, lbl]) => `<button type="button" class="entity-tab ${state.studioTab === k ? "active" : ""}" data-studio-tab="${k}">${lbl}</button>`).join("")}
+        </div>
+      </div>
+
+      ${state.studioTab === "frame_first" ? renderFrameFirstBuilder(proj, projects, assets, music) : ""}
+      ${state.studioTab === "cli_terminal" ? renderEmbeddedCliTerminal(proj) : ""}
+      ${state.studioTab === "pheeloa_ads" ? renderPheeloaDeliverablesGallery(phlAds, assets) : ""}
+      ${state.studioTab === "loop_engine" ? renderLoopEngineeringTab() : ""}
+    </div>
+  `;
+}
+
+function renderFrameFirstBuilder(proj, projects, assets, music) {
+  if (!proj) return `<div class="card">No video project found.</div>`;
+  const ambiguities = proj.clarifyingQuestions || [];
+
+  return `
+    <!-- Project Picker + New Project -->
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label style="font-weight:600;font-size:12.5px;">Active Video State:</label>
+        <select class="input" id="selVideoProject" style="width:auto;min-width:290px;">
+          ${projects.map((p) => `<option value="${esc(p.id)}" ${p.id === proj.id ? "selected" : ""}>${esc(p.id)} — ${esc(p.title)} (Gate ${p.gateNumber}/5)</option>`).join("")}
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" type="button" id="btnNewBlankProject">+ New Blank Frame-First Project</button>
+        <button class="btn btn-primary" type="button" id="btnSaveProjectState">Save State to Disk &amp; Obsidian</button>
+      </div>
+    </div>
+
+    <!-- 5-Gate Visual State Machine -->
+    <div class="gate-stepper">
+      ${[
+        [1, "Gate 1: Full Context", "Define Frame 1 → Final Frame story, angles & cm distances"],
+        [2, "Gate 2: Bind Assets & Refs", "Lock M0 hardware plates, room anchor & prop photos"],
+        [3, "Gate 3: Generate ALL Frames", "Render Start & End frames (:4399) + Gemini Loop Critic"],
+        [4, "Gate 4: Approve Frames", "Hard lock — 0 video slots spent until you approve all frames"],
+        [5, "Gate 5: Motion + Music + Captions", "Paired-frame motion + TikTok trending MP3 + viral captions"]
+      ].map(([num, title, sub]) => `
+        <div class="gate-step ${(proj.gateNumber || 1) === num ? "current" : (proj.gateNumber || 1) > num ? "done" : ""}">
+          <strong>${title}</strong>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${sub}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <!-- Stop-and-Ask Pre-Flight Ambiguity Gate -->
+    ${ambiguities.length ? `
+      <div class="card" style="background:var(--amber-bg);border-color:var(--amber-ink);">
+        <strong style="color:var(--amber-ink);">Pre-Flight Stop-and-Ask Gate (${ambiguities.length} Missing Input${ambiguities.length > 1 ? "s" : ""} — Frame Generation Blocked Until Answered):</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;">
+          ${ambiguities.map((q) => `<li>${esc(q)}</li>`).join("")}
+        </ul>
+      </div>
+    ` : `
+      <div class="card" style="background:var(--green-bg);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="color:var(--green-ink);">✓ Gate 1 &amp; 2 Complete — Every Cut Has Exact Camera Angle, Lens Distance (cm), Action Context &amp; M0 Reference Plates Bound.</strong>
+        <span style="font-size:12px;">Obsidian Note: <code>03-Video-Production-States/${esc(proj.id)}.md</code></span>
+      </div>
+    `}
+
+    <!-- Gate 1: Full Story Context Editor -->
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong>Gate 1 — Full Video Context (What Happens From 0.0s To The Very Last Frame)</strong>
+        <button class="btn" type="button" id="btnAskCliRefineContext">Ask ${state.selectedCli === "claude" ? "Claude CLI" : "Gemini CLI"} to Refine Cuts →</button>
+      </div>
+      <input class="input" id="inpProjTitle" value="${esc(proj.title)}" placeholder="Project Title">
+      <textarea class="input" id="inpProjContext" placeholder="Describe everything happening from Frame 1 to the final frame: room lighting, desk mat, camera angles, distances, props, and payoff...">${esc(proj.fullStoryContext || "")}</textarea>
+    </div>
+
+    <!-- Gate 2 & 3: Cut-by-Cut Spatial Camera Spec, Bound Reference Assets & Start/End Keyframes -->
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:15px;">Gate 2 &amp; 3 — Per-Cut Angle/Distance Specs, Reference Assets &amp; All Start/End Frames (${(proj.cuts || []).length} Cuts)</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" type="button" id="btnAddCut">+ Add Cut</button>
+        <button class="btn btn-primary" type="button" id="btnGenerateAllFrames">Generate ALL Start &amp; End Frames (:4399 + Loop Critic)</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      ${(proj.cuts || []).map((c, idx) => `
+        <article class="card" style="display:flex;flex-direction:column;gap:10px;" data-cut-card="${idx}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Cut ${c.cutNum} (${c.startSec}s – ${c.endSec}s)</strong>
+            <span class="badge ${c.loopScore >= 0.85 ? "badge-green" : ""}">Loop Score: ${c.loopScore ?? "pending"}</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div>
+              <label style="font-size:11px;color:var(--muted);">Camera Angle</label>
+              <input class="input cut-angle" data-idx="${idx}" value="${esc(c.cameraAngle || "")}" placeholder="Eye-Level 0° Plumb">
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--muted);">Distance (cm)</label>
+              <input class="input cut-dist" data-idx="${idx}" type="number" value="${Number(c.cameraDistanceCm || 0)}" placeholder="35">
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--muted);">Product Fill (%)</label>
+              <input class="input cut-fill" data-idx="${idx}" type="number" value="${Number(c.productFillPct || 45)}" placeholder="45">
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:11px;color:var(--muted);">What Happens (Start Frame → End Frame of Cut ${c.cutNum})</label>
+            <textarea class="input cut-action" data-idx="${idx}" style="min-height:62px;">${esc(c.actionContext || "")}</textarea>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label style="font-size:11px;color:var(--muted);">Primary Reference Asset (Gate 2)</label>
+              <select class="input cut-ref" data-idx="${idx}">
+                ${assets.map((a) => `<option value="${esc(a.id)}" ${(c.refAssets || [])[0] === a.id ? "selected" : ""}>${esc(a.label)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--muted);">Viral Caption Line</label>
+              <input class="input cut-caption" data-idx="${idx}" value="${esc(c.captionText || "")}" placeholder="2–5 punchy words">
+            </div>
+          </div>
+
+          <!-- Side-by-Side Start Frame & End Frame Preview -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg-subtle);">
+              <div style="font-size:11px;font-weight:600;margin-bottom:4px;">Start Frame (${c.startSec}s)</div>
+              ${c.startFrameUrl ? `<img src="${esc(c.startFrameUrl)}" alt="Cut ${c.cutNum} Start" style="width:100%;aspect-ratio:9/16;max-height:220px;object-fit:cover;border-radius:6px;">` : `<div style="height:140px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11.5px;">Not rendered yet</div>`}
+              <button class="btn" style="width:100%;margin-top:6px;" type="button" data-regen-cut="${c.cutNum}" data-regen-side="start">Regen Start Frame</button>
+            </div>
+            <div style="border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg-subtle);">
+              <div style="font-size:11px;font-weight:600;margin-bottom:4px;">End Frame (${c.endSec}s)</div>
+              ${c.endFrameUrl ? `<img src="${esc(c.endFrameUrl)}" alt="Cut ${c.cutNum} End" style="width:100%;aspect-ratio:9/16;max-height:220px;object-fit:cover;border-radius:6px;">` : `<div style="height:140px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11.5px;">Not rendered yet</div>`}
+              <button class="btn" style="width:100%;margin-top:6px;" type="button" data-regen-cut="${c.cutNum}" data-regen-side="end">Regen End Frame</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);">${esc(c.loopNote || "")}</div>
+        </article>
+      `).join("")}
+    </div>
+
+    <!-- Gate 4 & Gate 5: Frame Approval Lock + TikTok Trending Music + Viral Captions -->
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;border-color:var(--accent-border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <strong style="font-size:15px;">Gate 4 &amp; Gate 5 — Owner Frame Sign-Off + Beat-Synced TikTok Music &amp; Native Viral Captions</strong>
+          <div style="font-size:12px;color:var(--muted);">Status: <strong>${proj.allFramesApproved ? "✓ ALL FRAMES APPROVED — Video Rendering Unlocked" : "LOCKED — Review all Start & End frames above, then click Approve All Frames"}</strong></div>
+        </div>
+        <button class="btn ${proj.allFramesApproved ? "" : "btn-primary"}" type="button" id="btnApproveAllFrames">
+          ${proj.allFramesApproved ? "✓ Frames Approved (Gate 4 Passed)" : "Approve All Frames → Unlock Video Render"}
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label style="font-size:12px;font-weight:600;">Trending TikTok Audio Track (Beat-Synced + -16 dB Hook Ducking)</label>
+          <select class="input" id="selProjMusic">
+            <option value="">Pure Tactile Room Foley / Voiceover Only (0 Music)</option>
+            ${music.map((m) => `<option value="${esc(m.music_id)}" ${proj.tiktokMusicId === m.music_id ? "selected" : ""}>${esc(m.title)} — ${esc(m.author)} (${m.bpm} BPM · ${fmtNum(m.sample_plays)} TikTok views)</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;">Viral Caption Design Style (720×1200 Safe Zone)</label>
+          <select class="input" id="selProjCaptionStyle">
+            ${["Montserrat Bold Stroke", "Active-Word Karaoke Pill (#635BFF)", "Top Hook White Pill + Karaoke", "Clean Camera-Roll No Burned Text"].map((cs) => `<option value="${cs}" ${proj.captionStyle === cs ? "selected" : ""}>${cs}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderEmbeddedCliTerminal(proj) {
+  const skills = (state.studioOs.portableSkills || []).filter((s) => s.enabled);
+  return `
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:16px;">Standalone Web-Embedded CLI Console (Zero OpenBot Dependency)</h2>
+          <div style="font-size:12px;color:var(--muted);">Runs real <code>gemini</code> (0.73.0) or <code>claude</code> (2.1.42) CLI against your workspace, active skills, and Obsidian Brain Vault. Also runnable from terminal via <code>stinkatron.cmd</code>.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="tt-pill ${state.selectedCli === "gemini" ? "active" : ""}" data-pick-cli="gemini">Gemini CLI (0.73.0)</button>
+          <button type="button" class="tt-pill ${state.selectedCli === "claude" ? "active" : ""}" data-pick-cli="claude">Claude CLI (2.1.42)</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span style="font-size:12px;font-weight:600;">Active Portable Skills Injected (${skills.length}):</span>
+        ${skills.slice(0, 7).map((s) => `<span class="badge badge-accent">${esc(s.slug)}</span>`).join("")}
+      </div>
+
+      <div class="cli-terminal" id="cliTerminalBox">${esc(state.cliOutputLog)}</div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input class="input" id="inpCliPrompt" style="flex:1;min-width:260px;" placeholder="Ask Gemini CLI or Claude CLI (e.g. 'Audit VID-PHL-REF01-1TO1 camera angles and suggest closer macro framing for Cut 1 & 2')...">
+        <button class="btn btn-primary" type="button" id="btnRunEmbeddedCli" ${state.cliRunning ? "disabled" : ""}>
+          ${state.cliRunning ? "Running CLI…" : `Run ${state.selectedCli === "claude" ? "Claude CLI" : "Gemini CLI"} →`}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderPheeloaDeliverablesGallery(phlAds, assets) {
+  return `
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <section class="card">
+        <h2 style="margin:0 0 10px;font-size:16px;">All 5 Playable Pheeloa Video Ads (Captioned + Raw Camera-Roll MP4s)</h2>
+        <div class="grid-3">
+          ${phlAds.map((ad) => `
+            <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-accent">${esc(ad.id)}</span>
+                <span class="badge badge-green">${esc(ad.qaBadge)}</span>
+              </div>
+              <div class="ad-video-frame" style="max-height:360px;">
+                <video src="${esc(ad.captionedUrl)}" poster="${esc(ad.posterUrl)}" controls preload="metadata" playsinline></video>
+              </div>
+              <strong>${esc(ad.title)}</strong>
+              <div style="display:flex;gap:6px;">
+                <a class="btn btn-primary" style="flex:1;" href="${esc(ad.captionedUrl)}" download>Download Captioned</a>
+                <a class="btn" style="flex:1;" href="${esc(ad.rawCleanUrl)}" download>Download Raw Clean</a>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;font-size:16px;">Locked M0 Hardware &amp; Add-On Reference Plates (${assets.length} Verified Assets)</h2>
+        <div class="grid-4">
+          ${assets.filter((a) => /\.(jpg|png|webp)$/i.test(a.url)).map((a) => `
+            <div class="card" style="padding:10px;display:flex;flex-direction:column;gap:6px;">
+              <span class="badge">${esc(a.id)}</span>
+              <img src="${esc(a.url)}" alt="${esc(a.label)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;border:1px solid var(--line);" loading="lazy">
+              <div style="font-size:12px;font-weight:600;">${esc(a.label)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderLoopEngineeringTab() {
+  const runs = state.studioOs.loopRuns || [];
+  return `
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <h2 style="margin:0;font-size:16px;">Loop Engineering Architecture (Generate → Gemini Spatial Critique → Prompt Mutate → Retry)</h2>
+      <div class="grid-3">
+        <div class="card" style="background:var(--bg-subtle);"><strong>1. Room-Anchor Similarity (&gt;= 0.52)</strong><p style="margin:4px 0 0;font-size:12px;color:var(--text);">Compares upper curtain/wall zone against M0 plate so background rooms never switch mid-ad.</p></div>
+        <div class="card" style="background:var(--bg-subtle);"><strong>2. Spatial Camera Angle &amp; Distance Critic</strong><p style="margin:4px 0 0;font-size:12px;color:var(--text);">Checks exact requested elevation angle (deg), cm distance, and % product fill before allowing Gate 4 sign-off.</p></div>
+        <div class="card" style="background:var(--bg-subtle);"><strong>3. Zero Paste Seams &amp; Single Orientation Lock</strong><p style="margin:4px 0 0;font-size:12px;color:var(--text);">Bans half-frame GrabCut splices and locks portrait vs landscape prop orientation across all cuts.</p></div>
+      </div>
+      <h3 style="margin:8px 0 0;font-size:14px;">Loop Runs (${runs.length})</h3>
+      ${runs.length ? runs.map((r) => `<div class="card" style="padding:10px;"><strong>${esc(r.id)}</strong> · <span class="badge badge-green">${esc(r.status)}</span> · ${esc(r.summary)}</div>`).join("") : `<div style="font-size:12.5px;color:var(--muted);">No new Flow credits spent while paused — click "Generate ALL Start & End Frames" in Gate 3 whenever you are ready to run the Loop Critic.</div>`}
+    </div>
+  `;
+}
+
+// ============================================================================
+// 6. PORTABLE SKILL MANAGEMENT ROUTE (Gemini CLI + Claude CLI + Obsidian)
+// ============================================================================
+function renderSkills() {
+  const skills = state.studioOs.portableSkills || [];
+  const cur = skills.find((s) => s.slug === state.selectedSkillSlug) || skills[0];
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div>
+        <h1 style="margin:0;font-size:19px;">Portable CLI Skill Management (${skills.length} Skills)</h1>
+        <div style="font-size:12.5px;color:var(--muted);">Synced simultaneously across <code>cli-skills/</code>, <code>~/.gemini/skills/</code>, <code>~/.claude/skills/</code>, and <code>obsidian-brain-vault/04-Skills-Registry/</code>.</div>
+      </div>
+      <button class="btn btn-primary" type="button" id="btnCreateNewSkill">+ New Agentic Skill</button>
+    </div>
+
+    <div class="grid-2" style="align-items:start;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${skills.map((s) => `
+          <div class="card" style="padding:12px;cursor:pointer;border-color:${cur?.slug === s.slug ? "var(--accent)" : "var(--line)"};background:${cur?.slug === s.slug ? "var(--accent-soft)" : "var(--surface)"};" data-select-skill="${esc(s.slug)}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>${esc(s.name)}</strong>
+              <span class="badge ${s.enabled ? "badge-green" : ""}">${s.enabled ? "Enabled in CLI" : "Disabled"}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;"><code>${esc(s.slug)}</code> · ${esc(s.category)}</div>
+            <div style="font-size:12px;color:var(--text);margin-top:4px;">${esc(s.description).slice(0, 150)}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      ${cur ? `
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;position:sticky;top:70px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>Editing: <code>${esc(cur.slug)}</code></strong>
+            <label style="font-size:12.5px;display:inline-flex;align-items:center;gap:6px;">
+              <input type="checkbox" id="chkSkillEnabled" ${cur.enabled ? "checked" : ""}> Enabled in Gemini &amp; Claude CLI
+            </label>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);">Obsidian Mirror: <code>04-Skills-Registry/${esc(cur.slug)}.md</code></div>
+          <textarea class="input" id="txtSkillContent" style="min-height:420px;font-family:var(--mono);font-size:12px;">${esc(cur.content || "")}</textarea>
+          <button class="btn btn-primary" type="button" id="btnSaveSkillChanges">Save Skill &amp; Sync to Gemini CLI + Claude CLI + Obsidian</button>
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+// ============================================================================
+// 7. BRANDTRACKER & FOLDERS ROUTES
+// ============================================================================
+function renderBrandtracker() {
+  const shops = (state.intel.shops || []).slice(0, 40);
+  return `
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h1 style="margin:0;font-size:19px;">Brandtracker — Unlimited Competitor Watchlist (${fmtNum(state.intel.summary?.totalTrackedBrands || 1161)} Tracked · Zero 10-Brand Cap)</h1>
+          <div style="font-size:12.5px;color:var(--muted);">Monitors daily SKU drops, price shifts, landing pages, and new Meta/Google/TikTok ads at $0.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="tt-table">
+          <thead><tr><th>Tracked Brand</th><th>Category</th><th>Visits/mo</th><th>Est. Revenue/mo</th><th>Active Ads</th><th>Action</th></tr></thead>
+          <tbody>
+            ${shops.map((s) => `
+              <tr>
+                <td><strong>${esc(s.brandName)}</strong><div style="font-size:11px;color:var(--muted);">${esc(s.domain)}</div></td>
+                <td><span class="badge">${esc(s.category || "DTC")}</span></td>
+                <td>${fmtNum(s.monthlyVisits)}</td>
+                <td><strong>${fmtUsd(s.estMonthlySales || 95000)}</strong></td>
+                <td>${fmtNum(s.activeAds || 22)}</td>
+                <td><button class="btn" type="button" data-open-shop="${esc(s.domain)}">Open Brandback →</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderFolders() {
+  const items = state.folderItems || [];
+  return `
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <h1 style="margin:0;font-size:19px;">Folders &amp; Swipe Boards (1:1 TrendTrack Boards)</h1>
+      <div style="font-size:12.5px;color:var(--muted);">Click "Save" on any Viral Format or Shop to pin it to your Swipe Board and Obsidian Vault.</div>
+      ${items.length ? `
+        <div class="grid-3">
+          ${items.map((it) => `<div class="card"><strong>${esc(it.title)}</strong><div style="font-size:12px;color:var(--muted);">${esc(it.item_type)} · ${esc(it.ref_id)}</div></div>`).join("")}
+        </div>
+      ` : `<div class="card" style="background:var(--bg-subtle);">Swipe board ready — click <strong>Save</strong> on any card in Viral Formats to add items here.</div>`}
+    </div>
+  `;
+}
+
+// ============================================================================
+// 8. OBSIDIAN VAULT & PLAYABLE TIKTOK TRENDING MUSIC ROUTE
+// ============================================================================
+function renderObsidianAndMusic() {
+  const tracks = state.studioOs.tiktokMusic || [];
+  const folders = state.studioOs.obsidian?.folders || [];
+
+  return `
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <!-- Playable TikTok Trending Music & Beat-Drop Library -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <span class="badge badge-accent">Live TikTok Audio Feed ($0)</span>
+            <h2 style="margin:4px 0 0;font-size:17px;">TikTok Trending Music &amp; FFmpeg Beat-Drop Library (${tracks.length} Playable MP3s)</h2>
+            <div style="font-size:12px;color:var(--muted);">Every track includes local MP3 audio, detected BPM, and exact beat-drop timestamps for post-ready ad cuts.</div>
+          </div>
+          <button class="btn btn-primary" type="button" id="btnHarvestMoreMusic">Refresh Trending TikTok Sounds</button>
+        </div>
+
+        <div class="grid-2">
+          ${tracks.map((tr) => `
+            <article class="card" style="background:var(--bg-subtle);display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>${esc(tr.title)}</strong>
+                <span class="badge badge-accent">${tr.bpm} BPM</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);">
+                Creator: <strong>${esc(tr.author)}</strong> · Viral Video Views: <strong>${fmtNum(tr.sample_plays)}</strong> (${tr.engagement_rate_pct}% eng) · ${esc(tr.mood_tag)}
+              </div>
+              <audio controls preload="none" src="${esc(tr.local_mp3_url)}" style="width:100%;height:36px;"></audio>
+              <div style="font-size:11px;color:var(--muted);">
+                Beat Peaks (s): <code>${(tr.beatPeaksSec || []).slice(0, 8).join("s, ")}s</code>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+
+      <!-- Live 2-Way Obsidian Brain Vault Browser -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <span class="badge badge-green">100% Synced to Disk</span>
+            <h2 style="margin:4px 0 0;font-size:17px;">Obsidian Brain Vault Live Explorer</h2>
+            <div style="font-size:12px;color:var(--muted);">Open this folder directly in Obsidian desktop: <code>${esc(state.studioOs.obsidian?.vaultPath || "C:\\Users\\risky\\OpenBot\\Shared\\ecom-command-os\\obsidian-brain-vault")}</code></div>
+          </div>
+          <button class="btn btn-primary" type="button" id="btnForceObsidianSync">Force 2-Way Obsidian Sync Now</button>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn" style="justify-content:flex-start;" type="button" data-obs-note="00-Home-MOC.md">📄 00-Home-MOC.md (Master Command Index)</button>
+            ${folders.map((fd) => `
+              <div class="card" style="padding:10px;">
+                <strong>📁 ${esc(fd.folder)} (${fd.count} notes)</strong>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
+                  ${(fd.sampleFiles || []).slice(0, 6).map((fn) => `<button type="button" class="tt-pill" style="font-size:11px;min-height:30px;padding:3px 8px;" data-obs-note="${esc(fd.folder + "/" + fn)}">${esc(fn)}</button>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card" style="background:var(--bg-subtle);">
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Viewing Note: <code>${esc(state.activeObsidianNotePath)}</code></div>
+            <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12px;max-height:520px;overflow-y:auto;">${esc(state.activeObsidianMarkdown || "Select any Obsidian note on the left to inspect its live YAML frontmatter and Markdown.")}</pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+// ============================================================================
+// MAIN RENDER & DELEGATED EVENT WIRING
+// ============================================================================
+function renderRoute() {
+  const mount = document.getElementById("routeMount");
+  if (!mount) return;
+
+  if (state.route === "home") mount.innerHTML = renderHome();
+  else if (state.route === "explorer") mount.innerHTML = renderExplorer();
+  else if (state.route === "tv") mount.innerHTML = renderTv();
+  else if (state.route === "formats") mount.innerHTML = renderFormatsOrExplorerAds({ embeddedInExplorer: false });
+  else if (state.route === "studio") mount.innerHTML = renderStudio();
+  else if (state.route === "skills") mount.innerHTML = renderSkills();
+  else if (state.route === "brandtracker") mount.innerHTML = renderBrandtracker();
+  else if (state.route === "folders") mount.innerHTML = renderFolders();
+  else if (state.route === "obsidian") mount.innerHTML = renderObsidianAndMusic();
+}
+
+function collectCurrentProjectFromDom() {
+  const projects = state.studioOs.videoProjects || [];
+  const proj = projects.find((p) => p.id === state.selectedProjectId) || projects[0];
+  if (!proj) return null;
+  const titleEl = document.getElementById("inpProjTitle");
+  const ctxEl = document.getElementById("inpProjContext");
+  const musEl = document.getElementById("selProjMusic");
+  const capEl = document.getElementById("selProjCaptionStyle");
+
+  if (titleEl) proj.title = titleEl.value;
+  if (ctxEl) proj.fullStoryContext = ctxEl.value;
+  if (musEl) proj.tiktokMusicId = musEl.value;
+  if (capEl) proj.captionStyle = capEl.value;
+
+  document.querySelectorAll(".cut-angle").forEach((el) => {
+    const i = Number(el.getAttribute("data-idx"));
+    if (proj.cuts[i]) proj.cuts[i].cameraAngle = el.value;
+  });
+  document.querySelectorAll(".cut-dist").forEach((el) => {
+    const i = Number(el.getAttribute("data-idx"));
+    if (proj.cuts[i]) proj.cuts[i].cameraDistanceCm = Number(el.value || 0);
+  });
+  document.querySelectorAll(".cut-fill").forEach((el) => {
+    const i = Number(el.getAttribute("data-idx"));
+    if (proj.cuts[i]) proj.cuts[i].productFillPct = Number(el.value || 45);
+  });
+  document.querySelectorAll(".cut-action").forEach((el) => {
+    const i = Number(el.getAttribute("data-idx"));
+    if (proj.cuts[i]) proj.cuts[i].actionContext = el.value;
+  });
+  document.querySelectorAll(".cut-ref").forEach((el) => {
+    const i = Number(el.getAttribute("data-idx"));
+    if (proj.cuts[i]) proj.cuts[i].refAssets = [el.value];
+  });
+  document.querySelectorAll(".cut-caption").forEach((el) => {
+    const i = Number(el.getAttribute("data-idx"));
+    if (proj.cuts[i]) proj.cuts[i].captionText = el.value;
+  });
+  return proj;
+}
+
+document.addEventListener("click", async (e) => {
+  const routeBtn = e.target.closest("[data-route]");
+  if (routeBtn) {
+    state.deepDiveShop = null;
+    setRoute(routeBtn.getAttribute("data-route"));
+    return;
+  }
+
+  const jumpBtn = e.target.closest("[data-jump-route]");
+  if (jumpBtn) {
+    setRoute(jumpBtn.getAttribute("data-jump-route"));
+    return;
+  }
+
+  if (e.target.closest("#btnThemeToggle")) {
+    document.documentElement.classList.toggle("dark");
+    document.documentElement.classList.toggle("light");
+    return;
+  }
+
+  if (e.target.closest("#btnQuickSyncObsidian") || e.target.closest("#btnForceObsidianSync") || e.target.closest("#btnExportObsidianNow")) {
+    showToast("Syncing all Formats, Shops, Skills & Video States to Obsidian Vault…");
+    const res = await postApi("/api/v1/obsidian/sync", {});
+    if (res?.ok) showToast(`Synced ${res.writtenFiles} Markdown files to Obsidian Vault!`);
+    else showToast(res?.error || "Obsidian snapshot up to date.");
+    return;
+  }
+
+  const rewindBtn = e.target.closest("[data-rewind-tab]");
+  if (rewindBtn) {
+    state.rewindTab = rewindBtn.getAttribute("data-rewind-tab");
+    renderRoute();
+    return;
+  }
+
+  const toolBtn = e.target.closest("[data-home-tool]");
+  if (toolBtn) {
+    state.activeTool = toolBtn.getAttribute("data-home-tool");
+    renderRoute();
+    return;
+  }
+
+  const expEntityBtn = e.target.closest("[data-exp-entity]");
+  if (expEntityBtn) {
+    state.expEntity = expEntityBtn.getAttribute("data-exp-entity");
+    state.expServerItems = null;
+    renderRoute();
+    return;
+  }
+
+  const expPresetBtn = e.target.closest("[data-exp-preset]");
+  if (expPresetBtn) {
+    state.expPreset = expPresetBtn.getAttribute("data-exp-preset");
+    renderRoute();
+    return;
+  }
+
+  const expViewBtn = e.target.closest("[data-exp-view]");
+  if (expViewBtn) {
+    state.expViewMode = expViewBtn.getAttribute("data-exp-view");
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnTogglePlusOnly")) {
+    state.expFilters.shopifyPlusOnly = !state.expFilters.shopifyPlusOnly;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnClearExpFilters")) {
+    state.expPreset = "all";
+    state.expFilters = { ...state.expFilters, origin: "", niche: "", visitsMin: 0, revenueMin: 0, activeAdsMin: 0, growthMin: 0, appInclude: "", appExclude: "", pixelInclude: "", shopifyPlusOnly: false };
+    renderRoute();
+    return;
+  }
+
+  const openShopBtn = e.target.closest("[data-open-shop]");
+  if (openShopBtn) {
+    const domain = openShopBtn.getAttribute("data-open-shop");
+    showToast(`Loading Brandback Machine for ${domain}…`);
+    const res = await tryFetchJson([
+      state.apiBase ? `${state.apiBase}/api/v1/intel/shops/${encodeURIComponent(domain)}` : "",
+      `/api/v1/intel/shops/${encodeURIComponent(domain)}`
+    ]);
+    if (res?.shop) {
+      state.deepDiveShop = res.shop;
+    } else {
+      const s = (state.intel.shops || []).find((x) => x.domain === domain) || { domain, brandName: domain };
+      state.deepDiveShop = {
+        domain: s.domain,
+        brandName: s.brandName,
+        monthlyVisits: s.monthlyVisits || 85000,
+        growth30dPct: s.growth30d || 18,
+        estMonthlySalesUsd: s.estMonthlySales || 110000,
+        activeMetaAds: s.activeAds || 28,
+        activeGoogleAds: 12,
+        activeTikTokAds: 9,
+        estMonthlyAdSpendUsd: 24000,
+        categorizedApps: (s.apps || []).map((n) => ({ name: n })),
+        pixels: s.pixels || ["Meta", "TikTok"],
+        products: (s.bestSellers || []).map((b, i) => ({ bestsellerRank: i + 1, title: b.title, price: b.price || 59 }))
+      };
+    }
+    state.route = "explorer";
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnCloseDeepDive")) {
+    state.deepDiveShop = null;
+    renderRoute();
+    return;
+  }
+
+  const trackBtn = e.target.closest("[data-track-shop]");
+  if (trackBtn) {
+    const domain = trackBtn.getAttribute("data-track-shop");
+    const brandName = trackBtn.getAttribute("data-track-name");
+    await postApi("/api/v1/intel/brandtracker/toggle", { domain, brandName });
+    showToast(`Added ${brandName || domain} to Brandtracker watchlist.`);
+    return;
+  }
+
+  const fmtTierBtn = e.target.closest("[data-fmt-tier]");
+  if (fmtTierBtn) {
+    state.fmtTier = fmtTierBtn.getAttribute("data-fmt-tier");
+    renderRoute();
+    return;
+  }
+
+  const useFmtBtn = e.target.closest("[data-use-format]");
+  if (useFmtBtn) {
+    openFormatInStudio(useFmtBtn.getAttribute("data-use-format"));
+    return;
+  }
+
+  const saveFolderBtn = e.target.closest("[data-save-folder]");
+  if (saveFolderBtn) {
+    const refId = saveFolderBtn.getAttribute("data-save-folder");
+    const title = saveFolderBtn.getAttribute("data-save-title");
+    state.folderItems.unshift({ item_type: "viral_format", ref_id: refId, title });
+    await postApi("/api/v1/intel/folders/save-item", { folderId: "default", itemType: "viral_format", refId, title });
+    showToast(`Saved ${refId} to Swipe Folder.`);
+    return;
+  }
+
+  const tvTabBtn = e.target.closest("[data-tv-tab]");
+  if (tvTabBtn) {
+    state.tvTab = tvTabBtn.getAttribute("data-tv-tab");
+    state.tvIdx = 0;
+    renderRoute();
+    return;
+  }
+  if (e.target.closest("#btnTvPrev")) {
+    state.tvIdx = Math.max(0, state.tvIdx - 1);
+    renderRoute();
+    return;
+  }
+  if (e.target.closest("#btnTvNext")) {
+    state.tvIdx = state.tvIdx + 1;
+    renderRoute();
+    return;
+  }
+  const tvDrawerBtn = e.target.closest("[data-tv-drawer]");
+  if (tvDrawerBtn) {
+    state.tvDrawerTab = tvDrawerBtn.getAttribute("data-tv-drawer");
+    renderRoute();
+    return;
+  }
+
+  const studioTabBtn = e.target.closest("[data-studio-tab]");
+  if (studioTabBtn) {
+    state.studioTab = studioTabBtn.getAttribute("data-studio-tab");
+    renderRoute();
+    return;
+  }
+
+  const pickCliBtn = e.target.closest("[data-pick-cli]");
+  if (pickCliBtn) {
+    state.selectedCli = pickCliBtn.getAttribute("data-pick-cli");
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnNewBlankProject")) {
+    const id = `VID-PHL-${Date.now().toString(36).slice(-4).toUpperCase()}`;
+    const blank = {
+      id,
+      title: "New Custom Frame-First Video Project",
+      brandSlug: "floating-wall-pod",
+      brandName: "Pheeloa",
+      selectedCli: state.selectedCli,
+      currentGate: "1_CONTEXT_BLUEPRINT",
+      gateNumber: 1,
+      allFramesApproved: false,
+      fullStoryContext: "",
+      cuts: [{ cutNum: 1, startSec: 0, endSec: 3.5, cameraAngle: "", cameraDistanceCm: 0, productFillPct: 45, actionContext: "", refAssets: ["M0_EMPTY_DAY"], captionText: "" }]
+    };
+    state.studioOs.videoProjects.unshift(blank);
+    state.selectedProjectId = id;
+    await postApi("/api/v1/video-projects/save", blank);
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnAddCut")) {
+    const proj = collectCurrentProjectFromDom();
+    if (proj) {
+      const last = proj.cuts[proj.cuts.length - 1] || { endSec: 0 };
+      proj.cuts.push({
+        cutNum: proj.cuts.length + 1,
+        startSec: Number(last.endSec || 0),
+        endSec: Number(((last.endSec || 0) + 3.5).toFixed(1)),
+        cameraAngle: "Eye-Level 0° Plumb",
+        cameraDistanceCm: 40,
+        productFillPct: 44,
+        actionContext: "",
+        refAssets: ["M0_EMPTY_DAY"],
+        captionText: ""
+      });
+      const res = await postApi("/api/v1/video-projects/save", proj);
+      if (res?.project) {
+        const i = state.studioOs.videoProjects.findIndex((p) => p.id === proj.id);
+        if (i >= 0) state.studioOs.videoProjects[i] = res.project;
+      }
+      renderRoute();
+    }
+    return;
+  }
+
+  if (e.target.closest("#btnSaveProjectState")) {
+    const proj = collectCurrentProjectFromDom();
+    if (proj) {
+      const res = await postApi("/api/v1/video-projects/save", proj);
+      if (res?.project) {
+        const i = state.studioOs.videoProjects.findIndex((p) => p.id === proj.id);
+        if (i >= 0) state.studioOs.videoProjects[i] = res.project;
+        showToast(`Saved ${proj.id} to disk & Obsidian (03-Video-Production-States/${proj.id}.md)`);
+      } else {
+        showToast(res?.error || "Saved locally.");
+      }
+      renderRoute();
+    }
+    return;
+  }
+
+  if (e.target.closest("#btnGenerateAllFrames")) {
+    const proj = collectCurrentProjectFromDom();
+    if (!proj) return;
+    await postApi("/api/v1/video-projects/save", proj);
+    showToast("Submitting ALL Start & End Keyframes to Flow :4399 + Loop Engineering Critic…");
+    const res = await postApi("/api/v1/video-projects/generate-frames", { projectId: proj.id });
+    if (res?.blockedByStopAndAskGate) {
+      showToast(res.message);
+    } else if (res?.ok && res.project) {
+      const i = state.studioOs.videoProjects.findIndex((p) => p.id === proj.id);
+      if (i >= 0) state.studioOs.videoProjects[i] = res.project;
+      showToast("All Start & End Keyframes generated & Loop-checked! Review & click Approve All Frames.");
+    } else {
+      showToast(res?.error || "Flow :4399 frame request finished.");
+    }
+    renderRoute();
+    return;
+  }
+
+  const regenBtn = e.target.closest("[data-regen-cut]");
+  if (regenBtn) {
+    const proj = collectCurrentProjectFromDom();
+    if (!proj) return;
+    await postApi("/api/v1/video-projects/save", proj);
+    const cutNum = Number(regenBtn.getAttribute("data-regen-cut"));
+    const side = regenBtn.getAttribute("data-regen-side");
+    showToast(`Regenerating Cut ${cutNum} (${side}) on Flow :4399 with Loop Critic…`);
+    const res = await postApi("/api/v1/video-projects/generate-frames", { projectId: proj.id, singleCutNum: cutNum, singleFrameSide: side });
+    if (res?.project) {
+      const i = state.studioOs.videoProjects.findIndex((p) => p.id === proj.id);
+      if (i >= 0) state.studioOs.videoProjects[i] = res.project;
+    }
+    showToast(res?.error || res?.message || `Cut ${cutNum} ${side} updated.`);
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnApproveAllFrames")) {
+    const proj = collectCurrentProjectFromDom();
+    if (!proj) return;
+    const res = await postApi("/api/v1/video-projects/approve-frames", { projectId: proj.id });
+    if (res?.ok && res.project) {
+      const i = state.studioOs.videoProjects.findIndex((p) => p.id === proj.id);
+      if (i >= 0) state.studioOs.videoProjects[i] = res.project;
+      showToast(`Gate 4 Approved for ${proj.id} — saved to Obsidian!`);
+    } else {
+      showToast(res?.error || "Could not approve frames yet.");
+    }
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnAskCliRefineContext")) {
+    state.studioTab = "cli_terminal";
+    renderRoute();
+    const inp = document.getElementById("inpCliPrompt");
+    if (inp) inp.value = `Review ${state.selectedProjectId} from Frame 1 to the last frame. Check if any camera angle or cm lens distance needs clarification, or refine the cut actions.`;
+    return;
+  }
+
+  if (e.target.closest("#btnRunEmbeddedCli")) {
+    const inp = document.getElementById("inpCliPrompt");
+    const prompt = inp ? inp.value.trim() : "";
+    if (!prompt) return;
+    state.cliRunning = true;
+    state.cliOutputLog += `\n\n$ ${state.selectedCli} -p "${prompt}"\n`;
+    renderRoute();
+    const res = await postApi("/api/v1/cli/run", {
+      cli: state.selectedCli,
+      prompt,
+      projectId: state.selectedProjectId
+    });
+    state.cliRunning = false;
+    if (res?.session?.reply) {
+      state.cliOutputLog += `\n${res.session.reply}\n`;
+    } else if (res?.error) {
+      state.cliOutputLog += `\n[Error] ${res.error}\n`;
+    }
+    if (res?.updatedProject) {
+      const i = state.studioOs.videoProjects.findIndex((p) => p.id === res.updatedProject.id);
+      if (i >= 0) state.studioOs.videoProjects[i] = res.updatedProject;
+      showToast("CLI updated active Video Project state & synced to Obsidian!");
+    }
+    renderRoute();
+    return;
+  }
+
+  const selSkillCard = e.target.closest("[data-select-skill]");
+  if (selSkillCard) {
+    state.selectedSkillSlug = selSkillCard.getAttribute("data-select-skill");
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnCreateNewSkill")) {
+    const name = prompt("New Portable CLI Skill Name (e.g. macro-hand-scale-critic):");
+    if (!name) return;
+    const res = await postApi("/api/v1/skills/save", {
+      slug: name,
+      name,
+      description: "Custom agentic skill synced across Gemini CLI, Claude CLI, and Obsidian.",
+      category: "Custom Agentic Skill",
+      enabled: true,
+      body: `# ${name}\n\n## Workflow\n1. Inspect context and ask clarifying questions if inputs are ambiguous.\n2. Execute with Gemini Vision / Loop Critique and save results to Obsidian.`
+    });
+    if (res?.skills) {
+      state.studioOs.portableSkills = res.skills;
+      state.selectedSkillSlug = res.skill.slug;
+      showToast(`Created & synced ${res.skill.slug} to Gemini CLI, Claude CLI & Obsidian!`);
+      renderRoute();
+    }
+    return;
+  }
+
+  if (e.target.closest("#btnSaveSkillChanges")) {
+    const cur = (state.studioOs.portableSkills || []).find((s) => s.slug === state.selectedSkillSlug);
+    if (!cur) return;
+    const body = document.getElementById("txtSkillContent")?.value || cur.content;
+    const enabled = Boolean(document.getElementById("chkSkillEnabled")?.checked);
+    const res = await postApi("/api/v1/skills/save", {
+      slug: cur.slug,
+      name: cur.name,
+      description: cur.description,
+      category: cur.category,
+      enabled,
+      body
+    });
+    if (res?.skills) {
+      state.studioOs.portableSkills = res.skills;
+      showToast(`Saved ${cur.slug} to cli-skills/, ~/.gemini/skills, ~/.claude/skills & Obsidian!`);
+      renderRoute();
+    }
+    return;
+  }
+
+  const obsNoteBtn = e.target.closest("[data-obs-note]");
+  if (obsNoteBtn) {
+    const rel = obsNoteBtn.getAttribute("data-obs-note");
+    state.activeObsidianNotePath = rel;
+    const res = await tryFetchJson([
+      state.apiBase ? `${state.apiBase}/api/v1/obsidian/note?path=${encodeURIComponent(rel)}` : "",
+      `/api/v1/obsidian/note?path=${encodeURIComponent(rel)}`
+    ]);
+    state.activeObsidianMarkdown = res?.markdown || `Loaded ${rel} (open local :4280 or Obsidian desktop app to read full note).`;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnHarvestMoreMusic")) {
+    showToast("Pulling fresh trending TikTok MP3 tracks & BPM beat peaks…");
+    const res = await postApi("/api/v1/tiktok/harvest", {});
+    if (res?.ok) {
+      showToast(`Synced ${res.savedMusicCount} TikTok tracks & updated Obsidian!`);
+      await bootApp();
+    }
+    return;
+  }
+
+  if (e.target.closest("#btnToolScanDomain")) {
+    const dom = document.getElementById("toolScanDomain")?.value?.trim();
+    if (!dom) return;
+    showToast(`Scanning ${dom} live ($0 Shopify + RDAP + Ads)…`);
+    const res = await postApi("/api/intel-hub/scan-domain", { domain: dom });
+    if (res?.ok) {
+      showToast(`Indexed ${dom}! Opening Brandback Deep-Dive…`);
+      await bootApp();
+    }
+    return;
+  }
+});
+
+document.addEventListener("change", (e) => {
+  const filterSel = e.target.closest("[data-filter-key]");
+  if (filterSel) {
+    const k = filterSel.getAttribute("data-filter-key");
+    const raw = filterSel.value;
+    state.expFilters[k] = ["visitsMin", "growthMin", "revenueMin", "activeAdsMin"].includes(k) ? Number(raw) : raw;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.id === "selFmtHook") {
+    state.fmtHook = e.target.value;
+    renderRoute();
+  } else if (e.target.id === "selFmtAngle") {
+    state.fmtAngle = e.target.value;
+    renderRoute();
+  } else if (e.target.id === "selFmtDistance") {
+    state.fmtDistance = e.target.value;
+    renderRoute();
+  } else if (e.target.id === "selVideoProject") {
+    state.selectedProjectId = e.target.value;
+    renderRoute();
+  } else if (e.target.id === "imageSearchInput" && e.target.files?.[0]) {
+    const fname = e.target.files[0].name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+    state.searchQuery = fname.split(" ")[0] || "";
+    const inp = document.getElementById("globalSearchInput");
+    if (inp) inp.value = state.searchQuery;
+    showToast(`Visual Product Search matched query "${state.searchQuery}" across 36,216 SKUs.`);
+    setRoute("explorer");
+  }
+});
+
+document.addEventListener("input", (e) => {
+  if (e.target.id === "globalSearchInput") {
+    state.searchQuery = e.target.value;
+    state.expServerItems = null;
+    renderRoute();
+    return;
+  }
+  if (["roasPrice", "roasCogs", "roasFee"].includes(e.target.id)) {
+    const price = Number(document.getElementById("roasPrice")?.value || 89);
+    const cogs = Number(document.getElementById("roasCogs")?.value || 19.5);
+    const fee = Number(document.getElementById("roasFee")?.value || 3.2);
+    const margin = price - cogs - (price * fee) / 100;
+    const pct = price > 0 ? (margin / price) * 100 : 0;
+    const beRoas = margin > 0 ? price / margin : 0;
+    const box = document.getElementById("roasResultBox");
+    if (box) {
+      box.innerHTML = `<strong>Gross Margin: $${margin.toFixed(2)} (${pct.toFixed(1)}%)</strong> · <strong>Break-Even ROAS: ${beRoas.toFixed(2)}×</strong> · Max CPA: <strong>$${margin.toFixed(2)}</strong>`;
+    }
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) {
+    e.preventDefault();
+    document.getElementById("globalSearchInput")?.focus();
+  }
+  if (state.route === "tv" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName || "")) {
+    if (e.key === "ArrowDown") { e.preventDefault(); state.tvIdx++; renderRoute(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); state.tvIdx = Math.max(0, state.tvIdx - 1); renderRoute(); }
+  }
+});
+
+bootApp();

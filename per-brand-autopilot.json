@@ -114,8 +114,8 @@
       "productType": "Outward 260mm Magnetic Floating Wall Bar + 11 Add-Ons",
       "finalDesignLocked": true,
       "finalDesignNote": "Matte Black & Matte White 260×112×55mm sharp-90 bars + 30mm inner cup locked",
-      "autoPilotEnabled": true,
-      "dailyVideosPerDay": 2,
+      "autoPilotEnabled": false,
+      "dailyVideosPerDay": 0,
       "defaultPresetId": "UNI-VID-ASMR-UNBOX-60S-SETUP",
       "publishMode": "review_before_posting",
       "readyVideosCount": 5

@@ -1,139 +1,209 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Stinkatron V1 — Visual Ad Studio &amp; Intel Hub</title>
+  <title>Stinkatron — 1:1 TrendTrack Intelligence, Viral Formats &amp; Frame-First CLI Ad Studio</title>
   <style>
     :root {
-      --bg: #F6F9FC;
+      --bg: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-muted: #F1F5F9;
       --surface: #FFFFFF;
-      --subtle: #F8FAFC;
-      --ink: #0A2540;
-      --text: #425466;
-      --muted: #697386;
-      --line: #E3E8EE;
-      --line-strong: #D8DEE4;
+      --surface-elevated: #FFFFFF;
+      --ink: #09090B;
+      --text: #3F3F46;
+      --muted: #71717A;
+      --line: #E4E4E7;
+      --line-strong: #D4D4D8;
       --accent: #635BFF;
       --accent-hover: #524AF2;
-      --accent-soft: #F0EEFF;
-      --green-ink: #027A48;
-      --green-bg: #ECFDF3;
-      --amber-ink: #B54708;
-      --amber-bg: #FFFAEB;
-      --red-ink: #B42318;
-      --red-bg: #FEF3F2;
-      --shadow-sm: 0 1px 2px rgba(10, 37, 64, 0.04);
-      --shadow-card: 0 2px 5px rgba(50, 50, 93, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --accent-soft: #EEF0FF;
+      --accent-border: #C7D2FE;
+      --green-ink: #15803D;
+      --green-bg: #DCFCE7;
+      --amber-ink: #B45309;
+      --amber-bg: #FEF3C7;
+      --red-ink: #B91C1C;
+      --red-bg: #FEE2E2;
+      --rail-w: 80px;
+      --radius: 8px;
+      --radius-pill: 9999px;
+      --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --shadow-md: 0 4px 12px rgba(9, 9, 11, 0.06);
+      --font: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
+
+    html.dark {
+      --bg: #09090B;
+      --bg-subtle: #121215;
+      --bg-muted: #18181B;
+      --surface: #121215;
+      --surface-elevated: #18181B;
+      --ink: #FAFAFA;
+      --text: #D4D4D8;
+      --muted: #A1A1AA;
+      --line: #27272A;
+      --line-strong: #3F3F46;
+      --accent: #7A73FF;
+      --accent-hover: #635BFF;
+      --accent-soft: rgba(99, 91, 255, 0.18);
+      --accent-border: rgba(122, 115, 255, 0.4);
+      --green-ink: #4ADE80;
+      --green-bg: rgba(22, 163, 74, 0.18);
+      --amber-ink: #FBBF24;
+      --amber-bg: rgba(217, 119, 6, 0.18);
+      --red-ink: #F87171;
+      --red-bg: rgba(220, 38, 38, 0.18);
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       max-width: 100%;
       overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font);
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    .shell { display: flex; min-height: 100vh; width: 100%; }
-    .rail {
-      width: 236px;
-      flex: 0 0 236px;
+
+    .tt-app {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Exact 80px TrendTrack Left Icon Rail */
+    .tt-rail {
+      width: var(--rail-w);
+      flex: 0 0 var(--rail-w);
       background: var(--surface);
       border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      padding: 18px 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6px;
       position: sticky;
       top: 0;
       height: 100vh;
+      z-index: 40;
+      overflow-y: auto;
     }
-    .rail-brand {
+
+    .tt-rail-top, .tt-rail-bottom {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 2px 6px 14px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
+      gap: 4px;
+      width: 100%;
     }
-    .mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+
+    .tt-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-    .brand-label { font-weight: 600; font-size: 14.5px; color: var(--ink); }
-    .tiny-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin: 0 0 6px 4px;
-    }
-    .nav { display: flex; flex-direction: column; gap: 4px; flex: 1; margin-top: 12px; }
-    .nav-btn {
-      width: 100%;
-      min-height: 38px;
-      padding: 8px 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
       border: none;
-      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(99, 91, 255, 0.28);
+    }
+
+    .rail-item {
+      width: 68px;
+      min-height: 50px;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid transparent;
       background: transparent;
-      color: var(--text);
+      color: var(--muted);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 10.5px;
       font-weight: 500;
-      text-align: left;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      transition: background 0.12s, color 0.12s;
+      position: relative;
     }
-    .nav-btn:hover { background: var(--subtle); color: var(--ink); }
-    .nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .nav-count {
-      font-size: 11.5px;
+    .rail-item svg { width: 18px; height: 18px; stroke-width: 1.9; flex-shrink: 0; }
+    .rail-item:hover { background: var(--bg-muted); color: var(--ink); }
+    .rail-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
       font-weight: 600;
-      color: var(--muted);
-      background: #F2F4F7;
-      padding: 1px 7px;
+    }
+    .rail-dot {
+      position: absolute;
+      top: 5px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
+      background: var(--accent);
     }
-    .nav-btn.active .nav-count { background: rgba(99, 91, 255, 0.14); color: var(--accent); }
-    .rail-foot { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
-    .quiet-link {
-      min-height: 38px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .quiet-link:hover { background: var(--subtle); color: var(--ink); }
 
-    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .topbar {
-      min-height: 60px;
-      background: rgba(255, 255, 255, 0.96);
+    .rail-action-icon {
+      width: 40px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rail-action-icon:hover { background: var(--bg-muted); color: var(--ink); }
+    .rail-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Workspace Column */
+    .tt-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Command Bar (1:1 TrendTrack) */
+    .tt-topbar {
+      min-height: 54px;
+      padding: 8px 20px;
       border-bottom: 1px solid var(--line);
-      padding: 8px 28px;
+      background: var(--surface);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -143,1728 +213,487 @@
       top: 0;
       z-index: 30;
     }
-    .mobile-nav {
-      display: none;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 8px 12px;
-      gap: 6px;
-      overflow-x: auto;
-    }
-    .mobile-nav .nav-btn {
-      width: auto;
-      white-space: nowrap;
-      border: 1px solid var(--line);
-      padding: 7px 12px;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .content { max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 28px 64px; }
 
-    .btn {
-      min-height: 38px;
-      padding: 7px 13px;
-      border-radius: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
+    .tt-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .tt-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tt-q4-badge {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tt-search-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-subtle);
+      min-width: 240px;
+    }
+    .tt-search-box input {
+      border: none;
+      background: transparent;
       color: var(--ink);
       font-family: inherit;
       font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+    .tt-kbd {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    /* Mobile Visible Navigation Strip (Zero hidden links on <=900px) */
+    .tt-mobile-nav {
+      display: none;
+      width: 100%;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      -webkit-overflow-scrolling: touch;
+    }
+    .tt-mobile-nav button {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .tt-mobile-nav button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .tt-body {
+      padding: 18px 22px 64px;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Buttons, Tabs & TrendTrack Filter Pills */
+    .btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 500;
-      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      box-shadow: var(--shadow-xs);
     }
-    .btn:hover { background: var(--subtle); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-    .btn-danger { color: var(--red-ink); border-color: #FDA29B; background: var(--surface); }
-    .btn-danger:hover { background: var(--red-bg); }
-    .chip-btn {
+    .btn:hover { background: var(--bg-subtle); border-color: var(--line-strong); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
+    .btn-pill { border-radius: var(--radius-pill); }
+
+    .entity-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .entity-tab {
       min-height: 36px;
-      padding: 5px 10px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .entity-tab:hover { color: var(--ink); background: var(--bg-muted); }
+    .entity-tab.active {
+      color: var(--ink);
+      background: var(--bg-muted);
+      border-color: var(--line);
+      font-weight: 600;
+    }
+
+    .preset-strip, .filter-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tt-pill {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--line);
-      background: var(--subtle);
+      background: var(--surface);
       color: var(--text);
       font-family: inherit;
       font-size: 12px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .chip-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-    .chip-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-    .spy-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 4px 9px;
-      border-radius: 5px;
-      border: 1px solid var(--line);
-      background: var(--subtle);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-    .spy-link:hover { border-color: var(--accent); color: var(--accent); }
-    .input, select.input, textarea.input {
-      width: 100%;
-      min-height: 38px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 13.5px;
-    }
-    .segmented {
-      display: inline-flex;
-      background: #EEF2F6;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 2px;
-      flex-wrap: wrap;
-    }
-    .seg-btn {
-      min-height: 36px;
-      padding: 6px 13px;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-    }
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
-    }
-    .pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
+      gap: 5px;
+    }
+    .tt-pill:hover { border-color: var(--accent); color: var(--ink); }
+    .tt-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
       font-weight: 600;
     }
-    .pill-green { background: var(--green-bg); color: var(--green-ink); }
-    .pill-amber { background: var(--amber-bg); color: var(--amber-ink); }
-    .pill-accent { background: var(--accent-soft); color: var(--accent); }
-    .pill-neutral { background: #F2F4F7; color: #344054; }
 
+    select.tt-pill-select {
+      min-height: 36px;
+      padding: 5px 26px 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+    select.tt-pill-select:focus, select.tt-pill-select.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Cards, Badges & Tables */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 18px;
-      box-shadow: var(--shadow-card);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
     }
-    .section-bar {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .section-title { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
-    .section-sub { margin: 4px 0 0; font-size: 13px; color: var(--text); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .cuts-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
-    .cut-tile {
-      background: var(--subtle);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .cut-img {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: #E9EEF5;
-    }
-    .static-img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: contain;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #FFFFFF;
-    }
-    .ad-video {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 510px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #0A2540;
-    }
-    .stage-track {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+    .badge {
+      display: inline-flex;
+      align-items: center;
       gap: 4px;
-      margin: 10px 0;
-    }
-    .stage-step {
-      padding: 6px 4px;
-      border-radius: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
       border: 1px solid var(--line);
-      background: var(--subtle);
-      font-size: 10.5px;
-      text-align: center;
-      color: var(--muted);
+      background: var(--bg-subtle);
+      color: var(--text);
     }
-    .stage-step.done { background: var(--green-bg); border-color: #ABEFC6; color: var(--green-ink); font-weight: 600; }
-    .stage-step.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .badge-green { background: var(--green-bg); color: var(--green-ink); border-color: transparent; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-ink); border-color: transparent; }
+    .badge-red { background: var(--red-bg); color: var(--red-ink); border-color: transparent; }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table.clean-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.clean-table th {
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table.tt-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+    table.tt-table th {
       text-align: left;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-weight: 600;
       font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    table.clean-table td {
-      padding: 11px 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--bg-subtle);
       border-bottom: 1px solid var(--line);
-      color: var(--ink);
-      vertical-align: top;
+      white-space: nowrap;
     }
+    table.tt-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+    table.tt-table tr:last-child td { border-bottom: none; }
+    table.tt-table tbody tr:hover { background: var(--bg-subtle); }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+
+    /* Vertical 9:16 Video & Ad Cards */
+    .ad-video-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 430px;
+      background: #09090B;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ad-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* TrendTrack TV Split Layout */
+    .tv-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 390px) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: start;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* 5-Gate Stepper & CLI Console */
+    .gate-stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .gate-step {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-subtle);
+      font-size: 12px;
+    }
+    .gate-step.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .gate-step.done {
+      border-color: var(--green-ink);
+    }
+
+    .input, textarea.input, select.input {
+      width: 100%;
+      min-height: 36px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea.input { min-height: 82px; resize: vertical; }
+
+    .cli-terminal {
+      background: #0B0D13;
+      color: #E2E8F0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #27272A;
+      min-height: 280px;
+      max-height: 460px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--ink);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      display: none;
+      bottom: 18px;
+      right: 18px;
       z-index: 100;
-      max-width: 90vw;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      display: none;
+      max-width: 380px;
     }
-    [hidden] { display: none !important; }
 
-    @media (max-width: 1024px) {
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cuts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stage-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (max-width: 760px) {
-      .rail { display: none; }
-      .mobile-nav { display: flex; }
-      .topbar { padding: 10px 14px; }
-      .content { padding: 16px 14px 48px; }
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .cuts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 900px) {
+      .tt-rail { display: none; }
+      .tt-mobile-nav { display: flex; }
+      .tt-topbar { padding: 8px 12px; }
+      .tt-search-box { min-width: 150px; flex: 1; }
+      .tt-body { padding: 14px 12px 56px; }
+      .tv-layout { grid-template-columns: 1fr; }
+      .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <aside class="rail" aria-label="Primary Navigation">
-      <div class="rail-brand">
-        <span class="mark">S</span>
-        <span class="brand-label">Stinkatron V1</span>
-      </div>
+  <div class="tt-app">
+    <!-- Exact 80px Left Icon Rail (TrendTrack 1:1 + Viral Formats + Ad Studio + Skills + Obsidian) -->
+    <aside class="tt-rail" aria-label="Primary Navigation">
+      <div class="tt-rail-top">
+        <button class="tt-logo" data-route="home" title="Stinkatron — Home">S</button>
 
-      <div>
-        <label class="tiny-label" for="brandSelect">Active Store</label>
-        <select class="input" id="brandSelect">
-          <option value="floating-wall-pod">Pheeloa (pheeloa.com)</option>
-          <option value="usa-american-icons-30d">USA Heritage 30-Door</option>
-          <option value="islam-arab-world-30d">Muslimeem 30-Door</option>
-        </select>
-      </div>
+        <button class="rail-item active" data-route="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1V10.5z"/></svg>
+          <span>Home</span>
+        </button>
 
-      <!-- 4 Tabs for Visual Ad Studio -->
-      <nav class="nav" id="studioNav">
-        <button class="nav-btn active" type="button" data-pane="review">
-          <span>Review &amp; Ads</span>
-          <span class="nav-count" id="reviewBadge">6</span>
-        </button>
-        <button class="nav-btn" type="button" data-pane="pipeline">
-          <span>Create Pheeloa Ad</span>
-          <span class="nav-count" id="pipelineBadge">0</span>
-        </button>
-        <button class="nav-btn" type="button" data-pane="formats">
-          <span>Format Library</span>
-          <span class="nav-count" id="formatBadge">36</span>
-        </button>
-        <button class="nav-btn" type="button" data-pane="autopilot">
-          <span>24/7 Learning</span>
-          <span class="nav-count" id="rulesBadge">9</span>
-        </button>
-      </nav>
-
-      <!-- 4 Tabs for Intel Hub ($0 Independent TrendTrack V3) -->
-      <nav class="nav" id="intelNav" hidden>
-        <button class="nav-btn active" type="button" data-intel-pane="explorer">
+        <button class="rail-item" data-route="explorer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
           <span>Explorer</span>
-          <span class="nav-count" id="brandsBadge">1,161</span>
         </button>
-        <button class="nav-btn" type="button" data-intel-pane="tv">
-          <span>TV &middot; Winning Ads</span>
-        </button>
-        <button class="nav-btn" type="button" data-intel-pane="brandtracker">
-          <span>Brandtracker &amp; Folders</span>
-        </button>
-        <button class="nav-btn" type="button" data-intel-pane="usage">
-          <span>API &amp; MCP</span>
-        </button>
-      </nav>
 
-      <div class="rail-foot">
-        <a class="quiet-link" href="https://pheeloa.com" target="_blank" rel="noopener">
-          <span>pheeloa.com</span><span>&nearr;</span>
-        </a>
-        <a class="quiet-link" href="https://pheeloa.com/kits/" target="_blank" rel="noopener">
-          <span>11 Add-On SKUs</span><span>&nearr;</span>
-        </a>
+        <button class="rail-item" data-route="tv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="14" rx="2"/><polygon points="10,8 16,11 10,14" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>
+          <span>TV</span>
+        </button>
+
+        <button class="rail-item" data-route="brandtracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span>Tracker</span>
+        </button>
+
+        <button class="rail-item" data-route="formats">
+          <span class="rail-dot"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          <span>Formats</span>
+        </button>
+
+        <button class="rail-item" data-route="studio">
+          <span class="rail-dot"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>
+          <span>Ad Studio</span>
+        </button>
+
+        <button class="rail-item" data-route="skills">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg>
+          <span>Skills</span>
+        </button>
+
+        <button class="rail-item" data-route="folders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+          <span>Folders</span>
+        </button>
+
+        <button class="rail-item" data-route="obsidian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 19 7 17 20 7 22 5 8 12 2"/><path d="M12 2v20M5 8l12 12"/></svg>
+          <span>Obsidian</span>
+        </button>
+      </div>
+
+      <div class="tt-rail-bottom">
+        <button class="rail-action-icon" id="btnThemeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle Dark Mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="rail-avatar" data-route="studio" title="CLI &amp; Obsidian Workspace">ST</button>
       </div>
     </aside>
 
-    <div class="main">
-      <header class="topbar">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div class="segmented" role="tablist" aria-label="Workspace Mode">
-            <button class="seg-btn active" type="button" id="modeStudioBtn">Visual Ad Studio</button>
-            <button class="seg-btn" type="button" id="modeIntelBtn">Intel Hub ($0 TrendTrack)</button>
-          </div>
-          <span class="pill pill-green" id="liveStatusPill">24/7 Format Learner ON (Every 15m)</span>
+    <!-- Main Column -->
+    <div class="tt-main">
+      <!-- Top Command Bar -->
+      <header class="tt-topbar">
+        <div class="tt-topbar-left" id="topbarLeft">
+          <span class="tt-q4-badge">Q4 LIVE</span>
+          <strong id="topbarTitle" style="font-size:14.5px;">Home</strong>
+          <span class="badge badge-green" id="badgeSyncState">Obsidian Synced · Auto-Pilot Paused</span>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <a class="btn" href="https://pheeloa.com" target="_blank" rel="noopener">Storefront &nearr;</a>
-          <button class="btn btn-primary" type="button" id="quickCreateJumpBtn">+ Create Pheeloa Ad</button>
+
+        <div class="tt-topbar-right">
+          <label class="tt-search-box" aria-label="Global Search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="globalSearchInput" placeholder="Search shops, viral ads, formats, skills…">
+            <span class="tt-kbd">/</span>
+          </label>
+          <label class="btn" style="cursor:pointer;" title="Search Shops &amp; Products by Image">
+            <input type="file" id="imageSearchInput" accept="image/*" style="display:none;">
+            <span>Search by image</span>
+          </label>
+          <button class="btn btn-primary" id="btnQuickSyncObsidian" type="button">Sync Obsidian</button>
         </div>
       </header>
 
-      <!-- Always-visible Mobile Primary Tab Bar -->
-      <div class="mobile-nav" id="mobileStudioNav" aria-label="Mobile Studio Navigation">
-        <button class="nav-btn active" type="button" data-pane="review">Review &amp; Ads</button>
-        <button class="nav-btn" type="button" data-pane="pipeline">Create Ad</button>
-        <button class="nav-btn" type="button" data-pane="formats">Formats</button>
-        <button class="nav-btn" type="button" data-pane="autopilot">24/7 Learning</button>
-      </div>
-      <div class="mobile-nav" id="mobileIntelNav" aria-label="Mobile Intel Navigation" hidden>
-        <button class="nav-btn active" type="button" data-intel-pane="explorer">Explorer</button>
-        <button class="nav-btn" type="button" data-intel-pane="tv">TV Ads</button>
-        <button class="nav-btn" type="button" data-intel-pane="brandtracker">Brandtracker</button>
-        <button class="nav-btn" type="button" data-intel-pane="usage">API &amp; MCP</button>
-      </div>
+      <!-- Always-Visible Mobile/Tablet Quick Navigation Strip (<=900px) -->
+      <nav class="tt-mobile-nav" aria-label="Mobile Primary Navigation">
+        <button type="button" class="active" data-route="home">Home</button>
+        <button type="button" data-route="explorer">Explorer</button>
+        <button type="button" data-route="tv">TV</button>
+        <button type="button" data-route="formats">Viral Formats</button>
+        <button type="button" data-route="studio">Ad Studio &amp; CLI</button>
+        <button type="button" data-route="skills">Skills</button>
+        <button type="button" data-route="brandtracker">Brandtracker</button>
+        <button type="button" data-route="folders">Folders</button>
+        <button type="button" data-route="obsidian">Obsidian &amp; Music</button>
+      </nav>
 
-      <main class="content">
-        <!-- ================= STUDIO MODE (4 PANES) ================= -->
-        <div id="studioWorkspace">
-          <!-- PANE 1: REVIEW & ADS -->
-          <section id="pane-review">
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">Pheeloa Ready Ads, Storyboards &amp; Physics Plates</h1>
-                <p class="section-sub">Download ready Paid Static Ads, inspect or delete any draft, or create a fresh static or multi-cut video ad from your locked M0 plates.</p>
-              </div>
-              <div class="segmented" id="reviewSubTabs">
-                <button class="seg-btn active" type="button" data-rsub="statics" id="tabStaticsBtn">Paid Static Ads (6)</button>
-                <button class="seg-btn" type="button" data-rsub="storyboards" id="tabStoryboardsBtn">Video Storyboards (0)</button>
-                <button class="seg-btn" type="button" data-rsub="videos" id="tabVideosBtn">Finished Videos (0)</button>
-                <button class="seg-btn" type="button" data-rsub="cartridge">M0 Physics Plates (5)</button>
-              </div>
-            </div>
-
-            <!-- Subview A: Paid Static Ads (Default visible) -->
-            <div id="rsub-statics" class="grid-3"></div>
-
-            <!-- Subview B: Video Storyboards -->
-            <div id="rsub-storyboards" style="display:grid;gap:18px;" hidden></div>
-
-            <!-- Subview C: Finished <35% Camera-Roll & Captioned Videos -->
-            <div id="rsub-videos" hidden>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-                <span class="section-sub">24mm iPhone ISP graded (&lt;35% AI score) &middot; 0 C2PA / Lavf bytes.</span>
-                <div class="segmented" id="videoEditionToggle">
-                  <button class="seg-btn active" type="button" data-ved="raw">Raw Camera Roll (No Text)</button>
-                  <button class="seg-btn" type="button" data-ved="cap">Captioned Reels / Paid</button>
-                </div>
-              </div>
-              <div class="grid-3" id="finishedVideosGrid"></div>
-            </div>
-
-            <!-- Subview D: Locked M0 Physics Cartridge -->
-            <div id="rsub-cartridge" hidden></div>
-          </section>
-
-          <!-- PANE 2: CREATE PHEELOA AD & 8-STAGE PIPELINE -->
-          <section id="pane-pipeline" hidden>
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">Create Pheeloa Ad (Live on Flow :4399 + ElevenLabs)</h1>
-                <p class="section-sub">Static ads finish in ~1–2 min. Multi-cut video ads mint 4x 2K M0-chained keyframes + voiceover in ~8–12 min, pause for your visual check, then animate in ~25–35 min.</p>
-              </div>
-            </div>
-
-            <div id="livePipelineCards" style="display:grid;gap:14px;margin-bottom:22px;"></div>
-
-            <div class="grid-2">
-              <div class="card">
-                <h2 style="margin:0 0 6px;font-size:15.5px;">Start New Pheeloa Ad</h2>
-                <p class="section-sub" style="margin-bottom:14px;">Chained directly from your 5 locked M0 physics plates + customer-words angles.</p>
-                <form id="newAdForm" style="display:grid;gap:12px;">
-                  <div class="grid-2" style="gap:10px;">
-                    <div>
-                      <label class="tiny-label" for="newAdType">Ad Deliverable</label>
-                      <select class="input" id="newAdType">
-                        <option value="static">Paid Static Image Ad (~1–2 min)</option>
-                        <option value="video">Multi-Cut 9:16 Video Ad (Keyframes &rarr; Motion)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label class="tiny-label" for="newAdRatio">Aspect Ratio</label>
-                      <select class="input" id="newAdRatio">
-                        <option value="4:5">4:5 Vertical Feed (Meta / IG / Google)</option>
-                        <option value="1:1">1:1 Square (TikTok Shop / Amazon / PMax)</option>
-                        <option value="9:16">9:16 Full-Screen Reels / TikTok / Shorts</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div>
-                    <label class="tiny-label" for="newAdFormat">Winning Format SOP (36+ Available)</label>
-                    <select class="input" id="newAdFormat"></select>
-                  </div>
-                  <div>
-                    <label class="tiny-label" for="newAdSku">Pheeloa SKU / Add-On Focus</label>
-                    <select class="input" id="newAdSku">
-                      <option value="PHL-BLK-V3">Matte Black Bar + Unbranded Sneaker ($89)</option>
-                      <option value="PHL-WHT-V3">Matte White Bar + Unbranded Sneaker ($89)</option>
-                      <option value="PHL-PHOTO-4X6">Double-Sided 4×6 Family Photo Block ($19 + Bar)</option>
-                      <option value="PHL-WATCH-CUFF">Watch Showcase Loop / Pod ($16 + Bar)</option>
-                      <option value="PHL-PLUSH-1D">Hidden-Magnet Plushie Float (1 Disc + Bar)</option>
-                      <option value="PHL-BDL-4X">4-Bar RGBIC Gallery Wall Bundle ($249.20 · 30% Off)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="tiny-label" for="newAdHook">Hook / Visual Instruction (or tap a buyer-doubt angle below)</label>
-                    <input class="input" id="newAdHook" placeholder="e.g. Pass white card through 22mm empty gap above floating sneaker heel">
-                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-                      <button class="chip-btn" type="button" data-hook-chip="Where is the hidden string? Slide card clean through 22mm air gap">“Where is the hidden string?” (Card swipe)</button>
-                      <button class="chip-btn" type="button" data-hook-chip="I threw out my plastic shoe boxes — 60-second flush wall cleat + lights-off RGBIC">60s Flush Cleat &rarr; Night RGBIC</button>
-                      <button class="chip-btn" type="button" data-hook-chip="Don't show this to your mom — two 4x6 family photos float & spin back-to-back">Double-Sided 4×6 Mom Gift</button>
-                    </div>
-                  </div>
-                  <button class="btn btn-primary" type="submit" id="startAdSubmitBtn">Start Generating on Flow :4399</button>
-                </form>
-              </div>
-
-              <div class="card">
-                <h2 style="margin:0 0 6px;font-size:15.5px;">1-Brief &rarr; New Store Cartridge</h2>
-                <p class="section-sub" style="margin-bottom:14px;">Scaffolds the 5-file Foundational Docs pack for any future product and holds at M0 concept approval.</p>
-                <form id="newStoreForm" style="display:grid;gap:12px;">
-                  <div>
-                    <label class="tiny-label" for="storeBrandName">New Brand Name</label>
-                    <input class="input" id="storeBrandName" placeholder="e.g. Lumivault Desk Pod" required>
-                  </div>
-                  <div>
-                    <label class="tiny-label" for="storePrice">Core Offer Price (USD)</label>
-                    <input class="input" id="storePrice" type="number" value="79" required>
-                  </div>
-                  <div>
-                    <label class="tiny-label" for="storeBrief">1-Paragraph Product &amp; Audience Brief</label>
-                    <textarea class="input" id="storeBrief" rows="3" placeholder="Describe the product mechanism, target buyer, and main bundle offer..." required></textarea>
-                  </div>
-                  <button class="btn" type="submit">Create Foundational Docs &amp; Brand Slot</button>
-                </form>
-              </div>
-            </div>
-          </section>
-
-          <!-- PANE 3: FORMAT LIBRARY -->
-          <section id="pane-formats" hidden>
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">24/7 Self-Expanding Format Library</h1>
-                <p class="section-sub">Filter by Universal (works across any brand) or Pheeloa-Specific (90° floating bar, 22mm air gap &amp; 11 add-ons). Click “Use Format” to generate an ad.</p>
-              </div>
-              <input class="input" id="formatSearchInput" style="max-width:260px;" placeholder="Search formats or brands...">
-            </div>
-            <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <div class="segmented" id="formatScopeTabs">
-                <button class="seg-btn active" type="button" data-fscope="all" id="fscopeAllBtn">All (80)</button>
-                <button class="seg-btn" type="button" data-fscope="universal" id="fscopeUniBtn">Universal · Any Brand (44)</button>
-                <button class="seg-btn" type="button" data-fscope="pheeloa" id="fscopePhlBtn">Pheeloa Specific (34)</button>
-                <button class="seg-btn" type="button" data-fscope="video" id="fscopeVidBtn">Video SOPs</button>
-                <button class="seg-btn" type="button" data-fscope="image" id="fscopeImgBtn">Paid Static SOPs</button>
-              </div>
-            </div>
-            <div class="grid-2" id="formatsGrid"></div>
-          </section>
-
-          <!-- PANE 4: 24/7 LEARNING, AUTOPILOT & CHANNELS -->
-          <section id="pane-autopilot" hidden>
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">24/7 Format-Learning Loop, Channels &amp; QA Rulebook</h1>
-                <p class="section-sub">Runs continuously every 15 minutes in the local background daemon + every 2 hours in OpenBot Routines.</p>
-              </div>
-              <button class="btn btn-primary" type="button" id="run24x7TickStudioBtn">Run 24/7 Crawl Tick Now</button>
-            </div>
-            <div class="grid-2" id="autopilotGrid"></div>
-          </section>
-        </div>
-
-        <!-- ================= INTEL HUB MODE (1:1 INDEPENDENT TRENDTRACK V3 — 4 PANES) ================= -->
-        <div id="intelWorkspace" hidden>
-          <!-- INTEL 1: EXPLORER (SHOPS, PRODUCTS, ADS, ADVERTISERS, EMAILS, LANDING PAGES + BRANDBACK DEEP-DIVE) -->
-          <section id="intel-explorer">
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">Explorer &amp; Brandback Machine (100% Independent &middot; $0 TrendTrack API)</h1>
-                <p class="section-sub">Explore 1,161+ Shops, 26,561+ Products, Ads, Verified Advertisers, Emails, and 649+ Secret Sitemap Landing Pages — or X-Ray any live store on the web.</p>
-              </div>
-              <button class="btn" type="button" id="run24x7TickIntelBtn">Run 24/7 Crawl Tick Now</button>
-            </div>
-
-            <!-- 6 TrendTrack V3 Explorer Entity Sub-Tabs -->
-            <div style="margin-bottom:12px;">
-              <div class="segmented" aria-label="Explorer Entities">
-                <button class="seg-btn active" type="button" data-exp-entity="shops">Shops <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">1,161</span></button>
-                <button class="seg-btn" type="button" data-exp-entity="products">Products <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">27K</span></button>
-                <button class="seg-btn" type="button" data-exp-entity="ads">Ads <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">80</span></button>
-                <button class="seg-btn" type="button" data-exp-entity="advertisers">Advertisers <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">77</span></button>
-                <button class="seg-btn" type="button" data-exp-entity="emails">Emails <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">30</span></button>
-                <button class="seg-btn" type="button" data-exp-entity="landing-pages">Landing Pages <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">649</span></button>
-              </div>
-            </div>
-
-            <!-- Unified Search + Category + Price + Sort + Live X-Ray Bar -->
-            <div class="card" style="margin-bottom:12px;padding:14px;">
-              <form id="v3SearchForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <input class="input" id="v3SearchInput" style="flex:1;min-width:220px;" placeholder="Search any shop, SKU, hook, advertiser, LP, or type any domain to X-Ray live...">
-                <select class="input" id="v3CategorySelect" style="width:175px;max-width:100%;">
-                  <option value="">All Categories (1,161+)</option>
-                  <option value="__PHEELOA__">Pheeloa Direct Overlap</option>
-                  <option value="__LIVE_SHOPIFY__">Open Shopify Catalogs</option>
-                </select>
-                <select class="input" id="v3AppSelect" style="width:155px;max-width:100%;">
-                  <option value="">All Tech Stacks</option>
-                  <option value="Shopify Plus">Shopify Plus</option>
-                  <option value="Klaviyo">Klaviyo</option>
-                  <option value="Triple Whale">Triple Whale</option>
-                  <option value="Rebuy">Rebuy Upsells</option>
-                  <option value="Judge.me">Judge.me</option>
-                  <option value="Okendo">Okendo</option>
-                  <option value="Recharge">Recharge</option>
-                  <option value="Attentive">Attentive SMS</option>
-                  <option value="TikTok">TikTok Pixel</option>
-                </select>
-                <select class="input" id="v3TrafficSelect" style="width:145px;max-width:100%;">
-                  <option value="">All Traffic</option>
-                  <option value="50000">50K+ Visits/Mo</option>
-                  <option value="100000">100K+ Visits/Mo</option>
-                  <option value="500000">500K+ Visits/Mo</option>
-                  <option value="1000000">1M+ Visits/Mo</option>
-                </select>
-                <select class="input" id="v3PriceSelect" style="width:145px;max-width:100%;" hidden>
-                  <option value="">All Prices</option>
-                  <option value="0-30">$0 &rarr; $30</option>
-                  <option value="30-100">$30 &rarr; $100</option>
-                  <option value="100-200">$100 &rarr; $200</option>
-                  <option value="200+">$200+</option>
-                </select>
-                <select class="input" id="v3SortSelect" style="width:165px;max-width:100%;">
-                  <option value="winningScore">Sort: Winning Score</option>
-                  <option value="monthlyVisits">Sort: Visits / Month</option>
-                  <option value="growth30d">Sort: 30d Growth %</option>
-                  <option value="estMonthlySales">Sort: Est. Revenue</option>
-                  <option value="activeAds">Sort: Active Ads</option>
-                  <option value="productsCount">Sort: SKU Count</option>
-                </select>
-                <button class="btn btn-primary" type="submit" id="v3SearchBtn">Search / X-Ray Live</button>
-              </form>
-              <div id="globalBrandSuggestions" style="margin-top:10px;display:none;"></div>
-              <div id="v3ExplorerMeta" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
-            </div>
-
-            <!-- 6 TrendTrack V3 Smart Presets Row (Visible on Shops) -->
-            <div id="v3ShopsPresetsRow" style="margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="chip-btn active" type="button" data-exp-preset="all">All Shops</button>
-              <button class="chip-btn" type="button" data-exp-preset="weekly_gems">Weekly Gems</button>
-              <button class="chip-btn" type="button" data-exp-preset="top_scaling">Top Scaling</button>
-              <button class="chip-btn" type="button" data-exp-preset="market_leaders">Market Leaders &amp; DTC</button>
-              <button class="chip-btn" type="button" data-exp-preset="ad_peak">Shops&rsquo; Ad Peak</button>
-              <button class="chip-btn" type="button" data-exp-preset="traffic_peak">Shops&rsquo; Traffic Peak</button>
-            </div>
-
-            <div id="v3ExplorerMount"></div>
-          </section>
-
-          <!-- INTEL 2: TRENDTRACK TV (9:16 WINNING ADS FEED + RIGHT INSPECTION DRAWER) -->
-          <section id="intel-tv" hidden>
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">TV &middot; 9:16 Winning Ads Feed &amp; Format Stripper</h1>
-                <p class="section-sub">Flip through proven 21+ day DTC survivors (Up/Down keys supported), inspect EU-DSA $9 CPM ad spend &amp; copy, or strip any format into Pheeloa.</p>
-              </div>
-              <div class="segmented" aria-label="TV Feed Mode">
-                <button class="seg-btn active" type="button" data-tv-mode="for_you">For You</button>
-                <button class="seg-btn" type="button" data-tv-mode="trending">Trending (7d)</button>
-                <button class="seg-btn" type="button" data-tv-mode="following">Following</button>
-              </div>
-            </div>
-            <div id="v3TvMount"></div>
-          </section>
-
-          <!-- INTEL 3: UNLIMITED BRANDTRACKER, ACTIVITY FEED, SWIPE FOLDERS & CUSTOMER WORDS -->
-          <section id="intel-brandtracker" hidden>
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">Unlimited Brandtracker, Swipe Folders &amp; Customer Words</h1>
-                <p class="section-sub">Track unlimited competitor shops (zero 10-brand TrendTrack limit), monitor real-time catalog &amp; LP moves, save swipes to folders, and mine verbatim buyer quotes.</p>
-              </div>
-              <div class="segmented" aria-label="Brandtracker Views">
-                <button class="seg-btn active" type="button" data-bt-sub="tracked">Watchlist</button>
-                <button class="seg-btn" type="button" data-bt-sub="compare">Compare Matrix</button>
-                <button class="seg-btn" type="button" data-bt-sub="activity">Move Feed</button>
-                <button class="seg-btn" type="button" data-bt-sub="folders">Swipe Folders</button>
-                <button class="seg-btn" type="button" data-bt-sub="voc">Customer Words</button>
-              </div>
-            </div>
-            <div id="v3BrandtrackerMount"></div>
-          </section>
-
-          <!-- INTEL 4: API & MCP SERVER, 10 EXTERNAL APIS, REST TESTER & ROAS CALCULATOR -->
-          <section id="intel-usage" hidden>
-            <div class="section-bar">
-              <div>
-                <h1 class="section-title">API &amp; MCP Server &middot; Independent External Stack &amp; Usage Ledger</h1>
-                <p class="section-sub">Live Streamable HTTP <code>/mcp</code> server (10 tools for OpenBot/Claude/Cursor), self-hosted <code>/api/v1/intel/*</code> REST API, 10 external $0 connectors, and ROAS calculator.</p>
-              </div>
-            </div>
-            <div id="v3ApiUsageMount"></div>
-          </section>
-        </div>
+      <!-- Dynamic Route Surface -->
+      <main class="tt-body" id="routeMount">
+        <div class="card">Loading 1:1 TrendTrack Intelligence, 81 Playable Viral Formats, Pheeloa Ads &amp; CLI Studio…</div>
       </main>
     </div>
   </div>
 
-  <div class="toast" id="toastBox"></div>
-
-  <script type="module">
-    import { initTrendTrackV3Ui } from "./intel-v3-ui.mjs?v=3.1.2";
-
-    let API_BASE = "";
-    let v1State = null;
-    let intelState = null;
-    let formatLibrary = null;
-    let activePollTimer = null;
-    let v3Ui = null;
-
-    function showToast(msg) {
-      const el = document.getElementById("toastBox");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 3600);
-    }
-
-    function esc(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function fmtNum(n) {
-      if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
-      const v = Number(n);
-      if (v >= 1_000_000) return (v / 1_000_000).toFixed(1) + "M";
-      if (v >= 10_000) return Math.round(v / 1_000) + "K";
-      return Math.round(v).toLocaleString("en-US");
-    }
-
-    function fmtAgo(iso) {
-      if (!iso) return "just now";
-      const diffSec = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
-      if (diffSec < 60) return `${diffSec}s ago`;
-      if (diffSec < 3600) return `${Math.round(diffSec / 60)}m ago`;
-      return `${(diffSec / 3600).toFixed(1)}h ago`;
-    }
-
-    function resolveMedia(url) {
-      if (!url) return "";
-      if (url.startsWith("http")) return url;
-      if (API_BASE && location.hostname.includes("stinkatron.com")) {
-        return `${API_BASE}${url}`;
-      }
-      return url;
-    }
-
-    function resolveStaticFallbackMedia(url) {
-      if (!url) return "";
-      return url;
-    }
-
-    async function tryFetchJson(paths) {
-      for (const p of paths) {
-        if (!p) continue;
-        try {
-          const r = await fetch(p, { cache: "no-store" });
-          if (r.ok) return await r.json();
-        } catch {}
-      }
-      return null;
-    }
-
-    async function postApi(route, payload) {
-      const targets = API_BASE ? [`${API_BASE}${route}`, route] : [route];
-      for (const u of targets) {
-        try {
-          const r = await fetch(u, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (r.ok) return await r.json();
-        } catch {}
-      }
-      return null;
-    }
-
-    async function boot() {
-      const tcfg = await tryFetchJson(["/tunnel-config.json"]);
-      if (tcfg?.apiBase && location.hostname.includes("stinkatron.com")) {
-        API_BASE = tcfg.apiBase.replace(/\/$/, "");
-      }
-
-      v1State = await tryFetchJson([
-        API_BASE ? `${API_BASE}/api/v1-studio/state` : "",
-        "/api/v1-studio/state",
-        "/v1-studio-snapshot.json"
-      ]);
-
-      intelState = await tryFetchJson([
-        API_BASE ? `${API_BASE}/api/intel-hub/summary` : "",
-        "/api/intel-hub/summary",
-        "/intel-hub-snapshot.json"
-      ]);
-
-      formatLibrary = await tryFetchJson(
-        API_BASE ? [`${API_BASE}/format-library.json`, "/format-library.json"] : ["/format-library.json"]
-      );
-
-      populateCategoryFilter();
-      renderAll();
-      updateLivePolling();
-    }
-
-    function updateLivePolling() {
-      const hasRunningVideo = (v1State?.videoJobs || []).some((j) =>
-        String(j.status || "").includes("generating") || String(j.status || "").includes("rendering") || String(j.status || "").includes("mixing") || String(j.status || "").includes("applying")
-      );
-      const hasRunningStatic = (v1State?.paidStatics || []).some((s) =>
-        String(s.status || "").includes("generating")
-      );
-      clearInterval(activePollTimer);
-      if (hasRunningVideo || hasRunningStatic) {
-        activePollTimer = setInterval(async () => {
-          const next = await tryFetchJson([
-            API_BASE ? `${API_BASE}/api/v1-studio/state` : "",
-            "/api/v1-studio/state"
-          ]);
-          if (next) {
-            v1State = next;
-            renderStoryboards();
-            renderStatics();
-            renderFinishedVideos();
-            renderPipeline();
-            updateLivePolling();
-          }
-        }, 4500);
-      }
-    }
-
-    function connectSse() {
-      const streamUrl = API_BASE ? `${API_BASE}/api/v1-studio/stream` : "/api/v1-studio/stream";
-      if (location.hostname.includes("stinkatron.com") && !API_BASE) return;
-      try {
-        const es = new EventSource(streamUrl);
-        ["motion_started", "timestamp_fix_queued", "ad_queued", "item_deleted"].forEach((ev) => {
-          es.addEventListener(ev, () => boot());
-        });
-      } catch {}
-    }
-
-    function populateCategoryFilter() {
-      const sel = document.getElementById("v3CategorySelect");
-      if (!sel) return;
-      const current = sel.value;
-      const cats = intelState?.categories || [];
-      const total = intelState?.totalTrackedBrands || (intelState?.shops || []).length || 1161;
-      const badge = document.getElementById("brandsBadge");
-      if (badge) badge.textContent = fmtNum(total);
-      let html = `<option value="">All Categories (${fmtNum(total)})</option>
-        <option value="__PHEELOA__">Pheeloa Direct Overlap</option>
-        <option value="__LIVE_SHOPIFY__">Open Shopify Catalogs</option>`;
-      for (const c of cats) {
-        if (!c.category) continue;
-        html += `<option value="${esc(c.category)}">${esc(c.category)} (${c.totalBrands})</option>`;
-      }
-      sel.innerHTML = html;
-      sel.value = current;
-    }
-
-    function renderTopHeartbeat() {
-      const hb = intelState?.harvester24x7;
-      const pill = document.getElementById("liveStatusPill");
-      if (hb) {
-        pill.textContent = `24/7 Format Learner ON (Every ${hb.intervalMinutes || 15}m) · ${fmtNum(hb.totalTrackedBrands || 1161)} Brands · ${hb.totalFormatLibrarySops || 36} Formats · Last Tick ${fmtAgo(hb.lastTickFinishedAt)}`;
-      }
-      const rulesCount = v1State?.learnedRulesCount || hb?.learnedQaRulesCount || 9;
-      document.getElementById("rulesBadge").textContent = String(rulesCount);
-    }
-
-    function renderAll() {
-      renderTopHeartbeat();
-      renderStatics();
-      renderStoryboards();
-      renderFinishedVideos();
-      renderCartridge();
-      renderPipeline();
-      renderFormats(document.getElementById("formatSearchInput").value);
-      renderAutopilot();
-      if (v3Ui) {
-        v3Ui.renderExplorer();
-        v3Ui.renderTv();
-        v3Ui.renderBrandtrackerAndFolders();
-        v3Ui.renderApiUsageAndTools();
-      }
-    }
-
-    function jumpToCreateWithFormat(formatId) {
-      setWorkspaceMode("studio");
-      document.querySelector('[data-pane="pipeline"]').click();
-      const sel = document.getElementById("newAdFormat");
-      if (sel && formatId) sel.value = formatId;
-      document.getElementById("newAdHook").focus();
-    }
-
-    function renderStatics() {
-      const box = document.getElementById("rsub-statics");
-      const statics = v1State?.paidStatics || [];
-      document.getElementById("tabStaticsBtn").textContent = `Paid Static Ads (${statics.length})`;
-
-      box.innerHTML = statics.map((s) => {
-        const imgSrc = resolveStaticFallbackMedia(s.imageUrl);
-        const liveSrc = resolveMedia(s.imageUrl);
-        const isGen = String(s.status || "").includes("generating");
-        const cleanTitle = s.title || s.id.replace(/^STATIC_\d+_/, "").replace(/_/g, " ");
-        return `
-          <article class="card" style="display:flex;flex-direction:column;gap:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <strong style="font-size:13.5px;">${esc(cleanTitle)}</strong>
-              <span class="pill ${isGen ? "pill-amber" : "pill-green"}">${isGen ? "Generating..." : esc(s.ratio || "4:5")}</span>
-            </div>
-            <img class="static-img" src="${esc(imgSrc)}" onerror="if(this.src!=='${esc(liveSrc)}')this.src='${esc(liveSrc)}'" alt="${esc(s.id)}">
-            <div style="font-size:12px;color:var(--text);">
-              ${s.liveSubStatus ? `<div style="margin-bottom:4px;color:var(--accent);font-weight:500;">${esc(s.liveSubStatus)}</div>` : ""}
-              <strong>Channels:</strong> ${esc((s.channels || []).join(" · "))}
-              ${s.cornerRgb ? `<br><span style="color:var(--green-ink);font-weight:600;">Verified RGB(${s.cornerRgb.join(",")}) · ${s.fillPct}% Frame Fill</span>` : ""}
-            </div>
-            <div style="display:flex;gap:8px;margin-top:auto;">
-              <a class="btn btn-primary" style="flex:1;" href="${esc(imgSrc)}" download="${esc(s.id)}.jpg">Download JPG</a>
-              <button class="btn btn-danger" type="button" data-del-static="${esc(s.id)}">Delete</button>
-            </div>
-          </article>
-        `;
-      }).join("") || `
-        <div class="card" style="grid-column:1 / -1;">
-          <strong>No static ads in queue yet.</strong>
-          <p class="section-sub" style="margin:6px 0 12px;">Generate a fresh 2K M0-chained Paid Static Ad in ~1–2 minutes.</p>
-          <button class="btn btn-primary" type="button" id="emptyCreateStaticBtn">+ Create Pheeloa Static Ad</button>
-        </div>
-      `;
-
-      box.querySelectorAll("[data-del-static]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-del-static");
-          const r = await postApi("/api/v1-studio/delete-item", { kind: "paidStatic", id });
-          if (r?.ok) {
-            showToast(`Deleted static ad ${id}`);
-            boot();
-          } else {
-            v1State.paidStatics = (v1State.paidStatics || []).filter((x) => x.id !== id);
-            renderStatics();
-          }
-        });
-      });
-      const emptyBtn = document.getElementById("emptyCreateStaticBtn");
-      if (emptyBtn) emptyBtn.addEventListener("click", () => jumpToCreateWithFormat("FMT-02"));
-    }
-
-    function renderStoryboards() {
-      const box = document.getElementById("rsub-storyboards");
-      const jobs = v1State?.videoJobs || [];
-      const doneJobs = jobs.filter((j) => j.rawVideoUrl);
-      document.getElementById("pipelineBadge").textContent = String(jobs.length);
-      document.getElementById("tabStoryboardsBtn").textContent = `Video Storyboards (${jobs.length})`;
-      document.getElementById("tabVideosBtn").textContent = `Finished Videos (${doneJobs.length})`;
-      document.getElementById("reviewBadge").textContent = String(jobs.length + (v1State?.paidStatics?.length || 0));
-
-      if (!jobs.length) {
-        box.innerHTML = `
-          <div class="card">
-            <h2 style="margin:0 0 6px;font-size:16px;">Video Storyboard Queue Clean (0 Drafts)</h2>
-            <p class="section-sub" style="margin-bottom:14px;">The 3 previous multi-cut video drafts were deleted. Pick any winning Format SOP to mint fresh 2K M0-chained keyframes + ElevenLabs voiceover on Flow :4399.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-primary" type="button" id="emptyStartVideoBtn">+ Create Multi-Cut Pheeloa Video Ad</button>
-              <button class="btn" type="button" id="emptyBrowseFormatsBtn">Browse 36+ Winning Formats</button>
-            </div>
-          </div>
-        `;
-        document.getElementById("emptyStartVideoBtn")?.addEventListener("click", () => {
-          document.getElementById("newAdType").value = "video";
-          document.getElementById("newAdRatio").value = "9:16";
-          jumpToCreateWithFormat("FMT-02");
-        });
-        document.getElementById("emptyBrowseFormatsBtn")?.addEventListener("click", () => {
-          document.querySelector('[data-pane="formats"]').click();
-        });
-        return;
-      }
-
-      box.innerHTML = jobs.map((job) => {
-        const stagesHtml = (v1State.eightStages || []).map((st) => {
-          const cls = st.num < job.currentStage ? "done" : (st.num === job.currentStage ? "active" : "");
-          return `<div class="stage-step ${cls}">${st.num}. ${esc(st.label)}</div>`;
-        }).join("");
-
-        const cutsHtml = (job.cuts || []).map((c) => {
-          const localUrl = resolveStaticFallbackMedia(c.keyframeUrl);
-          const liveUrl = resolveMedia(c.keyframeUrl);
-          return `
-            <div class="cut-tile">
-              <img class="cut-img" src="${esc(localUrl)}" onerror="if(this.src!=='${esc(liveUrl)}')this.src='${esc(liveUrl)}'" alt="Cut ${c.cutNum}">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-size:12px;">Cut ${c.cutNum} (${esc(c.timeRange)})</strong>
-                <span class="pill pill-green" style="font-size:10px;">${String(c.physicsCheck || "").startsWith("PASS") ? "PASS" : "LIVE"}</span>
-              </div>
-              <div style="font-size:11.5px;color:var(--ink);font-weight:500;">${esc(c.captionText)}</div>
-              <div style="font-size:11px;color:var(--muted);">${esc(c.whyCutExists)}</div>
-              ${c.lastFixNote ? `<div class="pill pill-amber" style="font-size:10.5px;">${esc(c.lastFixNote)}</div>` : ""}
-            </div>
-          `;
-        }).join("");
-
-        const isAnimating = String(job.status || "").includes("rendering") || String(job.status || "").includes("generating");
-        const actionLabel = String(job.status || "").includes("generating")
-          ? "Generating 2K Keyframes on :4399..."
-          : (String(job.status || "").includes("rendering")
-            ? "Animating Motion on :4399 (~25–35m)..."
-            : "Approve Keyframes → Render Motion");
-
-        return `
-          <article class="card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-              <div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <h2 style="margin:0;font-size:16px;">${esc(job.title)}</h2>
-                  <span class="pill pill-accent">${esc(job.formatId)} &middot; ${esc(job.formatTier)}</span>
-                  <span class="pill pill-green">${esc(job.qaRulesPassed || "M0 Locked")}</span>
-                </div>
-                <p class="section-sub" style="margin-top:4px;">${esc(job.liveSubStatus || job.hypothesis)}</p>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary" type="button" data-approve-motion="${esc(job.id)}" ${isAnimating ? "disabled" : ""}>${esc(actionLabel)}</button>
-                <button class="btn btn-danger" type="button" data-del-video="${esc(job.id)}">Delete</button>
-              </div>
-            </div>
-
-            <div class="stage-track">${stagesHtml}</div>
-
-            ${job.voiceoverUrl ? `
-              <div style="background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-                <div style="flex:1;min-width:190px;">
-                  <div class="tiny-label" style="margin-left:0;">ElevenLabs Word-Synced Voiceover (${job.voiceoverDurationSec}s)</div>
-                  <div style="font-size:12.5px;color:var(--ink);">“${esc(job.spokenScript)}”</div>
-                </div>
-                <audio controls preload="none" src="${esc(resolveMedia(job.voiceoverUrl))}" style="height:36px;max-width:100%;"></audio>
-              </div>
-            ` : ""}
-
-            <div class="cuts-strip">${cutsHtml}</div>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line);">
-              <div style="font-size:12px;color:var(--muted);">
-                <strong>Channel Packs:</strong> ${esc((job.targetChannels || []).join(" · "))}
-              </div>
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:100%;">
-                <input class="input" style="width:72px;" type="number" step="0.5" min="0" max="20" value="4.0" id="tsSec_${esc(job.id)}" aria-label="Timestamp seconds">
-                <input class="input" style="width:210px;max-width:100%;flex:1;min-width:130px;" placeholder="Timestamp fix note (e.g. slow spin)" id="tsNote_${esc(job.id)}">
-                <button class="btn" type="button" data-fix-ts="${esc(job.id)}">Fix Cut Only</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      box.querySelectorAll("[data-approve-motion]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const adId = btn.getAttribute("data-approve-motion");
-          btn.textContent = "Starting Stage 5 Motion on :4399...";
-          const r = await postApi("/api/v1-studio/approve-keyframes", { adId });
-          showToast(r?.ok ? `Motion queued on Flow :4399 for ${adId}` : "Connect local :4280 daemon to start live :4399 render");
-          boot();
-        });
-      });
-
-      box.querySelectorAll("[data-del-video]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-del-video");
-          const r = await postApi("/api/v1-studio/delete-item", { kind: "videoJob", id });
-          showToast(r?.ok ? `Deleted video job ${id}` : "Removed from view");
-          boot();
-        });
-      });
-
-      box.querySelectorAll("[data-fix-ts]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const adId = btn.getAttribute("data-fix-ts");
-          const timestampSec = document.getElementById(`tsSec_${adId}`).value;
-          const note = document.getElementById(`tsNote_${adId}`).value;
-          if (!note.trim()) return showToast("Type a short defect note for that timestamp first.");
-          const r = await postApi("/api/v1-studio/fix-timestamp", { adId, timestampSec, note });
-          showToast(r?.ok ? `Queued Cut ${r.fixRecord.cutNum} re-render & added permanent QA rule` : "Saved timestamp fix note");
-          boot();
-        });
-      });
-    }
-
-    function renderFinishedVideos() {
-      const grid = document.getElementById("finishedVideosGrid");
-      const v1Done = (v1State?.videoJobs || [])
-        .filter((j) => j.rawVideoUrl)
-        .map((j) => ({
-          id: j.id,
-          title: j.title,
-          score: "V1 <35% ISP · 38/38 QA",
-          poster: j.cuts?.[0]?.keyframeUrl || "",
-          raw: j.rawVideoUrl,
-          cap: j.captionedVideoUrl || j.rawVideoUrl
-        }));
-
-      if (!v1Done.length) {
-        grid.innerHTML = `
-          <div class="card" style="grid-column:1 / -1;">
-            <strong>0 Finished Multi-Cut Videos in Queue</strong>
-            <p class="section-sub" style="margin:6px 0 12px;">Old pre-V1 multi-cut videos have been cleared. Create a new V1 video ad and approve its Stage 4 keyframes to export both Raw Camera-Roll (&lt;35% AI) and Captioned MP4s here.</p>
-            <button class="btn btn-primary" type="button" id="emptyFinishedCreateBtn">+ Create New V1 Video Ad</button>
-          </div>
-        `;
-        document.getElementById("emptyFinishedCreateBtn")?.addEventListener("click", () => {
-          document.getElementById("newAdType").value = "video";
-          jumpToCreateWithFormat("FMT-02");
-        });
-        return;
-      }
-
-      grid.innerHTML = v1Done.map((v) => `
-        <article class="card" style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-size:13.5px;">${esc(v.title)}</strong>
-            <span class="pill pill-green">${esc(v.score)}</span>
-          </div>
-          <video class="ad-video" controls playsinline preload="metadata" poster="${esc(resolveMedia(v.poster))}" data-raw="${esc(resolveMedia(v.raw))}" data-cap="${esc(resolveMedia(v.cap))}" src="${esc(resolveMedia(v.raw))}"></video>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary" style="flex:1;" href="${esc(resolveMedia(v.raw))}" download>Save Raw MP4</a>
-            <a class="btn" style="flex:1;" href="${esc(resolveMedia(v.cap))}" download>Save Captioned</a>
-            <button class="btn btn-danger" type="button" data-del-fin="${esc(v.id)}">Delete</button>
-          </div>
-        </article>
-      `).join("");
-
-      grid.querySelectorAll("[data-del-fin]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-del-fin");
-          await postApi("/api/v1-studio/delete-item", { kind: "videoJob", id });
-          showToast(`Deleted video ${id}`);
-          boot();
-        });
-      });
-    }
-
-    function renderCartridge() {
-      const box = document.getElementById("rsub-cartridge");
-      const cart = v1State?.m0Cartridge;
-      if (!cart) return;
-      const rules = (cart.physicsRulesLocked || []).map((r) => `<li>${esc(r)}</li>`).join("");
-      const plates = (cart.plates || []).map((p) => `
-        <div class="cut-tile">
-          <img class="cut-img" src="${esc(resolveStaticFallbackMedia(p.url))}" onerror="this.src='${esc(resolveMedia(p.url))}'" alt="${esc(p.title)}">
-          <strong style="font-size:12px;">${esc(p.title)}</strong>
-          <span class="pill pill-green" style="align-self:flex-start;">Flangeless 90° Locked</span>
-        </div>
-      `).join("");
-      box.innerHTML = `
-        <div class="card" style="margin-bottom:16px;">
-          <h2 style="margin:0 0 8px;font-size:16px;">${esc(cart.brandName)} — Locked M0 Physics Reference Plates</h2>
-          <ul style="margin:0;padding-left:18px;color:var(--text);font-size:13px;display:grid;gap:4px;">${rules}</ul>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">${plates}</div>
-      `;
-    }
-
-    function renderPipeline() {
-      const box = document.getElementById("livePipelineCards");
-      const jobs = v1State?.videoJobs || [];
-      const runningStatics = (v1State?.paidStatics || []).filter((s) => String(s.status || "").includes("generating"));
-
-      const cards = [
-        ...runningStatics.map((s) => `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div>
-              <strong>Static Ad: ${esc(s.title || s.id)}</strong>
-              <div style="font-size:12.5px;color:var(--accent);">${esc(s.liveSubStatus || "Generating 2K static on Flow :4399...")}</div>
-            </div>
-            <span class="pill pill-amber">Running on :4399</span>
-          </div>
-        `),
-        ...jobs.map((j) => `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div>
-              <strong>${esc(j.title)}</strong>
-              <div style="font-size:12.5px;color:var(--text);">${esc(j.liveSubStatus || `Stage ${j.currentStage}/8`)}</div>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span class="pill ${j.currentStage >= 8 ? "pill-green" : "pill-accent"}">Stage ${j.currentStage} / 8</span>
-              <button class="btn btn-danger" type="button" data-pipe-del="${esc(j.id)}">Delete</button>
-            </div>
-          </div>
-        `)
-      ];
-      box.innerHTML = cards.join("");
-
-      box.querySelectorAll("[data-pipe-del]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-pipe-del");
-          await postApi("/api/v1-studio/delete-item", { kind: "videoJob", id });
-          showToast(`Deleted ${id}`);
-          boot();
-        });
-      });
-
-      const sel = document.getElementById("newAdFormat");
-      const prevVal = sel.value;
-      const fmts = formatLibrary?.formats || [];
-      const phlFmts = fmts.filter((f) => f.targetStoreSlug === "floating-wall-pod");
-      const uniFmts = fmts.filter((f) => f.formatScope === "universal");
-      sel.innerHTML = `
-        <optgroup label="Pheeloa-Specific Formats (${phlFmts.length})">
-          ${phlFmts.map((f) => `<option value="${esc(f.id)}">${esc(f.id)} — ${esc(f.title)}</option>`).join("")}
-        </optgroup>
-        <optgroup label="Universal Any-Brand Formats (${uniFmts.length})">
-          ${uniFmts.map((f) => `<option value="${esc(f.id)}">${esc(f.id)} — ${esc(f.title)}${f.sourceBrand ? ` (${esc(f.sourceBrand)})` : ""}</option>`).join("")}
-        </optgroup>
-      `;
-      if (prevVal && fmts.some((f) => f.id === prevVal)) sel.value = prevVal;
-    }
-
-    function fmtAdapt(val) {
-      if (!val) return "";
-      if (typeof val === "string") return val;
-      return val.pheeloaExecution || val.hook || val.summary || val.visualSwap || Object.values(val).filter((x) => typeof x === "string").join(" · ");
-    }
-
-    let activeFormatScope = "all";
-
-    function renderFormats(filterText = "") {
-      const grid = document.getElementById("formatsGrid");
-      const allFmts = formatLibrary?.formats || [];
-      const uniCount = allFmts.filter((f) => f.formatScope === "universal").length;
-      const phlCount = allFmts.filter((f) => f.targetStoreSlug === "floating-wall-pod").length;
-      const vidCount = allFmts.filter((f) => f.mediaType === "video").length;
-      const imgCount = allFmts.filter((f) => f.mediaType === "image").length;
-
-      document.getElementById("formatBadge").textContent = String(allFmts.length);
-      if (document.getElementById("fscopeAllBtn")) {
-        document.getElementById("fscopeAllBtn").textContent = `All (${allFmts.length})`;
-        document.getElementById("fscopeUniBtn").textContent = `Universal · Any Brand (${uniCount})`;
-        document.getElementById("fscopePhlBtn").textContent = `Pheeloa Specific (${phlCount})`;
-        document.getElementById("fscopeVidBtn").textContent = `Video (${vidCount})`;
-        document.getElementById("fscopeImgBtn").textContent = `Paid Static (${imgCount})`;
-      }
-
-      const fmts = allFmts.filter((f) => {
-        if (activeFormatScope === "universal" && f.formatScope !== "universal") return false;
-        if (activeFormatScope === "pheeloa" && f.targetStoreSlug !== "floating-wall-pod") return false;
-        if (activeFormatScope === "video" && f.mediaType !== "video") return false;
-        if (activeFormatScope === "image" && f.mediaType !== "image") return false;
-        if (!filterText) return true;
-        const hay = `${f.id} ${f.title} ${f.sourceBrand || ""} ${f.scrollStopMechanism || ""}`.toLowerCase();
-        return hay.includes(filterText.toLowerCase());
-      });
-
-      grid.innerHTML = fmts.map((f) => {
-        const isPhl = f.targetStoreSlug === "floating-wall-pod";
-        const scopeLabel = isPhl
-          ? `Pheeloa Reference${f.sourceBrand && !f.sourceBrand.includes("User") ? ` · ${f.sourceBrand}` : ""}`
-          : `Universal${f.sourceBrand ? ` · ${f.sourceBrand}` : ""}`;
-        const beats = Array.isArray(f.frameByFrameBeats) && f.frameByFrameBeats.length
-          ? f.frameByFrameBeats
-          : Array.isArray(f.whyEachCutExists) ? f.whyEachCutExists : [];
-        return `
-        <article class="card" style="display:flex;flex-direction:column;gap:10px;">
-          ${f.previewVideoUrl ? `
-            <div style="width:100%;background:#0A2540;border-radius:8px;overflow:hidden;border:1px solid var(--line);display:flex;justify-content:center;">
-              <video controls playsinline preload="metadata" ${f.previewImageUrl ? `poster="${esc(f.previewImageUrl)}"` : ""} src="${esc(f.previewVideoUrl)}" style="width:100%;max-height:360px;object-fit:contain;display:block;background:#0A2540;"></video>
-            </div>
-          ` : f.previewImageUrl ? `
-            <img src="${esc(f.previewImageUrl)}" alt="${esc(f.title)}" style="width:100%;border-radius:8px;border:1px solid var(--line);">
-          ` : ""}
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-            <div>
-              <span class="pill ${isPhl ? "pill-accent" : "pill-neutral"}">${esc(scopeLabel)}</span>
-              ${f.daysRunningObserved ? `<span class="pill pill-green" style="margin-left:4px;">${Number(f.daysRunningObserved)}d Active</span>` : ""}
-              <h3 style="margin:6px 0 0;font-size:14.5px;line-height:1.35;">${esc(f.title)}</h3>
-            </div>
-            <span class="pill pill-green">${f.mediaType === "image" ? "Static" : `${f.durationSec || 15}s Video`}</span>
-          </div>
-          <div style="font-size:12.5px;color:var(--text);"><strong>0–3s Scroll-Stop:</strong> ${esc(f.scrollStopMechanism || f.persuasionEngine || "Direct physical mechanism proof")}</div>
-          ${beats.length ? `
-            <details style="font-size:12px;background:var(--subtle);padding:8px 10px;border-radius:6px;border:1px solid var(--line);">
-              <summary style="cursor:pointer;font-weight:600;color:var(--ink);">AI Cut-by-Cut Breakdown (${beats.length} Beats)</summary>
-              <ol style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--text);">
-                ${beats.map((b) => `<li>${esc(b)}</li>`).join("")}
-              </ol>
-            </details>
-          ` : ""}
-          ${f.pheeloaAdaptation ? `<div style="font-size:12px;color:var(--ink);background:#F8FAFC;padding:8px;border-radius:6px;border:1px solid var(--line);"><strong>Deploy Adaptation:</strong> ${esc(fmtAdapt(f.pheeloaAdaptation))}</div>` : ""}
-          <div style="margin-top:auto;padding-top:6px;display:flex;gap:6px;align-items:center;">
-            <button class="btn btn-primary" style="flex:1;" type="button" data-use-fmt="${esc(f.id)}">Deploy Format &rarr; Active Brand</button>
-            ${f.sourceRef ? `<a class="btn" href="${esc(f.sourceRef)}" target="_blank" rel="noopener" title="Open Original Source">Source &nearr;</a>` : ""}
-          </div>
-        </article>
-      `;
-      }).join("");
-
-      grid.querySelectorAll("[data-use-fmt]").forEach((btn) => {
-        btn.addEventListener("click", () => jumpToCreateWithFormat(btn.getAttribute("data-use-fmt")));
-      });
-    }
-
-    function renderAutopilot() {
-      const grid = document.getElementById("autopilotGrid");
-      const pol = v1State?.dailyAllocationPolicy || {};
-      const hb = intelState?.harvester24x7 || {};
-      const learnedRules = v1State?.learnedRules || hb.learnedQaRules || [];
-
-      grid.innerHTML = `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-            <h2 style="margin:0;font-size:15.5px;">24/7 Continuous Format-Learning Engine</h2>
-            <span class="pill pill-green">ACTIVE 24/7</span>
-          </div>
-          <p class="section-sub" style="margin-bottom:12px;">Why it never stops: your local Node daemon crawls 15 brands every 15 minutes (~1,440 checks/day) AND your OpenBot Routine syncs new formats every 2 hours around the clock.</p>
-          <div style="display:grid;gap:8px;font-size:13px;">
-            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--subtle);border-radius:6px;border:1px solid var(--line);">
-              <span>Daemon Crawl Loop</span><strong>Every ${hb.intervalMinutes || 15} mins (96 runs/day)</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--subtle);border-radius:6px;border:1px solid var(--line);">
-              <span>OpenBot Routine Sync</span><strong>Every 2 hours (24/7)</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--subtle);border-radius:6px;border:1px solid var(--line);">
-              <span>Tracked Brands Traffic-Indexed</span><strong>${fmtNum(hb.trafficIndexedBrands || 1161)} / ${fmtNum(hb.totalTrackedBrands || 1161)}</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--subtle);border-radius:6px;border:1px solid var(--line);">
-              <span>Live Storefront &amp; SKU Deep-Scrapes</span><strong>${fmtNum(hb.liveHttpScrapedBrands || 51)} stores (${fmtAgo(hb.lastTickFinishedAt)})</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--subtle);border-radius:6px;border:1px solid var(--line);">
-              <span>Daily Batch Allocation</span><strong>${pol.coreFormatsVideosPerDay || 38} Core + ${pol.harvestedTestVideosPerDay || 12} Harvested + ${pol.paidStaticsPerDayTarget || 25} Statics</strong>
-            </div>
-            <label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer;">
-              <input type="checkbox" id="gateToggleChk" ${pol.v1KeyframeApprovalGate !== false ? "checked" : ""}>
-              <span><strong>V1 Keyframe Gate:</strong> Pause at Stage 4 still keyframes for my visual check before 30m Flow video motion</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 style="margin:0 0 8px;font-size:15.5px;">Permanent Learned QA Rules (${learnedRules.length}) &amp; Channel Packs</h2>
-          <ul style="margin:0 0 12px;padding-left:18px;font-size:12.5px;color:var(--text);display:grid;gap:4px;">
-            <li><strong>TikTok Shop:</strong> Strips .com URLs; swaps CTA to “Tap the orange cart below”.</li>
-            <li><strong>Amazon SBV &amp; Main Image:</strong> Verified RGB(255,255,255) #FFFFFF at 86% fill; strips #1 claims.</li>
-            <li><strong>Google / Meta / Organic:</strong> Exports 9:16, 4:5, 1:1 + &lt;35% AI zero-metadata camera roll MP4.</li>
-          </ul>
-          <div class="tiny-label" style="margin-left:0;">Active Learned Rules Enforced on Every Ad (${learnedRules.length})</div>
-          <div style="display:grid;gap:6px;max-height:240px;overflow-y:auto;font-size:12px;color:var(--text);">
-            ${learnedRules.map((r) => `
-              <div style="padding:7px 9px;background:var(--subtle);border-radius:6px;border:1px solid var(--line);">
-                <strong>${esc(r.id)} (${esc(r.category || "QA Gate")}):</strong> ${esc(r.permanentRule || r.rule || "")}
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-
-      const chk = document.getElementById("gateToggleChk");
-      if (chk) {
-        chk.addEventListener("change", async () => {
-          await postApi("/api/v1-studio/policy", { v1KeyframeApprovalGate: chk.checked });
-          showToast(chk.checked ? "V1 Keyframe Approval Gate ON" : "Straight-Through Full Motion Autopilot ON");
-        });
-      }
-    }
-
-    function buildClientSpyLinks(domain, brandName) {
-      const d = String(domain || "").toLowerCase();
-      const b = encodeURIComponent(brandName || d.split(".")[0] || d);
-      const ed = encodeURIComponent(d);
-      return {
-        metaAdLibraryUrl: `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=${ed}&search_type=keyword_unordered`,
-        googleAdsTransparencyUrl: `https://adstransparency.google.com/?region=US&domain=${ed}`,
-        tiktokCreativeCenterUrl: `https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?keyword=${b}`
-      };
-    }
-
-    function renderIntelHub(searchQ = "") {
-      const q = String(searchQ || "").trim().toLowerCase();
-      const catFilter = document.getElementById("brandCategorySelect")?.value || "";
-      const sortBy = document.getElementById("brandSortSelect")?.value || "winningScore";
-
-      let shops = [...(intelState?.shops || [])];
-      if (intelState?.totalTrackedBrands) {
-        document.getElementById("brandsBadge").textContent = fmtNum(intelState.totalTrackedBrands);
-      }
-
-      if (catFilter === "__PHEELOA__") {
-        shops = shops.filter((s) => s.pheeloaOverlap);
-      } else if (catFilter === "__LIVE_SHOPIFY__") {
-        shops = shops.filter((s) => s.productsEndpointOpen || s.productsCount > 0);
-      } else if (catFilter) {
-        shops = shops.filter((s) => s.category === catFilter);
-      }
-
-      if (q) {
-        shops = shops.filter((s) => {
-          const best = (s.bestSellers || []).map((b) => b.title || "").join(" ");
-          const apps = (s.apps || []).join(" ");
-          return `${s.brandName || ""} ${s.domain || ""} ${s.category || ""} ${best} ${apps}`.toLowerCase().includes(q);
-        });
-      }
-
-      shops.sort((a, b) => Number(b[sortBy] || 0) - Number(a[sortBy] || 0));
-
-      document.getElementById("brandSearchMeta").textContent = q
-        ? `Showing ${Math.min(100, shops.length)} of ${shops.length} tracked matches for “${searchQ}” (out of ${fmtNum(intelState?.totalTrackedBrands || shops.length)} tracked brands) — or click X-Ray Live on any global brand match above.`
-        : `Showing top ${Math.min(100, shops.length)} of ${fmtNum(shops.length)} matching brands · All 1,161+ brands searchable instantly.`;
-
-      const tbody = document.getElementById("brandsTbody");
-      tbody.innerHTML = shops.slice(0, 100).map((s) => {
-        const spy = s.adSpyLinks || buildClientSpyLinks(s.domain, s.brandName);
-        return `
-          <tr>
-            <td>
-              <strong>${esc(s.brandName || s.domain)}</strong><br>
-              <a href="https://${esc(s.domain)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-size:12px;">${esc(s.domain)} &nearr;</a>
-              <div style="margin-top:4px;">
-                <button class="spy-link" type="button" style="cursor:pointer;" data-xray-domain="${esc(s.domain)}">Refresh Live X-Ray</button>
-              </div>
-            </td>
-            <td><span class="pill pill-neutral">${esc(s.category || "DTC")}</span></td>
-            <td>
-              <strong>${fmtNum(s.monthlyVisits || 18500)}</strong>/mo
-              <div style="font-size:11px;color:${Number(s.growth30d) < 0 ? "var(--amber-ink)" : "var(--green-ink)"};">
-                ${s.trancoRank ? `Global #${Number(s.trancoRank).toLocaleString()}` : "Niche DTC Tier"}
-                ${s.growth30d ? ` · ${Number(s.growth30d) >= 0 ? "+" : ""}${Number(s.growth30d).toFixed(1)}%` : ""}
-              </div>
-            </td>
-            <td>
-              <strong>$${fmtNum(s.estMonthlySales || s.estMonthlySalesUsd || 21000)}</strong>
-              <div style="font-size:11px;color:var(--muted);">Score: ${s.winningScore ? Number(s.winningScore).toFixed(1) : "—"}</div>
-            </td>
-            <td style="font-size:12px;">
-              ${s.productsCount ? `<strong>${s.productsCount}</strong> Live SKUs` : `<span style="color:var(--muted);">Catalog queued</span>`}
-              ${(s.medianPriceAov || s.medianPriceUsd) ? ` &middot; ~$${Math.round(s.medianPriceAov || s.medianPriceUsd)} AOV` : ""}
-              ${s.bestSellers?.[0]?.title ? `<div style="color:var(--text);margin-top:2px;">Top: ${esc(s.bestSellers[0].title.slice(0, 38))}</div>` : ""}
-            </td>
-            <td style="font-size:11.5px;color:var(--text);">
-              <div>${esc((s.apps || []).slice(0, 4).join(", ") || (s.isShopify ? "Shopify Storefront" : "Custom DTC Stack"))}</div>
-              ${(s.pixels || []).length ? `<div style="color:var(--muted);margin-top:2px;">Pixels: ${esc(s.pixels.join(", "))}</div>` : ""}
-              <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
-                <a class="spy-link" href="${esc(spy.metaAdLibraryUrl)}" target="_blank" rel="noopener">Meta Ads &nearr;</a>
-                <a class="spy-link" href="${esc(spy.googleAdsTransparencyUrl)}" target="_blank" rel="noopener">Google/YT &nearr;</a>
-                <a class="spy-link" href="${esc(spy.tiktokCreativeCenterUrl)}" target="_blank" rel="noopener">TikTok &nearr;</a>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("") || `
-        <tr>
-          <td colspan="6" style="padding:18px;">
-            <strong>No local match yet for “${esc(searchQ)}”.</strong> Click <strong>Search / X-Ray Live</strong> above (or pick a global brand suggestion above) to scan and add it live in ~3 seconds.
-          </td>
-        </tr>
-      `;
-
-      tbody.querySelectorAll("[data-xray-domain]").forEach((btn) => {
-        btn.addEventListener("click", () => runLiveDomainXray(btn.getAttribute("data-xray-domain")));
-      });
-
-      const harvested = (formatLibrary?.formats || []).filter((f) => f.sourceBrand);
-      document.getElementById("harvestedSopsGrid").innerHTML = harvested.map((f) => `
-        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="pill pill-accent">${esc(f.sourceBrand)}</span>
-            <span class="pill pill-green">No-Trends Pass</span>
-          </div>
-          <h3 style="margin:0;font-size:15px;">${esc(f.title)}</h3>
-          <p style="margin:0;font-size:12.5px;color:var(--text);">${esc(f.scrollStopMechanism || "")}</p>
-          <div style="font-size:12px;background:var(--subtle);padding:8px;border-radius:6px;border:1px solid var(--line);">
-            <strong>Pheeloa Auto-Adaptation:</strong> ${esc(fmtAdapt(f.pheeloaAdaptation) || "Ready for Pheeloa ad creator")}
-          </div>
-          <div style="margin-top:auto;padding-top:4px;">
-            <button class="btn btn-primary" type="button" data-harv-use="${esc(f.id)}">Use Format &rarr; Create Pheeloa Ad</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.querySelectorAll("[data-harv-use]").forEach((btn) => {
-        btn.addEventListener("click", () => jumpToCreateWithFormat(btn.getAttribute("data-harv-use")));
-      });
-
-      const ads = intelState?.winningAds || [];
-      document.getElementById("winningAdsGrid").innerHTML = ads.map((a) => {
-        const spy = buildClientSpyLinks(a.domain, a.brandName);
-        return `
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-              <strong>${esc(a.brandName)} (${esc(a.domain)})</strong>
-              <span class="pill pill-green">${a.daysRunning}d active &middot; ${a.duplicates || 5}+ sets</span>
-            </div>
-            <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Hook: “${esc(a.hookText)}”</div>
-            <div style="font-size:12px;color:var(--text);margin-bottom:8px;">${esc(a.formatMechanism)}</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a class="spy-link" href="${esc(a.metaAdLibraryUrl || spy.metaAdLibraryUrl)}" target="_blank" rel="noopener">View Live Meta Ads &nearr;</a>
-              <a class="spy-link" href="${esc(a.googleAdsUrl || spy.googleAdsTransparencyUrl)}" target="_blank" rel="noopener">Google/YT Ads &nearr;</a>
-              <a class="spy-link" href="${esc(spy.tiktokCreativeCenterUrl)}" target="_blank" rel="noopener">TikTok Ads &nearr;</a>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const voc = intelState?.vocItems || [];
-      document.getElementById("vocGrid").innerHTML = voc.map((v) => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
-            <span class="pill pill-neutral">${esc(v.source)}</span>
-            <span class="pill pill-accent">${esc(v.angleTag)}</span>
-          </div>
-          <div style="font-size:13px;font-weight:600;margin-bottom:6px;">“${esc(v.verbatimQuote)}”</div>
-          <div style="font-size:12px;color:var(--text);"><strong>How Pheeloa Ad Answers It:</strong> ${esc(v.adScriptAnswer)}</div>
-        </div>
-      `).join("");
-    }
-
-    async function fetchGlobalBrandSuggestions(rawQuery) {
-      const q = String(rawQuery || "").trim();
-      const box = document.getElementById("globalBrandSuggestions");
-      if (q.length < 2) {
-        box.style.display = "none";
-        box.innerHTML = "";
-        return [];
-      }
-
-      // 1. Try backend /api/intel-hub/discover first; fallback directly to Clearbit CORS API from browser!
-      let suggestions = [];
-      const backend = await tryFetchJson([
-        API_BASE ? `${API_BASE}/api/intel-hub/discover?q=${encodeURIComponent(q)}` : "",
-        `/api/intel-hub/discover?q=${encodeURIComponent(q)}`
-      ]);
-
-      if (backend?.globalSuggestions?.length) {
-        suggestions = backend.globalSuggestions;
-      } else {
-        try {
-          const cb = await fetch(`https://autocomplete.clearbit.com/v1/companies/suggest?query=${encodeURIComponent(q)}`);
-          if (cb.ok) {
-            const arr = await cb.json();
-            const trackedSet = new Set((intelState?.shops || []).map((s) => String(s.domain || "").toLowerCase()));
-            suggestions = (arr || []).slice(0, 6).map((it) => ({
-              brandName: it.name || it.domain,
-              domain: String(it.domain || "").toLowerCase(),
-              logo: it.logo || null,
-              alreadyTracked: trackedSet.has(String(it.domain || "").toLowerCase()),
-              adSpyLinks: buildClientSpyLinks(it.domain, it.name)
-            })).filter((x) => x.domain.includes("."));
-          }
-        } catch {}
-      }
-
-      if (!suggestions.length) {
-        box.style.display = "none";
-        return [];
-      }
-
-      box.style.display = "block";
-      box.innerHTML = `
-        <div class="tiny-label" style="margin-left:0;">Live Global Brand Matches (Click to X-Ray Storefront, SKUs, Traffic &amp; Ads)</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${suggestions.map((g) => `
-            <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--subtle);">
-              <div>
-                <strong style="font-size:12.5px;">${esc(g.brandName)}</strong>
-                <span style="font-size:11.5px;color:var(--muted);margin-left:4px;">${esc(g.domain)}</span>
-              </div>
-              <button class="btn btn-primary" style="padding:5px 10px;font-size:11.5px;" type="button" data-suggest-xray="${esc(g.domain)}">${g.alreadyTracked ? "Refresh X-Ray" : "X-Ray Live"}</button>
-              <a class="spy-link" href="${esc(g.adSpyLinks?.metaAdLibraryUrl || buildClientSpyLinks(g.domain, g.brandName).metaAdLibraryUrl)}" target="_blank" rel="noopener">Meta Ads &nearr;</a>
-            </div>
-          `).join("")}
-        </div>
-      `;
-
-      box.querySelectorAll("[data-suggest-xray]").forEach((btn) => {
-        btn.addEventListener("click", () => runLiveDomainXray(btn.getAttribute("data-suggest-xray")));
-      });
-      return suggestions;
-    }
-
-    async function runLiveDomainXray(domainInput) {
-      const clean = String(domainInput || "")
-        .trim()
-        .toLowerCase()
-        .replace(/^https?:\/\//, "")
-        .replace(/^www\./, "")
-        .replace(/\/.*$/, "");
-      if (!clean || !clean.includes(".")) {
-        showToast("Select a brand match or enter a domain like skims.com");
-        return;
-      }
-      showToast(`Live X-Ray scanning ${clean} (/products.json, pixels, apps & global traffic)...`);
-      const res = await postApi("/api/intel-hub/scan-domain", { domain: clean });
-      if (res?.ok) {
-        showToast(`Live X-Ray complete: ${clean} (${res.shop?.totalProductsCount || res.shop?.productsScraped || 0} SKUs · ${fmtNum(res.shop?.monthlyVisits || 18500)}/mo views)`);
-        const inp = document.getElementById("v3SearchInput");
-        if (inp) inp.value = clean;
-        await boot();
-        if (v3Ui) v3Ui.openShopDeepDive(clean);
-      } else {
-        showToast("Live X-Ray requires local :4280 daemon / tunnel active.");
-      }
-    }
-
-    async function trigger24x7HarvestNow() {
-      showToast("Triggered live 24/7 crawl + format harvest batch (15 stores)...");
-      const res = await postApi("/api/intel-hub/run-24x7-tick", { batchSize: 15 });
-      if (res?.ok) {
-        showToast(res.queued ? "24/7 background crawler is scanning next 15 stores now" : "A 24/7 crawl tick is already actively running");
-        setTimeout(() => boot(), 6000);
-      } else {
-        showToast("Connect local :4280 daemon to trigger on-demand crawl");
-      }
-    }
-
-    // Mode Switching
-    const modeStudioBtn = document.getElementById("modeStudioBtn");
-    const modeIntelBtn = document.getElementById("modeIntelBtn");
-    function setWorkspaceMode(mode) {
-      const isStudio = mode === "studio";
-      modeStudioBtn.classList.toggle("active", isStudio);
-      modeIntelBtn.classList.toggle("active", !isStudio);
-      document.getElementById("studioWorkspace").hidden = !isStudio;
-      document.getElementById("intelWorkspace").hidden = isStudio;
-      document.getElementById("studioNav").hidden = !isStudio;
-      document.getElementById("intelNav").hidden = isStudio;
-      document.getElementById("mobileStudioNav").hidden = !isStudio;
-      document.getElementById("mobileIntelNav").hidden = isStudio;
-    }
-    modeStudioBtn.addEventListener("click", () => setWorkspaceMode("studio"));
-    modeIntelBtn.addEventListener("click", () => setWorkspaceMode("intel"));
-
-    // Studio Pane Switching
-    document.querySelectorAll("[data-pane]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-pane");
-        document.querySelectorAll("[data-pane]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-pane") === target));
-        ["review", "pipeline", "formats", "autopilot"].forEach((p) => {
-          document.getElementById(`pane-${p}`).hidden = p !== target;
-        });
-      });
-    });
-
-    // Intel Pane Switching
-    document.querySelectorAll("[data-intel-pane]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-intel-pane");
-        document.querySelectorAll("[data-intel-pane]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-intel-pane") === target));
-        ["explorer", "tv", "brandtracker", "usage"].forEach((p) => {
-          const sec = document.getElementById(`intel-${p}`);
-          if (sec) sec.hidden = p !== target;
-        });
-      });
-    });
-
-    // Review Subtabs
-    document.querySelectorAll("[data-rsub]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-rsub");
-        document.querySelectorAll("[data-rsub]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-rsub") === target));
-        ["statics", "storyboards", "videos", "cartridge"].forEach((s) => {
-          document.getElementById(`rsub-${s}`).hidden = s !== target;
-        });
-      });
-    });
-
-    // Video Raw vs Captioned Toggle
-    document.querySelectorAll("[data-ved]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const ed = btn.getAttribute("data-ved");
-        document.querySelectorAll("[data-ved]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-ved") === ed));
-        document.querySelectorAll("#finishedVideosGrid video").forEach((v) => {
-          v.src = ed === "cap" ? v.getAttribute("data-cap") : v.getAttribute("data-raw");
-        });
-      });
-    });
-
-    document.getElementById("quickCreateJumpBtn").addEventListener("click", () => {
-      setWorkspaceMode("studio");
-      document.querySelector('[data-pane="pipeline"]').click();
-    });
-
-    document.querySelectorAll("[data-hook-chip]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.getElementById("newAdHook").value = chip.getAttribute("data-hook-chip");
-      });
-    });
-
-    document.getElementById("newAdType").addEventListener("change", (e) => {
-      if (e.target.value === "video") {
-        document.getElementById("newAdRatio").value = "9:16";
-      } else if (document.getElementById("newAdRatio").value === "9:16") {
-        document.getElementById("newAdRatio").value = "4:5";
-      }
-    });
-
-    document.getElementById("formatSearchInput").addEventListener("input", (e) => renderFormats(e.target.value));
-    document.querySelectorAll("[data-fscope]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFormatScope = btn.getAttribute("data-fscope");
-        document.querySelectorAll("[data-fscope]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderFormats(document.getElementById("formatSearchInput").value);
-      });
-    });
-
-    v3Ui = initTrendTrackV3Ui({
-      getApiBase: () => API_BASE,
-      getIntelState: () => intelState,
-      refreshBoot: boot,
-      tryFetchJson,
-      postApi,
-      showToast,
-      jumpToCreateWithFormat
-    });
-
-    let searchDebounce = null;
-    document.getElementById("v3SearchInput").addEventListener("input", (e) => {
-      const val = e.target.value;
-      clearTimeout(searchDebounce);
-      searchDebounce = setTimeout(() => {
-        v3Ui.renderExplorer();
-        fetchGlobalBrandSuggestions(val);
-      }, 220);
-    });
-    document.getElementById("v3CategorySelect").addEventListener("change", () => v3Ui.renderExplorer());
-    document.getElementById("v3AppSelect").addEventListener("change", () => v3Ui.renderExplorer());
-    document.getElementById("v3TrafficSelect").addEventListener("change", () => v3Ui.renderExplorer());
-    document.getElementById("v3PriceSelect").addEventListener("change", () => v3Ui.renderExplorer());
-    document.getElementById("v3SortSelect").addEventListener("change", () => v3Ui.renderExplorer());
-
-    document.getElementById("v3SearchForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const raw = document.getElementById("v3SearchInput").value.trim();
-      if (!raw) return v3Ui.renderExplorer();
-      if (raw.includes(".") && !raw.includes(" ")) {
-        await runLiveDomainXray(raw);
-        return;
-      }
-      const suggestions = await fetchGlobalBrandSuggestions(raw);
-      if (suggestions.length > 0) {
-        await runLiveDomainXray(suggestions[0].domain);
-      } else {
-        v3Ui.renderExplorer();
-      }
-    });
-
-    document.getElementById("run24x7TickStudioBtn").addEventListener("click", trigger24x7HarvestNow);
-    document.getElementById("run24x7TickIntelBtn").addEventListener("click", trigger24x7HarvestNow);
-
-    document.getElementById("newStoreForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const brandName = document.getElementById("storeBrandName").value;
-      const priceUsd = document.getElementById("storePrice").value;
-      const productBrief = document.getElementById("storeBrief").value;
-      const res = await postApi("/api/v1-studio/create-store-cartridge", { brandName, priceUsd, productBrief });
-      if (res?.ok) {
-        showToast(`Created 5 Foundational Docs for ${brandName} (${res.slug})`);
-        e.target.reset();
-      } else {
-        showToast("Connect local :4280 daemon to write Foundational Docs cartridge");
-      }
-    });
-
-    document.getElementById("newAdForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const adType = document.getElementById("newAdType").value;
-      const ratio = document.getElementById("newAdRatio").value;
-      const formatId = document.getElementById("newAdFormat").value;
-      const sku = document.getElementById("newAdSku").value;
-      const customHook = document.getElementById("newAdHook").value;
-      const btn = document.getElementById("startAdSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Starting on Flow :4399...";
-
-      const res = await postApi("/api/v1-studio/create-ad", { adType, ratio, formatId, sku, customHook });
-      btn.disabled = false;
-      btn.textContent = "Start Generating on Flow :4399";
-
-      if (res?.ok) {
-        showToast(adType === "static"
-          ? `Generating Paid Static ${res.id} on Flow :4399 (~1–2 min)...`
-          : `Generating 4x 2K Keyframes + ElevenLabs VO for ${res.id} (~8–12 min)...`);
-        await boot();
-        document.querySelector('[data-pane="review"]').click();
-        if (adType === "static") {
-          document.getElementById("tabStaticsBtn").click();
-        } else {
-          document.getElementById("tabStoryboardsBtn").click();
-        }
-      } else {
-        showToast("Could not reach local :4280 / :4399 engine — check daemon status");
-      }
-    });
-
-    boot().then(() => connectSse());
-  </script>
+  <div class="toast" id="ttToast" role="status" aria-live="polite"></div>
+  <script type="module" src="./trendtrack-1to1.mjs"></script>
 </body>
 </html>
