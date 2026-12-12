@@ -197,11 +197,12 @@
       text-align: left;
     }
     .chip-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .chip-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
     .spy-link {
       display: inline-flex;
       align-items: center;
-      min-height: 28px;
-      padding: 2px 7px;
+      min-height: 36px;
+      padding: 4px 9px;
       border-radius: 5px;
       border: 1px solid var(--line);
       background: var(--subtle);
@@ -420,20 +421,20 @@
         </button>
       </nav>
 
-      <!-- 4 Tabs for Intel Hub ($0 TrendTrack) -->
+      <!-- 4 Tabs for Intel Hub ($0 Independent TrendTrack V3) -->
       <nav class="nav" id="intelNav" hidden>
-        <button class="nav-btn active" type="button" data-intel-pane="brands">
-          <span>Search Brands</span>
+        <button class="nav-btn active" type="button" data-intel-pane="explorer">
+          <span>Explorer</span>
           <span class="nav-count" id="brandsBadge">1,161</span>
         </button>
-        <button class="nav-btn" type="button" data-intel-pane="ads">
-          <span>Winning Ads &amp; Pages</span>
+        <button class="nav-btn" type="button" data-intel-pane="tv">
+          <span>TV &middot; Winning Ads</span>
         </button>
-        <button class="nav-btn" type="button" data-intel-pane="harvested">
-          <span>Harvested SOPs</span>
+        <button class="nav-btn" type="button" data-intel-pane="brandtracker">
+          <span>Brandtracker &amp; Folders</span>
         </button>
-        <button class="nav-btn" type="button" data-intel-pane="voc">
-          <span>Customer Words</span>
+        <button class="nav-btn" type="button" data-intel-pane="usage">
+          <span>API Usage &amp; Tools</span>
         </button>
       </nav>
 
@@ -470,10 +471,10 @@
         <button class="nav-btn" type="button" data-pane="autopilot">24/7 Learning</button>
       </div>
       <div class="mobile-nav" id="mobileIntelNav" aria-label="Mobile Intel Navigation" hidden>
-        <button class="nav-btn active" type="button" data-intel-pane="brands">Search Brands</button>
-        <button class="nav-btn" type="button" data-intel-pane="ads">Winning Ads</button>
-        <button class="nav-btn" type="button" data-intel-pane="harvested">Harvested SOPs</button>
-        <button class="nav-btn" type="button" data-intel-pane="voc">Customer Words</button>
+        <button class="nav-btn active" type="button" data-intel-pane="explorer">Explorer</button>
+        <button class="nav-btn" type="button" data-intel-pane="tv">TV Ads</button>
+        <button class="nav-btn" type="button" data-intel-pane="brandtracker">Brandtracker</button>
+        <button class="nav-btn" type="button" data-intel-pane="usage">API &amp; Tools</button>
       </div>
 
       <main class="content">
@@ -633,87 +634,113 @@
           </section>
         </div>
 
-        <!-- ================= INTEL HUB MODE ($0 TRENDTRACK — 4 PANES) ================= -->
+        <!-- ================= INTEL HUB MODE (1:1 INDEPENDENT TRENDTRACK V3 — 4 PANES) ================= -->
         <div id="intelWorkspace" hidden>
-          <!-- INTEL 1: UNIVERSAL BRAND SEARCH & 1,161+ TRACKED BRANDS -->
-          <section id="intel-brands">
+          <!-- INTEL 1: EXPLORER (SHOPS, PRODUCTS, ADS, ADVERTISERS, EMAILS, LANDING PAGES + BRANDBACK DEEP-DIVE) -->
+          <section id="intel-explorer">
             <div class="section-bar">
               <div>
-                <h1 class="section-title">Universal Brand Search, Monthly Views &amp; Live Store X-Ray</h1>
-                <p class="section-sub">Search across 1,161+ tracked DTC brands instantly OR type any brand name/domain on the web (e.g. Skims, Stanley, Anker, Brooklinen, Govee) to X-Ray live.</p>
+                <h1 class="section-title">Explorer &amp; Brandback Machine (100% Independent &middot; $0 TrendTrack API)</h1>
+                <p class="section-sub">Explore 1,161+ Shops, 26,561+ Products, Ads, Verified Advertisers, Emails, and 649+ Secret Sitemap Landing Pages — or X-Ray any live store on the web.</p>
               </div>
               <button class="btn" type="button" id="run24x7TickIntelBtn">Run 24/7 Crawl Tick Now</button>
             </div>
 
-            <!-- Unified Search + Category + Sort Bar -->
-            <div class="card" style="margin-bottom:16px;padding:14px;">
-              <form id="brandSearchForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <input class="input" id="brandSearchInput" style="flex:1;min-width:230px;" placeholder="Search any brand name or domain (e.g. Skims, Stanley, Ridge, Govee, HexClad)...">
-                <select class="input" id="brandCategorySelect" style="width:185px;max-width:100%;">
+            <!-- 6 TrendTrack V3 Explorer Entity Sub-Tabs -->
+            <div style="margin-bottom:12px;">
+              <div class="segmented" aria-label="Explorer Entities">
+                <button class="seg-btn active" type="button" data-exp-entity="shops">Shops <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">1,161</span></button>
+                <button class="seg-btn" type="button" data-exp-entity="products">Products <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">27K</span></button>
+                <button class="seg-btn" type="button" data-exp-entity="ads">Ads <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">80</span></button>
+                <button class="seg-btn" type="button" data-exp-entity="advertisers">Advertisers <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">77</span></button>
+                <button class="seg-btn" type="button" data-exp-entity="emails">Emails <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">30</span></button>
+                <button class="seg-btn" type="button" data-exp-entity="landing-pages">Landing Pages <span class="ent-cnt pill pill-neutral" style="margin-left:4px;">649</span></button>
+              </div>
+            </div>
+
+            <!-- Unified Search + Category + Price + Sort + Live X-Ray Bar -->
+            <div class="card" style="margin-bottom:12px;padding:14px;">
+              <form id="v3SearchForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <input class="input" id="v3SearchInput" style="flex:1;min-width:220px;" placeholder="Search any shop, SKU, hook, advertiser, LP, or type any domain to X-Ray live...">
+                <select class="input" id="v3CategorySelect" style="width:185px;max-width:100%;">
                   <option value="">All Categories (1,161+)</option>
-                  <option value="__PHEELOA__">Pheeloa Overlap niches</option>
+                  <option value="__PHEELOA__">Pheeloa Direct Overlap</option>
                   <option value="__LIVE_SHOPIFY__">Open Shopify Catalogs</option>
                 </select>
-                <select class="input" id="brandSortSelect" style="width:175px;max-width:100%;">
+                <select class="input" id="v3PriceSelect" style="width:145px;max-width:100%;" hidden>
+                  <option value="">All Prices</option>
+                  <option value="0-30">$0 &rarr; $30</option>
+                  <option value="30-100">$30 &rarr; $100</option>
+                  <option value="100-200">$100 &rarr; $200</option>
+                  <option value="200+">$200+</option>
+                </select>
+                <select class="input" id="v3SortSelect" style="width:175px;max-width:100%;">
                   <option value="winningScore">Sort: Winning Score</option>
-                  <option value="monthlyVisits">Sort: Monthly Views</option>
-                  <option value="estMonthlySales">Sort: Est. 30d Sales</option>
+                  <option value="monthlyVisits">Sort: Visits / Month</option>
+                  <option value="estMonthlySales">Sort: Est. Revenue</option>
                   <option value="productsCount">Sort: SKU Count</option>
                 </select>
-                <button class="btn btn-primary" type="submit" id="brandSearchBtn">Search / X-Ray Live</button>
+                <button class="btn btn-primary" type="submit" id="v3SearchBtn">Search / X-Ray Live</button>
               </form>
               <div id="globalBrandSuggestions" style="margin-top:10px;display:none;"></div>
-              <div id="brandSearchMeta" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+              <div id="v3ExplorerMeta" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
             </div>
 
-            <div class="card table-wrap">
-              <table class="clean-table" id="brandsTable">
-                <thead>
-                  <tr>
-                    <th>Brand / Domain</th>
-                    <th>Category</th>
-                    <th>Est. Monthly Views</th>
-                    <th>Est. 30d Sales</th>
-                    <th>Products &amp; AOV</th>
-                    <th>Stack, Pixels &amp; Live Ad Spy</th>
-                  </tr>
-                </thead>
-                <tbody id="brandsTbody"></tbody>
-              </table>
+            <!-- 6 TrendTrack V3 Smart Presets Row (Visible on Shops) -->
+            <div id="v3ShopsPresetsRow" style="margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="chip-btn active" type="button" data-exp-preset="all">All Shops</button>
+              <button class="chip-btn" type="button" data-exp-preset="weekly_gems">Weekly Gems</button>
+              <button class="chip-btn" type="button" data-exp-preset="top_scaling">Top Scaling</button>
+              <button class="chip-btn" type="button" data-exp-preset="market_leaders">Market Leaders &amp; DTC</button>
+              <button class="chip-btn" type="button" data-exp-preset="ad_peak">Shops&rsquo; Ad Peak</button>
+              <button class="chip-btn" type="button" data-exp-preset="traffic_peak">Shops&rsquo; Traffic Peak</button>
             </div>
+
+            <div id="v3ExplorerMount"></div>
           </section>
 
-          <!-- INTEL 2: WINNING ADS & SECRET PAGES -->
-          <section id="intel-ads" hidden>
+          <!-- INTEL 2: TRENDTRACK TV (9:16 WINNING ADS FEED + RIGHT INSPECTION DRAWER) -->
+          <section id="intel-tv" hidden>
             <div class="section-bar">
               <div>
-                <h1 class="section-title">Competitor Winning Ads &amp; Normalized Landing Pages</h1>
-                <p class="section-sub">Filtered strictly to 21+ day active survivors and 5+ duplicate ad-set breakouts across Meta, Google/YouTube, and TikTok.</p>
+                <h1 class="section-title">TV &middot; 9:16 Winning Ads Feed &amp; Format Stripper</h1>
+                <p class="section-sub">Flip through proven 21+ day DTC survivors (Up/Down keys supported), inspect EU-DSA $9 CPM ad spend &amp; copy, or strip any format into Pheeloa.</p>
+              </div>
+              <div class="segmented" aria-label="TV Feed Mode">
+                <button class="seg-btn active" type="button" data-tv-mode="for_you">For You</button>
+                <button class="seg-btn" type="button" data-tv-mode="trending">Trending (7d)</button>
+                <button class="seg-btn" type="button" data-tv-mode="following">Following</button>
               </div>
             </div>
-            <div class="grid-2" id="winningAdsGrid"></div>
+            <div id="v3TvMount"></div>
           </section>
 
-          <!-- INTEL 3: HARVESTED FORMAT SOPS -->
-          <section id="intel-harvested" hidden>
+          <!-- INTEL 3: UNLIMITED BRANDTRACKER, ACTIVITY FEED, SWIPE FOLDERS & CUSTOMER WORDS -->
+          <section id="intel-brandtracker" hidden>
             <div class="section-bar">
               <div>
-                <h1 class="section-title">Auto-Minted Multi-Brand Format SOPs (No-Trends Filtered)</h1>
-                <p class="section-sub">Pure structural skeletons stripped of competitor products — click “Use Format” to generate a Pheeloa ad from any SOP.</p>
+                <h1 class="section-title">Unlimited Brandtracker, Swipe Folders &amp; Customer Words</h1>
+                <p class="section-sub">Track unlimited competitor shops (zero 10-brand TrendTrack limit), monitor real-time catalog &amp; LP moves, save swipes to folders, and mine verbatim buyer quotes.</p>
+              </div>
+              <div class="segmented" aria-label="Brandtracker Views">
+                <button class="seg-btn active" type="button" data-bt-sub="tracked">Watchlist</button>
+                <button class="seg-btn" type="button" data-bt-sub="activity">Move Feed</button>
+                <button class="seg-btn" type="button" data-bt-sub="folders">Swipe Folders</button>
+                <button class="seg-btn" type="button" data-bt-sub="voc">Customer Words</button>
               </div>
             </div>
-            <div class="grid-2" id="harvestedSopsGrid"></div>
+            <div id="v3BrandtrackerMount"></div>
           </section>
 
-          <!-- INTEL 4: CUSTOMER WORDS & GAPS -->
-          <section id="intel-voc" hidden>
+          <!-- INTEL 4: API USAGE LEDGER, 10 EXTERNAL APIS, REST TESTER & ROAS CALCULATOR -->
+          <section id="intel-usage" hidden>
             <div class="section-bar">
               <div>
-                <h1 class="section-title">Verbatim Customer Words, Objections &amp; Competitor Gaps</h1>
-                <p class="section-sub">Real buyer language mined from public Reddit threads and 1–5 star product reviews (@eCom_Amin workflow).</p>
+                <h1 class="section-title">Independent External API Stack, Live Usage Ledger &amp; ROAS Tools</h1>
+                <p class="section-sub">Real-time SQLite request &amp; cost ledger across 10 external public/Vault APIs, self-hosted <code>/api/v1/intel/*</code> REST tester, and unit-profit ROAS calculator.</p>
               </div>
             </div>
-            <div class="grid-2" id="vocGrid"></div>
+            <div id="v3ApiUsageMount"></div>
           </section>
         </div>
       </main>
@@ -723,11 +750,14 @@
   <div class="toast" id="toastBox"></div>
 
   <script type="module">
+    import { initTrendTrackV3Ui } from "./intel-v3-ui.mjs";
+
     let API_BASE = "";
     let v1State = null;
     let intelState = null;
     let formatLibrary = null;
     let activePollTimer = null;
+    let v3Ui = null;
 
     function showToast(msg) {
       const el = document.getElementById("toastBox");
@@ -866,10 +896,13 @@
     }
 
     function populateCategoryFilter() {
-      const sel = document.getElementById("brandCategorySelect");
+      const sel = document.getElementById("v3CategorySelect");
+      if (!sel) return;
       const current = sel.value;
       const cats = intelState?.categories || [];
       const total = intelState?.totalTrackedBrands || (intelState?.shops || []).length || 1161;
+      const badge = document.getElementById("brandsBadge");
+      if (badge) badge.textContent = fmtNum(total);
       let html = `<option value="">All Categories (${fmtNum(total)})</option>
         <option value="__PHEELOA__">Pheeloa Direct Overlap</option>
         <option value="__LIVE_SHOPIFY__">Open Shopify Catalogs</option>`;
@@ -900,7 +933,12 @@
       renderPipeline();
       renderFormats(document.getElementById("formatSearchInput").value);
       renderAutopilot();
-      renderIntelHub(document.getElementById("brandSearchInput").value);
+      if (v3Ui) {
+        v3Ui.renderExplorer();
+        v3Ui.renderTv();
+        v3Ui.renderBrandtrackerAndFolders();
+        v3Ui.renderApiUsageAndTools();
+      }
     }
 
     function jumpToCreateWithFormat(formatId) {
@@ -1557,7 +1595,7 @@
                 <strong style="font-size:12.5px;">${esc(g.brandName)}</strong>
                 <span style="font-size:11.5px;color:var(--muted);margin-left:4px;">${esc(g.domain)}</span>
               </div>
-              <button class="btn btn-primary" style="min-height:30px;padding:3px 9px;font-size:11.5px;" type="button" data-suggest-xray="${esc(g.domain)}">${g.alreadyTracked ? "Refresh X-Ray" : "X-Ray Live"}</button>
+              <button class="btn btn-primary" style="padding:5px 10px;font-size:11.5px;" type="button" data-suggest-xray="${esc(g.domain)}">${g.alreadyTracked ? "Refresh X-Ray" : "X-Ray Live"}</button>
               <a class="spy-link" href="${esc(g.adSpyLinks?.metaAdLibraryUrl || buildClientSpyLinks(g.domain, g.brandName).metaAdLibraryUrl)}" target="_blank" rel="noopener">Meta Ads &nearr;</a>
             </div>
           `).join("")}
@@ -1585,9 +1623,10 @@
       const res = await postApi("/api/intel-hub/scan-domain", { domain: clean });
       if (res?.ok) {
         showToast(`Live X-Ray complete: ${clean} (${res.shop?.totalProductsCount || res.shop?.productsScraped || 0} SKUs · ${fmtNum(res.shop?.monthlyVisits || 18500)}/mo views)`);
-        document.getElementById("brandSearchInput").value = clean;
+        const inp = document.getElementById("v3SearchInput");
+        if (inp) inp.value = clean;
         await boot();
-        renderIntelHub(clean);
+        if (v3Ui) v3Ui.openShopDeepDive(clean);
       } else {
         showToast("Live X-Ray requires local :4280 daemon / tunnel active.");
       }
@@ -1637,8 +1676,9 @@
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-intel-pane");
         document.querySelectorAll("[data-intel-pane]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-intel-pane") === target));
-        ["brands", "ads", "harvested", "voc"].forEach((p) => {
-          document.getElementById(`intel-${p}`).hidden = p !== target;
+        ["explorer", "tv", "brandtracker", "usage"].forEach((p) => {
+          const sec = document.getElementById(`intel-${p}`);
+          if (sec) sec.hidden = p !== target;
         });
       });
     });
@@ -1693,24 +1733,33 @@
       });
     });
 
-    let searchDebounce = null;
-    document.getElementById("brandSearchInput").addEventListener("input", (e) => {
-      const val = e.target.value;
-      renderIntelHub(val);
-      clearTimeout(searchDebounce);
-      searchDebounce = setTimeout(() => fetchGlobalBrandSuggestions(val), 240);
-    });
-    document.getElementById("brandCategorySelect").addEventListener("change", () => {
-      renderIntelHub(document.getElementById("brandSearchInput").value);
-    });
-    document.getElementById("brandSortSelect").addEventListener("change", () => {
-      renderIntelHub(document.getElementById("brandSearchInput").value);
+    v3Ui = initTrendTrackV3Ui({
+      getApiBase: () => API_BASE,
+      getIntelState: () => intelState,
+      refreshBoot: boot,
+      tryFetchJson,
+      postApi,
+      showToast,
+      jumpToCreateWithFormat
     });
 
-    document.getElementById("brandSearchForm").addEventListener("submit", async (e) => {
+    let searchDebounce = null;
+    document.getElementById("v3SearchInput").addEventListener("input", (e) => {
+      const val = e.target.value;
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => {
+        v3Ui.renderExplorer();
+        fetchGlobalBrandSuggestions(val);
+      }, 220);
+    });
+    document.getElementById("v3CategorySelect").addEventListener("change", () => v3Ui.renderExplorer());
+    document.getElementById("v3PriceSelect").addEventListener("change", () => v3Ui.renderExplorer());
+    document.getElementById("v3SortSelect").addEventListener("change", () => v3Ui.renderExplorer());
+
+    document.getElementById("v3SearchForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const raw = document.getElementById("brandSearchInput").value.trim();
-      if (!raw) return renderIntelHub("");
+      const raw = document.getElementById("v3SearchInput").value.trim();
+      if (!raw) return v3Ui.renderExplorer();
       if (raw.includes(".") && !raw.includes(" ")) {
         await runLiveDomainXray(raw);
         return;
@@ -1719,7 +1768,7 @@
       if (suggestions.length > 0) {
         await runLiveDomainXray(suggestions[0].domain);
       } else {
-        renderIntelHub(raw);
+        v3Ui.renderExplorer();
       }
     });
 

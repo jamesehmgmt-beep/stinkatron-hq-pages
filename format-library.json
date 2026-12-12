@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:25:05.676Z",
+  "updatedAt": "2026-12-12T08:43:52.126Z",
   "summary": {
     "totalFormats": 80,
     "baselineCoreCount": 24,
@@ -831,9 +831,9 @@
         "noveltyDistance": 0.9149,
         "daysRunningObserved": 64,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-VID-02",
@@ -898,9 +898,9 @@
         "noveltyDistance": 0.88,
         "daysRunningObserved": 48,
         "adSetDuplicatesObserved": 19,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-VID-03",
@@ -965,9 +965,9 @@
         "noveltyDistance": 0.931,
         "daysRunningObserved": 75,
         "adSetDuplicatesObserved": 22,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-VID-04",
@@ -1032,9 +1032,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 39,
         "adSetDuplicatesObserved": 16,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-VID-05",
@@ -1097,9 +1097,9 @@
         "noveltyDistance": 0.9259,
         "daysRunningObserved": 58,
         "adSetDuplicatesObserved": 25,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-VID-06",
@@ -1163,9 +1163,9 @@
         "noveltyDistance": 0.9286,
         "daysRunningObserved": 82,
         "adSetDuplicatesObserved": 31,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-VID-07",
@@ -1224,9 +1224,9 @@
         "noveltyDistance": 0.7885,
         "daysRunningObserved": 53,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-STATIC-08",
@@ -1283,9 +1283,9 @@
         "noveltyDistance": 0.8043,
         "daysRunningObserved": 68,
         "adSetDuplicatesObserved": 15,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-STATIC-09",
@@ -1341,9 +1341,9 @@
         "noveltyDistance": 0.8182,
         "daysRunningObserved": 55,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-STATIC-10",
@@ -1398,9 +1398,9 @@
         "noveltyDistance": 0.898,
         "daysRunningObserved": 44,
         "adSetDuplicatesObserved": 13,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-STATIC-11",
@@ -1456,9 +1456,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 61,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-STATIC-12",
@@ -1516,9 +1516,9 @@
         "noveltyDistance": 0.8909,
         "daysRunningObserved": 70,
         "adSetDuplicatesObserved": 17,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-01",
@@ -1551,9 +1551,9 @@
         "noveltyDistance": 0.7708,
         "daysRunningObserved": 90,
         "adSetDuplicatesObserved": 25,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-02",
@@ -1586,9 +1586,9 @@
         "noveltyDistance": 0.7805,
         "daysRunningObserved": 75,
         "adSetDuplicatesObserved": 19,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-03",
@@ -1620,9 +1620,9 @@
         "noveltyDistance": 0.9048,
         "daysRunningObserved": 64,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-04",
@@ -1655,9 +1655,9 @@
         "noveltyDistance": 0.9091,
         "daysRunningObserved": 58,
         "adSetDuplicatesObserved": 22,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-05",
@@ -1690,9 +1690,9 @@
         "noveltyDistance": 0.8929,
         "daysRunningObserved": 110,
         "adSetDuplicatesObserved": 16,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-06",
@@ -1726,9 +1726,9 @@
         "noveltyDistance": 0.8298,
         "daysRunningObserved": 65,
         "adSetDuplicatesObserved": 12,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-07",
@@ -1760,9 +1760,9 @@
         "noveltyDistance": 0.9167,
         "daysRunningObserved": 72,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-08",
@@ -1796,9 +1796,9 @@
         "noveltyDistance": 0.8,
         "daysRunningObserved": 84,
         "adSetDuplicatesObserved": 27,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-09",
@@ -1832,9 +1832,9 @@
         "noveltyDistance": 0.8667,
         "daysRunningObserved": 95,
         "adSetDuplicatesObserved": 29,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-10",
@@ -1866,9 +1866,9 @@
         "noveltyDistance": 0.9167,
         "daysRunningObserved": 52,
         "adSetDuplicatesObserved": 13,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-11",
@@ -1899,9 +1899,9 @@
         "noveltyDistance": 0.8704,
         "daysRunningObserved": 67,
         "adSetDuplicatesObserved": 16,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-VID-12",
@@ -1933,9 +1933,9 @@
         "noveltyDistance": 0.9038,
         "daysRunningObserved": 49,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-STATIC-13",
@@ -1965,9 +1965,9 @@
         "noveltyDistance": 0.881,
         "daysRunningObserved": 77,
         "adSetDuplicatesObserved": 20,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-STATIC-14",
@@ -1997,9 +1997,9 @@
         "noveltyDistance": 0.7907,
         "daysRunningObserved": 62,
         "adSetDuplicatesObserved": 15,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-STATIC-15",
@@ -2029,9 +2029,9 @@
         "noveltyDistance": 0.9524,
         "daysRunningObserved": 81,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-STATIC-16",
@@ -2061,9 +2061,9 @@
         "noveltyDistance": 0.8824,
         "daysRunningObserved": 180,
         "adSetDuplicatesObserved": 30,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-STATIC-17",
@@ -2093,9 +2093,9 @@
         "noveltyDistance": 0.8936,
         "daysRunningObserved": 92,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "UNI-SOP-STATIC-18",
@@ -2125,9 +2125,9 @@
         "noveltyDistance": 0.9149,
         "daysRunningObserved": 69,
         "adSetDuplicatesObserved": 21,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-01",
@@ -2160,9 +2160,9 @@
         "noveltyDistance": 0.8095,
         "daysRunningObserved": 45,
         "adSetDuplicatesObserved": 12,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-02",
@@ -2194,9 +2194,9 @@
         "noveltyDistance": 0.8222,
         "daysRunningObserved": 42,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-03",
@@ -2229,9 +2229,9 @@
         "noveltyDistance": 0.8868,
         "daysRunningObserved": 40,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-04",
@@ -2264,9 +2264,9 @@
         "noveltyDistance": 0.8409,
         "daysRunningObserved": 38,
         "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-05",
@@ -2298,9 +2298,9 @@
         "noveltyDistance": 0.8846,
         "daysRunningObserved": 36,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-06",
@@ -2332,9 +2332,9 @@
         "noveltyDistance": 0.9038,
         "daysRunningObserved": 33,
         "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-07",
@@ -2366,9 +2366,9 @@
         "noveltyDistance": 0.88,
         "daysRunningObserved": 35,
         "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-08",
@@ -2401,9 +2401,9 @@
         "noveltyDistance": 0.8222,
         "daysRunningObserved": 34,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-09",
@@ -2435,9 +2435,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 39,
         "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-10",
@@ -2470,9 +2470,9 @@
         "noveltyDistance": 0.8571,
         "daysRunningObserved": 41,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-11",
@@ -2504,9 +2504,9 @@
         "noveltyDistance": 0.7556,
         "daysRunningObserved": 31,
         "adSetDuplicatesObserved": 6,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-12",
@@ -2538,9 +2538,9 @@
         "noveltyDistance": 0.8936,
         "daysRunningObserved": 32,
         "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-13",
@@ -2572,9 +2572,9 @@
         "noveltyDistance": 0.8723,
         "daysRunningObserved": 34,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-14",
@@ -2606,9 +2606,9 @@
         "noveltyDistance": 0.9107,
         "daysRunningObserved": 37,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-VID-15",
@@ -2640,9 +2640,9 @@
         "noveltyDistance": 0.8846,
         "daysRunningObserved": 30,
         "adSetDuplicatesObserved": 6,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-STATIC-16",
@@ -2672,9 +2672,9 @@
         "noveltyDistance": 0.8049,
         "daysRunningObserved": 45,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-STATIC-17",
@@ -2704,9 +2704,9 @@
         "noveltyDistance": 0.6585,
         "daysRunningObserved": 40,
         "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-STATIC-18",
@@ -2736,9 +2736,9 @@
         "noveltyDistance": 0.85,
         "daysRunningObserved": 44,
         "adSetDuplicatesObserved": 12,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-STATIC-19",
@@ -2768,9 +2768,9 @@
         "noveltyDistance": 0.8868,
         "daysRunningObserved": 39,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "PHL-SOP-STATIC-20",
@@ -2800,9 +2800,9 @@
         "noveltyDistance": 0.898,
         "daysRunningObserved": 35,
         "adSetDuplicatesObserved": 8,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-PHL-01",
@@ -2837,9 +2837,9 @@
         "noveltyDistance": 0.9038,
         "daysRunningObserved": 29,
         "adSetDuplicatesObserved": 7,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-PHL-03",
@@ -2871,9 +2871,9 @@
         "noveltyDistance": 0.7736,
         "daysRunningObserved": 31,
         "adSetDuplicatesObserved": 9,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-PHL-09",
@@ -2905,9 +2905,9 @@
         "noveltyDistance": 0.55,
         "daysRunningObserved": 37,
         "adSetDuplicatesObserved": 15,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-UNI-12",
@@ -2939,9 +2939,9 @@
         "noveltyDistance": 0.4667,
         "daysRunningObserved": 40,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-PHL-21",
@@ -2973,9 +2973,9 @@
         "noveltyDistance": 0.4706,
         "daysRunningObserved": 49,
         "adSetDuplicatesObserved": 13,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     },
     {
       "id": "FMT-HARV-UNI-22",
@@ -3010,9 +3010,9 @@
         "noveltyDistance": 0.4737,
         "daysRunningObserved": 50,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T08:25:05.676Z"
+        "auditedAt": "2026-12-12T08:43:52.126Z"
       },
-      "harvestedAt": "2026-12-12T08:25:05.676Z"
+      "harvestedAt": "2026-12-12T08:43:52.126Z"
     }
   ]
 }
