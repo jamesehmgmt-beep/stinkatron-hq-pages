@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-12T06:01:09.351Z",
+  "updatedAt": "2026-12-12T08:04:03.456Z",
   "summary": {
-    "totalFormats": 36,
+    "totalFormats": 80,
     "baselineCoreCount": 24,
-    "harvestedBreakoutCount": 12,
-    "universalWholeEmpireCount": 24,
-    "pheeloaProductSpecificCount": 10,
+    "harvestedBreakoutCount": 56,
+    "universalWholeEmpireCount": 44,
+    "pheeloaProductSpecificCount": 34,
     "brickProductSpecificCount": 2
   },
   "formats": [
     {
       "id": "FMT-VID-SINGLE-TAKE-321",
-      "title": "\"3, 2, 1\" Continuous Single-Take Room & Box Reveal (Zero Cuts)",
+      "title": "\"3, 2, 1\" Continuous Single-Take Cloth-Pull Product Reveal (Zero Cuts)",
       "mediaType": "video",
       "structureMode": "Single-Take Continuous Video (0 Hard Slices)",
       "hasSlices": false,
@@ -20,11 +20,11 @@
       "previewVideoUrl": null,
       "previewImageUrl": null,
       "scrollStopMechanism": "Three people stand around a covered table counting down '3, 2, 1' with high physical tension before whipping the cloth off in one unbroken shot—zero jump cuts so the viewer trusts 100% of what appears.",
-      "persuasionEngine": "Social group energy + single-shot authenticity (no cut means 'no editing trick') transitioning from wide group excitement into a smooth handheld push-in onto crisp 4K collector packaging and 30 builds.",
+      "persuasionEngine": "Social group energy + single-shot authenticity (no jump cut means zero editing trickery) pushing smoothly into macro product & hero mechanism proof.",
       "audioMechanism": "Live room voice countdown ('3... 2... 1... WHOA!') + cloth snap + natural group reaction.",
       "captionsTimeline": [
-        "0.0s–3.0s: Wait for the reveal... (or native countdown text)",
-        "3.0s–9.5s: Finally made a 30-day brick calendar for [Audience]"
+        "0.0s–2.8s: Wait for the 3, 2, 1 reveal...",
+        "2.8s–9.5s: Finally built [Product] with real [Core Mechanism]"
       ],
       "frameByFrameBeats": [
         "0.0s–2.4s (Beat 1): Wide tripod/handheld framing of 3 friends gripping cloth corners over themed room table.",
@@ -44,7 +44,7 @@
     },
     {
       "id": "FMT-VID-FOIL-SLICE-ASMR",
-      "title": "Overhead Foil-Bag Box-Cutter Slice → 5-Step Speed Build ASMR",
+      "title": "Overhead Mailer/Box-Cutter Slice → Tactile Unbox & 60s Activation ASMR",
       "mediaType": "video",
       "structureMode": "Multi-Cut Tactile ASMR (6–12 Fast Cuts)",
       "hasSlices": true,
@@ -53,12 +53,12 @@
       "previewVideoUrl": "/api/command-os/media?source=remake&rel=final%2FMuslimeem-DRfPqL0kaiG-1to1-SmartRemake-Clean.mp4",
       "previewImageUrl": null,
       "scrollStopMechanism": "Overhead POV blade slicing open a metallic/matte mailer bag in the first 0.5s—pure tactile ASMR sound + immediate motion.",
-      "persuasionEngine": "Satisfying sensory unboxing -> proof of 30 substantial compartments -> step-by-step loose-brick click satisfaction proving genuine clutch quality.",
+      "persuasionEngine": "Satisfying close-mic unboxing -> knolled hardware tray -> immediate physical activation proving build quality without talking-head fluff.",
       "audioMechanism": "Pure -16 LUFS close-mic foley (blade zip, cardboard slide, polybag crinkle, ABS brick clicks) — zero synthetic click track.",
       "captionsTimeline": [
-        "0.0s–2.8s: Unboxing the 30-day [Brand] collector calendar",
-        "2.8s–7.5s: Every door has real loose bricks + build guide",
-        "7.5s–11.2s: All 30 days combine on Day 31"
+        "0.0s–2.5s: Unboxing the [Brand] starter kit",
+        "2.5s–7.2s: Precision hardware + 60-second setup out of the box",
+        "7.2s–11.2s: Live working activation in real room light"
       ],
       "frameByFrameBeats": [
         "0.0s–1.4s: Overhead blade slice & pull box from mailer.",
@@ -79,7 +79,7 @@
     },
     {
       "id": "FMT-STATIC-US-VS-THEM",
-      "title": "\"Our 30-Day Collector Box vs. Generic $70 Gift\" Split Comparison",
+      "title": "\"Our Engineered Upgrade vs. Generic Cheap Alternative\" 50/50 Split Static",
       "mediaType": "image",
       "structureMode": "Static Split-Comparison Chart (No Video Slices)",
       "hasSlices": false,
@@ -87,12 +87,12 @@
       "durationSec": 0,
       "previewVideoUrl": null,
       "previewImageUrl": null,
-      "scrollStopMechanism": "Clean green-check vs. grey-X split screen contrasting a boring 1-minute gift against 30 days of family/collector building.",
+      "scrollStopMechanism": "High-contrast green-check vs grey-X split screen contrasting a cheap cluttering alternative against your core physical mechanism.",
       "persuasionEngine": " anchors $89 against forgettable gifts people already buy, neutralizing price objection for cold Meta traffic.",
       "audioMechanism": "Silent static feed / story placement.",
       "captionsTimeline": [
-        "Left Side (Vibrant): [Brand] 30-Door Collector Edition (✓ 30 Daily Builds, ✓ Day-31 Master Model, ✓ Display Keepsake)",
-        "Right Side (Muted): Ordinary Gift (✕ Opened in 10 seconds, ✕ Generic & forgotten, ✕ Zero niche pride)"
+        "Left Side (Vibrant): [Brand] Flagship (✓ Real Mechanism Proof, ✓ 60-Second Setup, ✓ 90-Day Guarantee)",
+        "Right Side (Muted): Cheap Generic Option (✕ Bulky & Scratches Easily, ✕ Zero Wow Factor, ✕ Replaced in Months)"
       ],
       "frameByFrameBeats": [
         "50/50 vertical or top/bottom visual split with 3 scannable checkmarks vs. 3 pain Xs."
@@ -108,7 +108,7 @@
     },
     {
       "id": "FMT-STATIC-FOUNDER-NOTE",
-      "title": "iPhone Notes / Founder Confession Letter Static Ad",
+      "title": "Native iPhone Notes App Founder Confession Static Ad",
       "mediaType": "image",
       "structureMode": "Static Native UI Screenshot / Letter (No Video Slices)",
       "hasSlices": false,
@@ -117,12 +117,12 @@
       "previewVideoUrl": null,
       "previewImageUrl": null,
       "scrollStopMechanism": "Looks like a native personal iPhone Note in the middle of polished ads, triggering immediate reading reflex.",
-      "persuasionEngine": "Authentic 'why we built this because big brick brands ignored our community' story + small product inset photo at bottom right.",
+      "persuasionEngine": "Authentic plain-text note explaining why cheap existing options frustrated buyers and how your hardware solved it, with a real product photo inset.",
       "audioMechanism": "Silent static feed.",
       "captionsTimeline": [
-        "Title: Why big brick brands ignored [Niche] fans for 40 years...",
-        "Body: 4 short punchy lines on building all 30 real icons + Day-31 combiner",
-        "Corner Photo: Real box + top 3 builds on desk"
+        "Title: Why we spent 14 months re-engineering [Product Category]...",
+        "Body: 4 short lines on the exact flaw in cheap alternatives + your physical fix",
+        "Corner Inset: Real unedited 24mm iPhone product photo"
       ],
       "frameByFrameBeats": [
         "Native Notes header -> highlighted yellow phrase -> 4-bullet confession -> real product corner inset."
@@ -831,9 +831,9 @@
         "noveltyDistance": 0.9149,
         "daysRunningObserved": 64,
         "adSetDuplicatesObserved": 14,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-VID-02",
@@ -898,9 +898,9 @@
         "noveltyDistance": 0.88,
         "daysRunningObserved": 48,
         "adSetDuplicatesObserved": 19,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-VID-03",
@@ -962,12 +962,12 @@
         "rule3CrossBrandSwapability": true,
         "rule4Survivor21dAnd5AdSets": true,
         "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.9434,
+        "noveltyDistance": 0.931,
         "daysRunningObserved": 75,
         "adSetDuplicatesObserved": 22,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-VID-04",
@@ -1032,9 +1032,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 39,
         "adSetDuplicatesObserved": 16,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-VID-05",
@@ -1097,9 +1097,9 @@
         "noveltyDistance": 0.9259,
         "daysRunningObserved": 58,
         "adSetDuplicatesObserved": 25,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-VID-06",
@@ -1163,9 +1163,9 @@
         "noveltyDistance": 0.9286,
         "daysRunningObserved": 82,
         "adSetDuplicatesObserved": 31,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-VID-07",
@@ -1224,9 +1224,9 @@
         "noveltyDistance": 0.7885,
         "daysRunningObserved": 53,
         "adSetDuplicatesObserved": 18,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-STATIC-08",
@@ -1280,12 +1280,12 @@
         "rule3CrossBrandSwapability": true,
         "rule4Survivor21dAnd5AdSets": true,
         "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.8696,
+        "noveltyDistance": 0.8043,
         "daysRunningObserved": 68,
         "adSetDuplicatesObserved": 15,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-STATIC-09",
@@ -1341,9 +1341,9 @@
         "noveltyDistance": 0.8182,
         "daysRunningObserved": 55,
         "adSetDuplicatesObserved": 11,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-STATIC-10",
@@ -1398,9 +1398,9 @@
         "noveltyDistance": 0.898,
         "daysRunningObserved": 44,
         "adSetDuplicatesObserved": 13,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-STATIC-11",
@@ -1456,9 +1456,9 @@
         "noveltyDistance": 0.875,
         "daysRunningObserved": 61,
         "adSetDuplicatesObserved": 10,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     },
     {
       "id": "FMT-HARV-STATIC-12",
@@ -1513,12 +1513,1506 @@
         "rule3CrossBrandSwapability": true,
         "rule4Survivor21dAnd5AdSets": true,
         "rule5NoveltyAgainstLibrary": true,
-        "noveltyDistance": 0.8936,
+        "noveltyDistance": 0.8909,
         "daysRunningObserved": 70,
         "adSetDuplicatesObserved": 17,
-        "auditedAt": "2026-12-12T06:01:09.351Z"
+        "auditedAt": "2026-12-12T08:04:03.456Z"
       },
-      "harvestedAt": "2026-12-12T06:01:09.351Z"
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-01",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "0–3s Visual Paradox Thumbstopper → Instant Mechanism Answer (4 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "Impossible-Looking Visual Hook -> Hand Proof -> Mechanism Inside -> Offer",
+      "sourceBrand": "Universal DR Core",
+      "sourceDomain": "meta-ads-benchmark",
+      "daysRunningObserved": 90,
+      "adSetDuplicatesObserved": 25,
+      "momentumScore": 96.2,
+      "durationSec": 13,
+      "scrollStopMechanism": "Frame 1 starts mid-action on a physical visual that looks impossible at first glance, forcing a 3-second pause before showing the hidden engineering.",
+      "whyEachCutExists": [
+        "0–3s: Arrest scroll with pure visual anomaly (mute-proof).",
+        "3–6.5s: Show close-up human hands revealing the real physical part inside.",
+        "6.5–10s: Live working demonstration in a real room.",
+        "10–13s: Bundle value + risk-reversal CTA."
+      ],
+      "pheeloaAdaptation": "Open on thin white card slicing through 22mm empty air above 90° nose-down sneaker heel -> drop 3 N52 discs into 30mm inner cup -> release into mid-air hover.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7708,
+        "daysRunningObserved": 90,
+        "adSetDuplicatesObserved": 25,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-02",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "“I Threw Out My Old [X] For This” Clutter-to-Clean Swap (4 Cuts · 14s)",
+      "mediaType": "video",
+      "structureMode": "Toss Old Ugly Solution -> 60s Install -> Clean Upgrade -> Night/Final Payoff",
+      "sourceBrand": "Universal DR Core",
+      "sourceDomain": "tiktok-creative-benchmark",
+      "daysRunningObserved": 75,
+      "adSetDuplicatesObserved": 19,
+      "momentumScore": 94.8,
+      "durationSec": 14,
+      "scrollStopMechanism": "Opens with hands physically pushing aside or tossing the bulky, ugly product buyers currently tolerate.",
+      "whyEachCutExists": [
+        "0–3s: Instant relatability for anyone frustrated with cheap plastic clutter.",
+        "3–7s: Fast 60-second setup of the sleek replacement.",
+        "7–11s: Hero product working effortlessly.",
+        "11–14s: Before vs After room payoff."
+      ],
+      "pheeloaAdaptation": "Push cracked plastic drop-front shoe boxes off desk -> click 60s flush cleat onto flat wall -> lock Matte Black bar + 90° floating sneaker -> kill lights for RGBIC glow.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7805,
+        "daysRunningObserved": 75,
+        "adSetDuplicatesObserved": 19,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-03",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Partner / Mom Unscripted Hallway Walk-In Reaction (3 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "5-Second Setup -> Unsuspecting Family Member Walks In -> Genuine Double-Take",
+      "sourceBrand": "Universal Gifting Core",
+      "sourceDomain": "gifting-ugc-benchmark",
+      "daysRunningObserved": 64,
+      "adSetDuplicatesObserved": 14,
+      "momentumScore": 93.4,
+      "durationSec": 13,
+      "scrollStopMechanism": "Human curiosity compels viewers to stay and see how a mom, wife, or husband reacts to seeing the product working for the first time.",
+      "whyEachCutExists": [
+        "0–3.5s: Whispered setup ('Put this up before my mom walked in...').",
+        "3.5–9s: Real double-take & hand-check reaction.",
+        "9–13s: Close-up beauty shot + gifting bundle CTA."
+      ],
+      "pheeloaAdaptation": "Slide wedding + grandkid 4x6 photos back-to-back into clear magnetic block -> float under warm 3000K bar -> Mom walks in and reaches above the 22mm empty air gap.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9048,
+        "daysRunningObserved": 64,
+        "adSetDuplicatesObserved": 14,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-04",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "TikTok Shop Native “Orange Cart” 12-Second Impulse Demo (4 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "Zero-Fluff Demo -> Price-Value Anchor -> Compliant Orange-Cart Pointer",
+      "sourceBrand": "TikTok Shop Scale SOP",
+      "sourceDomain": "tiktokshop.com",
+      "daysRunningObserved": 58,
+      "adSetDuplicatesObserved": 22,
+      "momentumScore": 94.1,
+      "durationSec": 12,
+      "scrollStopMechanism": "Zero intro wasted—starts at peak tactile satisfaction in 0.3s, stacks 2 fast capability proofs, and points strictly to the in-app orange cart (zero external URLs).",
+      "whyEachCutExists": [
+        "0–2.8s: Immediate tactile snap/float hook.",
+        "2.8–6.0s: Capability #1 + Capability #2.",
+        "6.0–9.2s: Multi-use or bundle reveal.",
+        "9.2–12.0s: 'Tap the orange cart below before the bundle deal ends' (100% TikTok Shop compliant)."
+      ],
+      "pheeloaAdaptation": "22mm card swipe -> 2-second swap from sneaker to watch -> lights-off RGBIC spin -> 'Tap the orange cart below'.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9091,
+        "daysRunningObserved": 58,
+        "adSetDuplicatesObserved": 22,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-05",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Amazon Sponsored Brands Video (SBV) Silent-Autoplay Spec Demo (4 Cuts · 15s)",
+      "mediaType": "video",
+      "structureMode": "100% Mute-Legible Search-Intent Demo (Zero URLs · Zero #1 Claims)",
+      "sourceBrand": "Amazon SBV Scale SOP",
+      "sourceDomain": "amazon.com",
+      "daysRunningObserved": 110,
+      "adSetDuplicatesObserved": 16,
+      "momentumScore": 93.9,
+      "durationSec": 15,
+      "scrollStopMechanism": "High-contrast product demonstration filling >70% of the mobile search row with crisp 5-word burned spec captions for muted Amazon shoppers.",
+      "whyEachCutExists": [
+        "0–3.5s: Product working immediately in frame (no logo intro).",
+        "3.5–7.5s: What's in the box & installation ease.",
+        "7.5–11.5s: Dimension & weight capacity proof.",
+        "11.5–15.0s: Clean product lockup (compliant: zero external .com links or unverified superlatives)."
+      ],
+      "pheeloaAdaptation": "90° outward bar floating sneaker in sunlit room -> EVA box contents (bar, cleat, 30mm cup, 6 N52 discs) -> 45g–779g 1–4 disc chart -> clean Matte Black & Matte White pair.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8929,
+        "daysRunningObserved": 110,
+        "adSetDuplicatesObserved": 16,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-06",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "YouTube Shorts & Google Demand Gen Search-Answer Breakdown (5 Cuts · 18s)",
+      "mediaType": "video",
+      "structureMode": "Direct Buyer Question Hook -> Engineering Proof -> Side-by-Side Comparison -> CTA",
+      "sourceBrand": "Google Demand Gen SOP",
+      "sourceDomain": "youtube.com",
+      "daysRunningObserved": 65,
+      "adSetDuplicatesObserved": 12,
+      "momentumScore": 91.8,
+      "durationSec": 18,
+      "scrollStopMechanism": "Answers the #1 high-intent Google/YouTube search query in sentence one ('Do magnetic floating displays actually hold heavy items safely?').",
+      "whyEachCutExists": [
+        "0–3.5s: Direct spoken & captioned buyer question + immediate live answer.",
+        "3.5–7.5s: Internal mechanism & safety spec proof.",
+        "7.5–12.0s: Stress test / power-off fail-safe proof.",
+        "12.0–15.5s: Multi-item compatibility.",
+        "15.5–18.0s: Bundle offer & guarantee."
+      ],
+      "pheeloaAdaptation": "Test Size-14 high-top with 4 N52 discs -> show 22mm air gap -> unplug power cord to prove N52 permanent magnet catches item safely -> 4-bar wall bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8298,
+        "daysRunningObserved": 65,
+        "adSetDuplicatesObserved": 12,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-07",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "“What happens if...” Worst-Case Buyer Fear Stress Test (3 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "Name #1 Fear -> Trigger Worst-Case Live -> Show Built-In Fail-Safe",
+      "sourceBrand": "Universal Objection Crusher",
+      "sourceDomain": "dtc-objection-bench",
+      "daysRunningObserved": 72,
+      "adSetDuplicatesObserved": 18,
+      "momentumScore": 95,
+      "durationSec": 12,
+      "scrollStopMechanism": "Viewers cannot scroll past someone intentionally pulling the power plug or bumping an expensive item mid-test.",
+      "whyEachCutExists": [
+        "0–3s: 'What happens if the power goes out at 3 AM?' while hand grips the power plug.",
+        "3–8s: Uncut pull of the plug showing the built-in fail-safe catching the item with zero drop.",
+        "8–12s: Re-float in 2 seconds + 90-day risk-free CTA."
+      ],
+      "pheeloaAdaptation": "Hand unplugs Pheeloa rear cord while sneaker floats -> permanent N52 core inside bar pulls heel straight UP cleanly against the soft lens pad (zero fall to desk!).",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9167,
+        "daysRunningObserved": 72,
+        "adSetDuplicatesObserved": 18,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-08",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "1-Product 4-Personas Broad-Targeting Self-Selector (5 Cuts · 14s)",
+      "mediaType": "video",
+      "structureMode": "2.5s Per Buyer Tribe Rapid Montage -> Universal Offer Closer",
+      "sourceBrand": "Universal Broad Scale SOP",
+      "sourceDomain": "meta-advantage-plus",
+      "daysRunningObserved": 84,
+      "adSetDuplicatesObserved": 27,
+      "momentumScore": 95.4,
+      "durationSec": 14,
+      "scrollStopMechanism": "Cycles through 4 completely different high-spending buyer identities in 10 seconds so Meta Advantage+ finds cheap conversions across multiple audiences.",
+      "whyEachCutExists": [
+        "0–3s: Tribe 1 hero use-case.",
+        "3–5.5s: Tribe 2 use-case.",
+        "5.5–8s: Tribe 3 gifting use-case.",
+        "8–10.5s: Tribe 4 collector/desk use-case.",
+        "10.5–14s: Modular add-on system + bundle CTA."
+      ],
+      "pheeloaAdaptation": "Cut 1 Sneakerhead grail -> Cut 2 Watch collector steel diver -> Cut 3 Mom double-sided family photo block -> Cut 4 Plushie/vinyl figure collector.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8,
+        "daysRunningObserved": 84,
+        "adSetDuplicatesObserved": 27,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-09",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Zero-Voice Pure Foley Macro Hardware ASMR (5 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "100% No Voiceover · Close-Mic Clicks, Slides & Activation (-16 LUFS)",
+      "sourceBrand": "Universal Global Localization SOP",
+      "sourceDomain": "global-asmr-bench",
+      "daysRunningObserved": 95,
+      "adSetDuplicatesObserved": 29,
+      "momentumScore": 95.9,
+      "durationSec": 13,
+      "scrollStopMechanism": "Crisp metallic clicks, magnetic snaps, and tactile sliding sounds hook global audiences across every language with zero translation cost.",
+      "whyEachCutExists": [
+        "0–2.5s: Sharp box lid lift + precision EVA foam reveal.",
+        "2.5–5.0s: Metallic click of mounting hardware.",
+        "5.0–7.8s: Crisp magnetic disc clink.",
+        "7.8–10.5s: Finger nudge into frictionless motion.",
+        "10.5–13.0s: Ambient room glow + minimal price/offer pill."
+      ],
+      "pheeloaAdaptation": "Open Pheeloa box -> slide 260mm Matte Black bar onto wall cleat -> clink 3 silver N52 discs into 30mm cup -> finger-nudge sneaker into smooth 360° mid-air spin.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8667,
+        "daysRunningObserved": 95,
+        "adSetDuplicatesObserved": 29,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-10",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "“Stop Buying [Cheap Fix] Until You See This Math” Cost-Comparison (3 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "Stack of Cheap Purchases Added Up vs 1 Permanent Flagship Upgrade",
+      "sourceBrand": "Universal AOV Anchoring SOP",
+      "sourceDomain": "dtc-value-math",
+      "daysRunningObserved": 52,
+      "adSetDuplicatesObserved": 13,
+      "momentumScore": 91.2,
+      "durationSec": 13,
+      "scrollStopMechanism": "Calls out the hidden money buyers already wasted on flimsy $25–$40 alternatives that still look cheap.",
+      "whyEachCutExists": [
+        "0–3.5s: Show total spent on multiple cheap plastic units.",
+        "3.5–9.0s: Contrast with one architectural-grade unit that transforms the whole wall.",
+        "9.0–13.0s: Multi-pack 20–30% savings tier."
+      ],
+      "pheeloaAdaptation": "4 scuffed plastic crates + cheap LED strip ($95+ cluttering floor) vs Pheeloa 2-Bar Bundle ($151.30 · architectural floating gallery with built-in 3000K + RGBIC).",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9167,
+        "daysRunningObserved": 52,
+        "adSetDuplicatesObserved": 13,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-11",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Daylight Work-Desk → Midnight Mood-Light Match-Cut (2 Cuts · 10s)",
+      "mediaType": "video",
+      "structureMode": "Locked Tripod Exact-Frame Snap Transition From Sunlit Room to Dark Glow",
+      "sourceBrand": "Universal Aesthetic Viral SOP",
+      "sourceDomain": "ig-reels-decor-bench",
+      "daysRunningObserved": 67,
+      "adSetDuplicatesObserved": 16,
+      "momentumScore": 93.6,
+      "durationSec": 10,
+      "scrollStopMechanism": "Locked camera frame snaps cleanly on a finger-snap or light-switch click from clean daytime minimalism to dramatic nighttime ambiance.",
+      "whyEachCutExists": [
+        "0–4.8s: Sunlit sheer-curtain architectural clarity proving zero messy wires or brackets.",
+        "4.8–10.0s: Instant lights-off match-cut proving nighttime room atmosphere (high save/share rate)."
+      ],
+      "pheeloaAdaptation": "M1 sunlit walnut desk & peach mat 90° floating sneaker -> finger snap match-cut to M4 lights-off cyan-amber RGBIC under-bar wash.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8704,
+        "daysRunningObserved": 67,
+        "adSetDuplicatesObserved": 16,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-VID-12",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Renter-Friendly 60-Second Setup & Clean Removal Proof (3 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "Apartment Wall Objection Hook -> 60s Mount -> Full Load Hold",
+      "sourceBrand": "Universal Home/Decor SOP",
+      "sourceDomain": "home-dtc-bench",
+      "daysRunningObserved": 49,
+      "adSetDuplicatesObserved": 11,
+      "momentumScore": 90.4,
+      "durationSec": 12,
+      "scrollStopMechanism": "Directly unlocks the 40%+ of online buyers who rent apartments and skip wall products out of fear of complex drilling or ugly brackets.",
+      "whyEachCutExists": [
+        "0–3.5s: 'I rent my apartment so I hate bulky wall shelves with ugly brackets...'",
+        "3.5–8.0s: Show slim 104×50mm flush cleat mounting flat in 60 seconds.",
+        "8.0–12.0s: Bar slides flush over cleat hiding 100% of hardware."
+      ],
+      "pheeloaAdaptation": "Press slim 6061-T6 cleat onto drywall -> slide 260mm Pheeloa bar 90° straight outward hiding the cleat 100% -> hang floating sneaker.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9038,
+        "daysRunningObserved": 49,
+        "adSetDuplicatesObserved": 11,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-STATIC-13",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "“3 Reasons Why [Audience] Are Ditching [Old Way]” Numbered Checklist Static",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Hero Photo + 3 Bold Numbered Value Pills",
+      "sourceBrand": "Universal Paid Static Core",
+      "sourceDomain": "meta-static-bench",
+      "daysRunningObserved": 77,
+      "adSetDuplicatesObserved": 20,
+      "momentumScore": 93.5,
+      "durationSec": 0,
+      "scrollStopMechanism": "Numbered 1-2-3 visual hierarchy over a crisp real-room product shot gives cold scrollers the entire value prop in 1.2 seconds.",
+      "whyEachCutExists": [
+        "1-glance cold-traffic comprehension on Meta 4:5 Feed & Google Demand Gen."
+      ],
+      "pheeloaAdaptation": "M1 floating sneaker photo + 3 pills: '1. 22mm Pure Empty Air Gap · 2. Hidden 1–4 N52 Inner Cup · 3. Warm 3000K + Night RGBIC'.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.881,
+        "daysRunningObserved": 77,
+        "adSetDuplicatesObserved": 20,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-STATIC-14",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Real Reddit / Buyer Skeptic Question + Photo Answer Card Static",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Top Question Bubble + Full-Bleed Visual Proof Photo",
+      "sourceBrand": "Universal VOC Static Core",
+      "sourceDomain": "reddit-voc-bench",
+      "daysRunningObserved": 62,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 92.6,
+      "durationSec": 0,
+      "scrollStopMechanism": "Uses a real buyer doubt verbatim at the top ('\"Wait—where does the magnet go so you don't ruin the item?\"') answered immediately by the photo underneath.",
+      "whyEachCutExists": [
+        "Converts skeptical high-intent traffic that bounced from video ads without clicking."
+      ],
+      "pheeloaAdaptation": "Top question: 'Does it need glue or clips on the outside?' -> Photo inset of 30mm silver cup slipping loosely inside heel collar + 22mm floating proof.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7907,
+        "daysRunningObserved": 62,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-STATIC-15",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "4-Grid “1 System, 4 Uses” Modular Versatility Static (1:1 & 4:5)",
+      "mediaType": "image",
+      "structureMode": "Static 2×2 Quadrant Grid Showing 4 Distinct Items on the Same Hardware",
+      "sourceBrand": "Universal Multi-SKU Static Core",
+      "sourceDomain": "pmax-static-bench",
+      "daysRunningObserved": 81,
+      "adSetDuplicatesObserved": 18,
+      "momentumScore": 94,
+      "durationSec": 0,
+      "scrollStopMechanism": "2×2 grid instantly quadruples perceived utility and justifies flagship pricing in a single square or 4:5 frame.",
+      "whyEachCutExists": [
+        "Drives high CTR across broad audiences on Meta, Pinterest, TikTok Shop, and Google PMax."
+      ],
+      "pheeloaAdaptation": "2×2 grid on identical M0 wall bar: Top-Left Sneaker (3 discs) · Top-Right 4×6 Family Photo (2 discs) · Bottom-Left Watch (2 discs) · Bottom-Right Plushie (1 disc).",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9524,
+        "daysRunningObserved": 81,
+        "adSetDuplicatesObserved": 18,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-STATIC-16",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Amazon Compliant Pure #FFFFFF RGB(255,255,255) 86%-Fill Main Hero Static",
+      "mediaType": "image",
+      "structureMode": "Static 2000×2000 Mathematical Pure-White Main Listing Image (Zero Text/Badges)",
+      "sourceBrand": "Amazon Main Image Standard",
+      "sourceDomain": "amazon.com",
+      "daysRunningObserved": 180,
+      "adSetDuplicatesObserved": 30,
+      "momentumScore": 96.5,
+      "durationSec": 0,
+      "scrollStopMechanism": "Maximizes product pixel area (85–88% fill) on pure RGB(255,255,255) with crisp hardware shadow and active mechanism state to win search-row CTR.",
+      "whyEachCutExists": [
+        "Mandatory compliant main image for Amazon FBA/FBM, Google Shopping Merchant Center, and TikTok Shop catalog."
+      ],
+      "pheeloaAdaptation": "2000×2000 pure #FFFFFF Matte Black 90° bar + 90° nose-down unbranded sneaker with unmistakable 22mm white air gap between lens and heel.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8824,
+        "daysRunningObserved": 180,
+        "adSetDuplicatesObserved": 30,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-STATIC-17",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "“What's In The Box” Knolled Hardware & Dimensions Spec Card Static",
+      "mediaType": "image",
+      "structureMode": "Static 1:1 / 4:5 Overhead Knolled Flatlay With Exact Millimeter Callouts",
+      "sourceBrand": "Universal Conversion Carousel Slot #3",
+      "sourceDomain": "shopify-pdp-bench",
+      "daysRunningObserved": 92,
+      "adSetDuplicatesObserved": 14,
+      "momentumScore": 92.1,
+      "durationSec": 0,
+      "scrollStopMechanism": "Answers 'what do I actually get for $89?' cleanly so warm retargeting and PDP visitors convert without hesitation.",
+      "whyEachCutExists": [
+        "Eliminates checkout uncertainty and reduces post-purchase support tickets."
+      ],
+      "pheeloaAdaptation": "Overhead knolled layout: 260×112×55mm Wall Bar, 104×50mm Flush Cleat, Ø30mm Inner Cup, 6× Ø22×3mm N52 Discs, Power Adapter, Drywall Anchors.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8936,
+        "daysRunningObserved": 92,
+        "adSetDuplicatesObserved": 14,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "UNI-SOP-STATIC-18",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Gift-Ready Occasion Callout (“For The Person Who Already Has Everything”) Static",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Warm Lifestyle Photo + Gift Framing Headline + Delivery Guarantee Pill",
+      "sourceBrand": "Universal Q4/Gifting Static Core",
+      "sourceDomain": "gifting-paid-bench",
+      "daysRunningObserved": 69,
+      "adSetDuplicatesObserved": 21,
+      "momentumScore": 93.8,
+      "durationSec": 0,
+      "scrollStopMechanism": "Solves gift-buyer paralysis immediately for birthdays, anniversaries, Father's/Mother's Day, and holidays.",
+      "whyEachCutExists": [
+        "Unlocks gift buyers who convert at 1.6x higher AOV and lower price sensitivity."
+      ],
+      "pheeloaAdaptation": "Warm 3000K double-sided 4×6 family photo block floating on sunlit wall + 'The Gift That Makes Every Guest Stop & Stare'.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9149,
+        "daysRunningObserved": 69,
+        "adSetDuplicatesObserved": 21,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-01",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa 22mm Credit-Card Air-Gap Pass → 3-Disc Inner Heel Reveal (4 Cuts · 14s)",
+      "mediaType": "video",
+      "structureMode": "Card Pass Through 22mm Gap -> 3x N52 Cup Drop -> Heel Tuck -> Mid-Air Float",
+      "sourceBrand": "Pheeloa Core Physics",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 45,
+      "adSetDuplicatesObserved": 12,
+      "momentumScore": 97.2,
+      "durationSec": 14,
+      "scrollStopMechanism": "A thin card glides cleanly left-to-right through the 22mm pure empty air gap between the glowing 260mm bar and the 90° nose-down sneaker heel.",
+      "whyEachCutExists": [
+        "Cut 1: Proves zero hidden wire or clear rod in the first 3 seconds.",
+        "Cut 2: Shows 3 silver Ø22mm N52 discs dropping into the Ø30mm aluminum cup on the peach mat.",
+        "Cut 3: Cup tucks loosely inside the inner heel roof (zero glue, zero outside clamp).",
+        "Cut 4: Hands release sneaker into 90° nose-down mid-air float."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BLK-V3 ($89) · Chained strictly from M0_V1_EMPTY_BAR_DAYLIGHT + M1_V1_SHOE_PLUMB_DAY.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8095,
+        "daysRunningObserved": 45,
+        "adSetDuplicatesObserved": 12,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-02",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "“Don't Show Your Mom” Double-Sided 4×6 Spinning Family Photo Block (3 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "Slide 2 Back-to-Back 4×6 Photos -> Catch 22mm Hover -> 360° Two-Memory Spin",
+      "sourceBrand": "Pheeloa Photo Add-On",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 42,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 96.4,
+      "durationSec": 13,
+      "scrollStopMechanism": "Two printed 4×6 family memories slide back-to-back into a crystal-clear bevel PMMA block and rotate in mid-air with zero shelf underneath.",
+      "whyEachCutExists": [
+        "Cut 1: Shows effortless back-to-back 2-photo loading on the peach desk mat.",
+        "Cut 2: Hands release the clear block 22mm below the warm 3000K bar.",
+        "Cut 3: Slow 360° rotation reveals Photo A then Photo B."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-PHOTO-4X6 ($19 Add-On + $89 Bar) · Chained from M3_V1_PHOTO_4X6_DAY.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8222,
+        "daysRunningObserved": 42,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-03",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "60-Second Flush Drywall Cleat → Lights-Off Cyan-Amber RGBIC Vault Drop (4 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "Flush Wall Cleat Press -> Bar Slide-On -> Daylight Catch -> Night RGBIC Drop",
+      "sourceBrand": "Pheeloa Core Hardware",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 40,
+      "adSetDuplicatesObserved": 11,
+      "momentumScore": 96,
+      "durationSec": 13,
+      "scrollStopMechanism": "Proves how the 260mm bar sticks 90° straight out from a flat wall with zero visible brackets, then drops into vivid night RGBIC under-glow.",
+      "whyEachCutExists": [
+        "Cut 1: Kills installation fear with the slim 104×50mm flush wall cleat.",
+        "Cut 2: Shows flangeless architectural bar seated flush.",
+        "Cut 3: Sneaker locks into 22mm hover.",
+        "Cut 4: Room lights off -> RGBIC wash illuminates spinning grail."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BLK-V3 / PHL-BDL-2X · Chained from M0_V1_EMPTY_BAR_DAYLIGHT -> M4_V1_SHOE_NIGHT_RGBIC.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8868,
+        "daysRunningObserved": 40,
+        "adSetDuplicatesObserved": 11,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-04",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "2-Second Multi-Item Quick-Swap: Sneaker → Plushie → Steel Watch (4 Cuts · 14s)",
+      "mediaType": "video",
+      "structureMode": "Locked Camera Match-Cut Swapping 3 Different Collectibles Under 1 Bar",
+      "sourceBrand": "Pheeloa Pro Rotation Pack",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 38,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 95.3,
+      "durationSec": 14,
+      "scrollStopMechanism": "Same locked wall bar floats a sneaker (3 discs), swaps in 2 seconds to a stitched plushie (1 disc), then swaps to a steel wristwatch (2 discs).",
+      "whyEachCutExists": [
+        "Cut 1: Establishes sneaker levitation baseline.",
+        "Cut 2: 1-disc 110g plushie swap expands appeal to blind-box/vinyl/plush collectors.",
+        "Cut 3: 2-disc 12-o'clock watch loop expands appeal to EDC/watch buyers.",
+        "Cut 4: Pitches 3-Cup Pro Rotation Pack ($29) for higher AOV."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-PRO-3CUP-18M + Core Bar · Uses M1, M2, and Watch keyframe plates.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8409,
+        "daysRunningObserved": 38,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-05",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Power-Outage Fail-Safe Test: Unplugging Pheeloa Cord Live Mid-Float (3 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "Unplug Power Cord Uncut -> Permanent N52 Upward Catch -> Zero-Drop Proof",
+      "sourceBrand": "Pheeloa Safety Proof",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 36,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 95.7,
+      "durationSec": 12,
+      "scrollStopMechanism": "Directly crushes the #1 Reddit/comment objection ('If power flickers, my $300 shoe or crystal photo smashes on the floor').",
+      "whyEachCutExists": [
+        "Cut 1: Hand grips power plug while item floats 22mm below bar.",
+        "Cut 2: Unplugs live — permanent upper N52 ring pulls the inner cup gently UP against the soft bottom pad (never falls down).",
+        "Cut 3: Plugs back in and re-floats in 2 seconds."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BLK-V3 / PHL-PHOTO-4X6 · Answers top buyer doubt in pheeloa-voc-intel.json.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8846,
+        "daysRunningObserved": 36,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-06",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Plushie & Blind-Box Vinyl Collector Hidden-Magnet Desk Float (3 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "1-Disc Tuck Under Hat/Head Seam -> 22mm Upright Float -> Desk Aesthetic Pan",
+      "sourceBrand": "Pheeloa Collector Niche",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 33,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 93.1,
+      "durationSec": 12,
+      "scrollStopMechanism": "A cute 110g plushie collectible floats and rotates upright over a clean desk setup with zero acrylic stand or peg underneath.",
+      "whyEachCutExists": [
+        "Cut 1: Shows only 1 tiny Ø22mm N52 disc needed for lightweight 45g–180g collectibles.",
+        "Cut 2: Hands release plushie into crisp 22mm mid-air float.",
+        "Cut 3: Cozy warm-white desk aesthetic reveal."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-PLUSH-1D / PHL-WHT-V3 · Chained from M2_V1_PLUSHIE_PLUMB_DAY.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9038,
+        "daysRunningObserved": 33,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-07",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Mechanical & Quartz Watch Collector Permalloy-Shielded Desk Float (3 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "12-O'Clock Bracelet Inner Cup Tuck -> Mid-Air Watch Spin -> Night Dial Spotlight",
+      "sourceBrand": "Pheeloa Watch Add-On",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 35,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 92.9,
+      "durationSec": 13,
+      "scrollStopMechanism": "Turns a daily watch on a nightstand into a floating museum centerpiece lit from directly above by a 3000K gallery spotlight.",
+      "whyEachCutExists": [
+        "Cut 1: Answers 'is it safe for watches?' with the shielded cuff/12-o'clock inner loop.",
+        "Cut 2: Watch floats vertically 22mm under bar.",
+        "Cut 3: Warm downlight catches brushed steel & dial facets."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-WATCH-CUFF ($16 Add-On + $89 Bar).",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.88,
+        "daysRunningObserved": 35,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-08",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Size-14 Heavy High-Top 4-Disc Weight-Ladder Stress Proof (4 Cuts · 14s)",
+      "mediaType": "video",
+      "structureMode": "Kitchen Scale Weigh-In (740g) -> 4-Disc Stack -> Rock-Solid 90° Nose-Down Float",
+      "sourceBrand": "Pheeloa Sneaker Engineering",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 34,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 93.8,
+      "durationSec": 14,
+      "scrollStopMechanism": "Puts a heavy full-size leather high-top on a digital gram scale first (740g), stacks 4 N52 discs, and floats it effortlessly.",
+      "whyEachCutExists": [
+        "Cut 1: Digital gram scale proves real adult shoe weight (not a tiny kids' shoe trick).",
+        "Cut 2: Clicks 4 silver N52 discs into the 30mm cup.",
+        "Cut 3: Tucks inside ankle/heel roof.",
+        "Cut 4: Stable 22mm air-gap float with finger-spin."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BLK-V3 + PHL-MAGSTACK-6 · Enforces 90° nose-down heel-up gravity plumb.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8222,
+        "daysRunningObserved": 34,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-09",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Wall-Mounted Bar vs. Bulky $140 Tabletop C-Frame Levitator (3 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "Clunky C-Shape Desk Stand Taking Desk Space -> Clean Wall-Mounted Outward Bar",
+      "sourceBrand": "Pheeloa Category Differentiator",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 39,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 94.6,
+      "durationSec": 13,
+      "scrollStopMechanism": "Contrasts cheap AliExpress C-shaped plastic tabletop stands (with giant bottom baseplates eating desk space) against Pheeloa's zero-baseplate wall bar.",
+      "whyEachCutExists": [
+        "Cut 1: Exposes why C-shaped desk stands look like cheap plastic gadgets and block your desk.",
+        "Cut 2: Shows Pheeloa projecting cleanly off the wall with 100% open walnut desk underneath.",
+        "Cut 3: $89 direct vs $140+ bulky C-stands."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BLK-V3 / PHL-WHT-V3 · Strictly zero bottom pad under floating item.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.875,
+        "daysRunningObserved": 39,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-10",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "4-Bar Symmetrical Collector Gallery Wall Transformation ($249.20 Bundle · 15s)",
+      "mediaType": "video",
+      "structureMode": "Blank Boring Wall -> Alignment Template -> 4 Bars Mounted -> Full 4-Grail Night Glow",
+      "sourceBrand": "Pheeloa High-AOV Bundle",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 41,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 95.1,
+      "durationSec": 15,
+      "scrollStopMechanism": "Transforms an empty white bedroom/office wall into a 4-unit floating collector museum saving 30% ($249.20 vs $356).",
+      "whyEachCutExists": [
+        "Cut 1: Empty blank wall above desk/dresser.",
+        "Cut 2: Paper level template mounts cleats at exact spacing in minutes.",
+        "Cut 3: Four items catch 22mm hover in sequence.",
+        "Cut 4: Synchronized warm-3000K / RGBIC wall reveal + 30% bundle savings CTA."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BDL-4X ($249.20 · 30% Off Flagship AOV Driver).",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8571,
+        "daysRunningObserved": 41,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-11",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "3D Laser-Etched Crystal Devotional / Keepsake Prism Floating Nightlight (3 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "Warm Bedside/Prayer Corner -> Crystal Prism Catch -> Soft 3000K Caustic Refractions",
+      "sourceBrand": "Pheeloa Faith & Keepsake Add-On",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 31,
+      "adSetDuplicatesObserved": 6,
+      "momentumScore": 91.7,
+      "durationSec": 12,
+      "scrollStopMechanism": "Top-down warm 3000K LED beam refracts through a slowly rotating K9 crystal block floating in mid-air with zero noisy motor.",
+      "whyEachCutExists": [
+        "Cut 1: Serene evening room atmosphere.",
+        "Cut 2: Hands release crystal prism into whisper-silent 0 dB magnetic hover.",
+        "Cut 3: Soft rotating light reflections across wall + peaceful gift CTA."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-FAITH-PRISM ($24 Add-On + Matte White Bar PHL-WHT-V3).",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7556,
+        "daysRunningObserved": 31,
+        "adSetDuplicatesObserved": 6,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-12",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Graded Trading Card Slab & Signed Baseball UV-Acrylic Cube Float (3 Cuts · 13s)",
+      "mediaType": "video",
+      "structureMode": "Lock Slab/Baseball Into UV Acrylic Holder -> 22mm Hover -> 360° Front-and-Back Inspection",
+      "sourceBrand": "Pheeloa Sports/TCG Add-On",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 32,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 92.4,
+      "durationSec": 13,
+      "scrollStopMechanism": "Lets sports and TCG collectors display both the front grade and back stats/autograph of a slab or baseball via slow 360° mid-air rotation.",
+      "whyEachCutExists": [
+        "Cut 1: Slide PSA/BGS slab or signed baseball into clear magnetic holder.",
+        "Cut 2: Float 22mm under bar.",
+        "Cut 3: 360° spin reveals front & back under spotlight."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-CARD-SLAB / PHL-CUBE-BALL + Core Wall Bar.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8936,
+        "daysRunningObserved": 32,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-13",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Matte White Bar Minimalist Sunlit Hallway Interior Design Showcase (3 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "Architectural White-on-White Blending -> Warm 3000K Photo Float -> Guest Compliment Hook",
+      "sourceBrand": "Pheeloa Matte White Edition",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 34,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 92.8,
+      "durationSec": 12,
+      "scrollStopMechanism": "Matte White 260mm bar disappears cleanly into bright white drywall so only the glowing 3000K light and floating photo/item stand out.",
+      "whyEachCutExists": [
+        "Cut 1: Wins design-conscious wives, moms, and minimalist home buyers who dislike black gaming gear.",
+        "Cut 2: Shows clean 22mm air gap.",
+        "Cut 3: Pair of 2 Matte White bars in hallway."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-WHT-V3 + PHL-PHOTO-5X7.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8723,
+        "daysRunningObserved": 34,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-14",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "“Zero Glue, Zero Holes in Your Shoe” Leather-Safe Inner Cup Close-Up (3 Cuts · 12s)",
+      "mediaType": "video",
+      "structureMode": "Pull Cup Out Clean -> Show Zero Marks Inside Collar -> Re-Insert & Float in 3 Seconds",
+      "sourceBrand": "Pheeloa Collector Care Proof",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 37,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 93.7,
+      "durationSec": 12,
+      "scrollStopMechanism": "Proves to deadstock sneaker collectors that nothing glues, pierces, creases, or clamps onto their leather.",
+      "whyEachCutExists": [
+        "Cut 1: Takes sneaker straight off mid-air float and pulls the smooth rounded 30mm cup out in 1 second.",
+        "Cut 2: Shows pristine uncreased heel lining.",
+        "Cut 3: Ready to wear out the door immediately."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BLK-V3 · Highlights smooth silicone-rimmed Ø30mm Recessed Inner Cup.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9107,
+        "daysRunningObserved": 37,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-VID-15",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Millimeter Caliper & Ruler Live 22mm Air-Gap Measurement Proof (3 Cuts · 11s)",
+      "mediaType": "video",
+      "structureMode": "Hold Clear Millimeter Ruler Next to Gap -> Spin Item -> Show 1,000 Hz Zero-Wobble Lock",
+      "sourceBrand": "Pheeloa Engineering Proof",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 30,
+      "adSetDuplicatesObserved": 6,
+      "momentumScore": 91.5,
+      "durationSec": 11,
+      "scrollStopMechanism": "Holding a physical ruler against empty air where an object hangs motionless triggers instant engineering credibility.",
+      "whyEachCutExists": [
+        "Cut 1: Macro ruler reading 22mm of pure empty air.",
+        "Cut 2: Gentle tap shows 1,000 Hz dual-Hall stabilization damping wobble immediately.",
+        "Cut 3: Direct pheeloa.com spec offer."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BLK-V3 · Chained from M1_V1_SHOE_PLUMB_DAY.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8846,
+        "daysRunningObserved": 30,
+        "adSetDuplicatesObserved": 6,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-STATIC-16",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa 1–4 N52 Disc Weight-Ladder Visual Cheat-Sheet Static (4:5)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 4-Tier Weight Ladder Diagram (1 Disc 110g -> 4 Discs 779g)",
+      "sourceBrand": "Pheeloa Physics Static",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 45,
+      "adSetDuplicatesObserved": 10,
+      "momentumScore": 94.4,
+      "durationSec": 0,
+      "scrollStopMechanism": "Shows buyers in 2 seconds how 1 bar tunes across Plushies (1 disc), Watches/Photos (2 discs), Runners (3 discs), and Size-14 High-Tops (4 discs).",
+      "whyEachCutExists": [
+        "Eliminates 'will it hold my item?' and boosts add-on kit attach rate at checkout."
+      ],
+      "pheeloaAdaptation": "SKU: All Pheeloa Kits · Exact verified 45g–779g weight ladder.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8049,
+        "daysRunningObserved": 45,
+        "adSetDuplicatesObserved": 10,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-STATIC-17",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Pheeloa Wall Bar vs. Bulky Tabletop C-Frame Levitator 50/50 Static (4:5)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Architectural Wall Mount vs Clunky Desk Stand Split",
+      "sourceBrand": "Pheeloa Competitor Static",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 40,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 93.6,
+      "durationSec": 0,
+      "scrollStopMechanism": "Side-by-side exposes how tabletop C-frames eat desk space with a fat plastic bottom base while Pheeloa floats off the wall with zero base underneath.",
+      "whyEachCutExists": [
+        "Captures high-intent shoppers comparing magnetic shoe displays on Google & Meta."
+      ],
+      "pheeloaAdaptation": "Left: Pheeloa 90° Wall Bar ($89 · 0 Desk Space Used). Right: Tabletop C-Stand ($139 · Bulky Bottom Pad).",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.6585,
+        "daysRunningObserved": 40,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-STATIC-18",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Double-Sided 4×6 Floating Family Photo Gift Static (1:1 & 4:5)",
+      "mediaType": "image",
+      "structureMode": "Static Warm 3000K Photo Float + “2 Memories Spinning in Mid-Air” Gift Callout",
+      "sourceBrand": "Pheeloa Gifting Static",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 44,
+      "adSetDuplicatesObserved": 12,
+      "momentumScore": 95.2,
+      "durationSec": 0,
+      "scrollStopMechanism": "Unlocks non-sneaker broad female/family gifting traffic on Meta, IG, and Pinterest at low CPMs.",
+      "whyEachCutExists": [
+        "Broadens Pheeloa TAM 5x beyond sneaker collectors."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-PHOTO-4X6 ($19) + Core Bar ($89) · Chained from M3_V1_PHOTO_4X6_DAY.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.85,
+        "daysRunningObserved": 44,
+        "adSetDuplicatesObserved": 12,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-STATIC-19",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Lights-Off RGBIC Collector Vault Bundle Closer Static (4:5)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Dark Room Cyan-Amber Under-Bar Wash + 2-Bar/4-Bar Bundle Offer",
+      "sourceBrand": "Pheeloa Night Vault Static",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 39,
+      "adSetDuplicatesObserved": 11,
+      "momentumScore": 94.1,
+      "durationSec": 0,
+      "scrollStopMechanism": "High-contrast neon-on-dark room aesthetic pops off light-mode social feeds and drives multi-bar bundle clicks.",
+      "whyEachCutExists": [
+        "High-ROAS retargeting and gamer/bedroom decor cold-traffic closer."
+      ],
+      "pheeloaAdaptation": "SKU: PHL-BDL-2X / PHL-BDL-4X · Chained from M4_V1_SHOE_NIGHT_RGBIC.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.8868,
+        "daysRunningObserved": 39,
+        "adSetDuplicatesObserved": 11,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "PHL-SOP-STATIC-20",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Power-Outage Permanent-Magnet Safety Catch Diagram Static (4:5)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 Upward N52 Safety Catch Callout Card",
+      "sourceBrand": "Pheeloa Retargeting Static",
+      "sourceDomain": "pheeloa.com",
+      "daysRunningObserved": 35,
+      "adSetDuplicatesObserved": 8,
+      "momentumScore": 92.5,
+      "durationSec": 0,
+      "scrollStopMechanism": "Answers the #1 unspoken checkout hesitation in 1 glance: 'Power goes out? Upper N52 core catches & holds your item safely upward.'",
+      "whyEachCutExists": [
+        "Lifts BOF retargeting conversion rate on cart abandoners."
+      ],
+      "pheeloaAdaptation": "SKU: All Pheeloa Wall Bars.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.898,
+        "daysRunningObserved": 35,
+        "adSetDuplicatesObserved": 8,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-01",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Roborock-Style Home/Lighting Room-Upgrade & Mechanism Proof (Meta+Google+Bing Scale Structure) (Adapted for Pheeloa)",
+      "mediaType": "video",
+      "structureMode": "4-Cut Home/Lighting Physical Proof & Offer Flow (13s)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Roborock (us.roborock.com · 4999K/mo views)",
+      "sourceBrand": "Roborock",
+      "sourceDomain": "us.roborock.com",
+      "daysRunningObserved": 29,
+      "adSetDuplicatesObserved": 7,
+      "momentumScore": 92.6,
+      "durationSec": 13,
+      "scrollStopMechanism": "Opens on home/lighting room-upgrade & mechanism proof (meta+google+bing scale structure) in seconds 0–3 (mute-legible), proves hardware/product mechanism in Cut 2, shows real-room fit in Cut 3, and closes on multi-unit bundle value.",
+      "whyEachCutExists": [
+        "0.0–3.2s: Scroll-stop physical or spatial contrast hook.",
+        "3.2–6.8s: Close-up mechanism & build-quality proof.",
+        "6.8–10.2s: Real-room lifestyle payoff.",
+        "10.2–13.0s: Bundle savings & 90-day guarantee CTA."
+      ],
+      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Roborock's home/lighting framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.9038,
+        "daysRunningObserved": 29,
+        "adSetDuplicatesObserved": 7,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-03",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Nixplay-Style Gifting Room-Upgrade & Mechanism Proof (Meta+TikTok+Google+Pinterest+Bing Scale Structure) (Adapted for Pheeloa)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 High-Contrast Gifting Conversion Card",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Nixplay (nixplay.com · 2700K/mo views)",
+      "sourceBrand": "Nixplay",
+      "sourceDomain": "nixplay.com",
+      "daysRunningObserved": 31,
+      "adSetDuplicatesObserved": 9,
+      "momentumScore": 90.5,
+      "durationSec": 0,
+      "scrollStopMechanism": "Distilled from Nixplay's ~$33 AOV storefront (Big Classic 15.6\" HD Touch Screen): clean single-glance visual contrast + 3 bullet proof points.",
+      "whyEachCutExists": [
+        "Captures cold Meta+TikTok+Google+Pinterest+Bing feed scrollers with zero fluff and high price-to-value clarity."
+      ],
+      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Nixplay's gifting framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.7736,
+        "daysRunningObserved": 31,
+        "adSetDuplicatesObserved": 9,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-09",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Funko-Style collector wall shelf flex (Adapted for Pheeloa)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 High-Contrast Collectibles/Toys Conversion Card",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Funko (funko.com · 2559K/mo views)",
+      "sourceBrand": "Funko",
+      "sourceDomain": "funko.com",
+      "daysRunningObserved": 37,
+      "adSetDuplicatesObserved": 15,
+      "momentumScore": 88.1,
+      "durationSec": 0,
+      "scrollStopMechanism": "Distilled from Funko's ~$68 AOV storefront (Collectibles/Toys): clean single-glance visual contrast + 3 bullet proof points.",
+      "whyEachCutExists": [
+        "Captures cold Google feed scrollers with zero fluff and high price-to-value clarity."
+      ],
+      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Funko's collectibles/toys framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.55,
+        "daysRunningObserved": 37,
+        "adSetDuplicatesObserved": 15,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-12",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Casetify (Gadgets/EDC) — collector collab drop urgency Static SOP",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 High-Contrast Gadgets/EDC Conversion Card",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Casetify (casetify.com · 1686K/mo views)",
+      "sourceBrand": "Casetify",
+      "sourceDomain": "casetify.com",
+      "daysRunningObserved": 40,
+      "adSetDuplicatesObserved": 18,
+      "momentumScore": 87.8,
+      "durationSec": 0,
+      "scrollStopMechanism": "Distilled from Casetify's ~$68 AOV storefront (Gadgets/EDC): clean single-glance visual contrast + 3 bullet proof points.",
+      "whyEachCutExists": [
+        "Captures cold Meta+Google feed scrollers with zero fluff and high price-to-value clarity."
+      ],
+      "pheeloaAdaptation": "Swap Casetify's hero SKU for Pheeloa's 260mm floating bar + 1–4 disc inner cup on the M0 walnut/peach-mat room anchor.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4667,
+        "daysRunningObserved": 40,
+        "adSetDuplicatesObserved": 18,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "FMT-HARV-PHL-21",
+      "formatScope": "product_specific",
+      "targetStoreSlug": "floating-wall-pod",
+      "title": "Away-Style overhead bin compression pack-out (Adapted for Pheeloa)",
+      "mediaType": "image",
+      "structureMode": "Static 4:5 High-Contrast Gadgets/EDC Conversion Card",
+      "hasSlices": false,
+      "sourceRef": "24/7 Live-Scraped Store — Away (awaytravel.com · 881K/mo views)",
+      "sourceBrand": "Away",
+      "sourceDomain": "awaytravel.com",
+      "daysRunningObserved": 49,
+      "adSetDuplicatesObserved": 13,
+      "momentumScore": 86.2,
+      "durationSec": 0,
+      "scrollStopMechanism": "Distilled from Away's ~$147 AOV storefront (Away x Fishwife Aluminum Mini Crossbody in T): clean single-glance visual contrast + 3 bullet proof points.",
+      "whyEachCutExists": [
+        "Captures cold Meta+Google feed scrollers with zero fluff and high price-to-value clarity."
+      ],
+      "pheeloaAdaptation": "Chained from Pheeloa M0 90° outward wall bar: apply Away's gadgets/edc framing to Pheeloa's 22mm air-gap float + 2-Bar/4-Bar bundle.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4706,
+        "daysRunningObserved": 49,
+        "adSetDuplicatesObserved": 13,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
+    },
+    {
+      "id": "FMT-HARV-UNI-22",
+      "formatScope": "universal",
+      "targetStoreSlug": null,
+      "title": "Skylight (Gifting) — family wall organizer Video SOP",
+      "mediaType": "video",
+      "structureMode": "4-Cut Gifting Physical Proof & Offer Flow (13s)",
+      "hasSlices": true,
+      "sourceRef": "24/7 Live-Scraped Store — Skylight (ourskylight.com · 1037K/mo views)",
+      "sourceBrand": "Skylight",
+      "sourceDomain": "ourskylight.com",
+      "daysRunningObserved": 50,
+      "adSetDuplicatesObserved": 14,
+      "momentumScore": 86.2,
+      "durationSec": 13,
+      "scrollStopMechanism": "Opens on family wall organizer in seconds 0–3 (mute-legible), proves hardware/product mechanism in Cut 2, shows real-room fit in Cut 3, and closes on multi-unit bundle value.",
+      "whyEachCutExists": [
+        "0.0–3.2s: Scroll-stop physical or spatial contrast hook.",
+        "3.2–6.8s: Close-up mechanism & build-quality proof.",
+        "6.8–10.2s: Real-room lifestyle payoff.",
+        "10.2–13.0s: Bundle savings & 90-day guarantee CTA."
+      ],
+      "pheeloaAdaptation": "Swap Skylight's hero SKU for Pheeloa's 260mm floating bar + 1–4 disc inner cup on the M0 walnut/peach-mat room anchor.",
+      "fiveRuleAudit": {
+        "passedAllFiveRules": true,
+        "rule1AudioMuteIndependence": true,
+        "rule2ProductMechanismSlot0to4s": true,
+        "rule3CrossBrandSwapability": true,
+        "rule4Survivor21dAnd5AdSets": true,
+        "rule5NoveltyAgainstLibrary": true,
+        "noveltyDistance": 0.4737,
+        "daysRunningObserved": 50,
+        "adSetDuplicatesObserved": 14,
+        "auditedAt": "2026-12-12T08:04:03.456Z"
+      },
+      "harvestedAt": "2026-12-12T08:04:03.456Z"
     }
   ]
 }
