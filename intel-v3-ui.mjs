@@ -616,8 +616,13 @@ export function initTrendTrackV3Ui({
                   <span class="pill pill-green">Active ${a.days_running}d &middot; $${fmtNum(a.est_ad_spend_usd)} spend</span>
                 </div>
               </div>
+              ${a.video_url ? `
+                <div style="width:100%;background:#0A2540;border-radius:8px;overflow:hidden;border:1px solid var(--line);">
+                  <video controls playsinline preload="metadata" ${a.image_url ? `poster="${esc(a.image_url)}"` : ""} src="${esc(a.video_url)}" style="width:100%;max-height:320px;object-fit:contain;display:block;"></video>
+                </div>
+              ` : ""}
               <div style="display:flex;gap:12px;align-items:flex-start;">
-                ${a.image_url ? `<img src="${esc(a.image_url)}" alt="" loading="lazy" style="width:84px;height:105px;object-fit:cover;border-radius:7px;border:1px solid var(--line);flex-shrink:0;background:#F8FAFC;">` : ""}
+                ${!a.video_url && a.image_url ? `<img src="${esc(a.image_url)}" alt="" loading="lazy" style="width:84px;height:105px;object-fit:cover;border-radius:7px;border:1px solid var(--line);flex-shrink:0;background:#F8FAFC;">` : ""}
                 <div style="display:grid;gap:5px;">
                   <div style="font-size:13.5px;font-weight:600;">“${esc(a.hook_headline)}”</div>
                   <div style="font-size:12.5px;color:var(--text);">${esc(a.ad_copy)}</div>

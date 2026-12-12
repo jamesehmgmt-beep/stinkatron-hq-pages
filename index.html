@@ -1329,22 +1329,41 @@
       grid.innerHTML = fmts.map((f) => {
         const isPhl = f.targetStoreSlug === "floating-wall-pod";
         const scopeLabel = isPhl
-          ? `Pheeloa Specific${f.sourceBrand && !f.sourceBrand.includes("Pheeloa") ? ` · ${f.sourceBrand}` : ""}`
+          ? `Pheeloa Reference${f.sourceBrand && !f.sourceBrand.includes("User") ? ` · ${f.sourceBrand}` : ""}`
           : `Universal${f.sourceBrand ? ` · ${f.sourceBrand}` : ""}`;
+        const beats = Array.isArray(f.frameByFrameBeats) && f.frameByFrameBeats.length
+          ? f.frameByFrameBeats
+          : Array.isArray(f.whyEachCutExists) ? f.whyEachCutExists : [];
         return `
-        <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <article class="card" style="display:flex;flex-direction:column;gap:10px;">
+          ${f.previewVideoUrl ? `
+            <div style="width:100%;background:#0A2540;border-radius:8px;overflow:hidden;border:1px solid var(--line);display:flex;justify-content:center;">
+              <video controls playsinline preload="metadata" ${f.previewImageUrl ? `poster="${esc(f.previewImageUrl)}"` : ""} src="${esc(f.previewVideoUrl)}" style="width:100%;max-height:360px;object-fit:contain;display:block;background:#0A2540;"></video>
+            </div>
+          ` : f.previewImageUrl ? `
+            <img src="${esc(f.previewImageUrl)}" alt="${esc(f.title)}" style="width:100%;border-radius:8px;border:1px solid var(--line);">
+          ` : ""}
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div>
               <span class="pill ${isPhl ? "pill-accent" : "pill-neutral"}">${esc(scopeLabel)}</span>
-              ${f.harvestedAt ? `<span class="pill pill-green" style="margin-left:4px;">Harvested ${fmtAgo(f.harvestedAt)}</span>` : ""}
-              <h3 style="margin:6px 0 0;font-size:14.5px;">${esc(f.title)}</h3>
+              ${f.daysRunningObserved ? `<span class="pill pill-green" style="margin-left:4px;">${Number(f.daysRunningObserved)}d Active</span>` : ""}
+              <h3 style="margin:6px 0 0;font-size:14.5px;line-height:1.35;">${esc(f.title)}</h3>
             </div>
-            <span class="pill pill-green">${f.mediaType === "image" ? "Static" : `${f.durationSec || 13}s Video`}</span>
+            <span class="pill pill-green">${f.mediaType === "image" ? "Static" : `${f.durationSec || 15}s Video`}</span>
           </div>
-          <div style="font-size:12.5px;color:var(--text);"><strong>Why it stops scroll:</strong> ${esc(f.scrollStopMechanism || f.persuasionEngine || "Direct physical mechanism proof")}</div>
-          ${f.pheeloaAdaptation ? `<div style="font-size:12px;color:var(--ink);background:var(--subtle);padding:8px;border-radius:6px;border:1px solid var(--line);"><strong>Pheeloa Execution:</strong> ${esc(fmtAdapt(f.pheeloaAdaptation))}</div>` : ""}
-          <div style="margin-top:auto;padding-top:6px;">
-            <button class="btn btn-primary" type="button" data-use-fmt="${esc(f.id)}">Use Format &rarr; Create Pheeloa Ad</button>
+          <div style="font-size:12.5px;color:var(--text);"><strong>0–3s Scroll-Stop:</strong> ${esc(f.scrollStopMechanism || f.persuasionEngine || "Direct physical mechanism proof")}</div>
+          ${beats.length ? `
+            <details style="font-size:12px;background:var(--subtle);padding:8px 10px;border-radius:6px;border:1px solid var(--line);">
+              <summary style="cursor:pointer;font-weight:600;color:var(--ink);">AI Cut-by-Cut Breakdown (${beats.length} Beats)</summary>
+              <ol style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--text);">
+                ${beats.map((b) => `<li>${esc(b)}</li>`).join("")}
+              </ol>
+            </details>
+          ` : ""}
+          ${f.pheeloaAdaptation ? `<div style="font-size:12px;color:var(--ink);background:#F8FAFC;padding:8px;border-radius:6px;border:1px solid var(--line);"><strong>Deploy Adaptation:</strong> ${esc(fmtAdapt(f.pheeloaAdaptation))}</div>` : ""}
+          <div style="margin-top:auto;padding-top:6px;display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-primary" style="flex:1;" type="button" data-use-fmt="${esc(f.id)}">Deploy Format &rarr; Active Brand</button>
+            ${f.sourceRef ? `<a class="btn" href="${esc(f.sourceRef)}" target="_blank" rel="noopener" title="Open Original Source">Source &nearr;</a>` : ""}
           </div>
         </article>
       `;
