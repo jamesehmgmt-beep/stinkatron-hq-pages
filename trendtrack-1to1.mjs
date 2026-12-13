@@ -1053,14 +1053,40 @@ function renderFormatsOrExplorerAds({ embeddedInExplorer = false } = {}) {
       <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap;">
-            <span class="badge badge-green">100% Gemini-Verified Structural Ad Formats</span>
-            <span class="badge badge-accent">0 Regular Vlogs / News / Non-Format Videos</span>
+            <span class="badge badge-green">50 Gemini-Verified Playable Ad Formats (FMT-01..50)</span>
+            <span class="badge badge-accent">0 Regular Vlogs / News / CGI Videos</span>
+            <span class="badge">${esc(state.studioOs.scraperDiagnostics?.rootCauseSummary || "24/7 Meta DR Scraper + Staged Queue Active")}</span>
           </div>
-          <h1 style="margin:0;font-size:19px;">Verified Replicable Format Library — Impressions vs. Engagement (${all.length} True Ad Formats)</h1>
-          <div style="font-size:12.5px;color:var(--muted);">Every item below is a repeatable 4-slot ad structure with an explicit <strong>Pheeloa 1:1 Replication Blueprint</strong> (291 non-format regular videos quarantined).</div>
+          <h1 style="margin:0;font-size:19px;">50 Master Viral Ad Formats — Impressions vs. Engagement (${all.length} Verified Playable MP4s)</h1>
+          <div style="font-size:12.5px;color:var(--muted);">Every card is a 100%-visually-checked repeatable 4-slot ad structure with an explicit <strong>Pheeloa 1:1 Clone Plan</strong> — while background scraping stages new candidates without polluting this library.</div>
         </div>
-        <button class="btn btn-primary" type="button" data-jump-route="pheeloa">Open 50 Specific Pheeloa Ad Blueprints →</button>
+        <button class="btn btn-primary" type="button" data-jump-route="pheeloa">Open 50 Specific Pheeloa Ad Scripts →</button>
       </div>
+
+      <!-- Drop Your Own Format (TikTok / Reel / MP4) -> Instant Cut Slicer & 1:1 Pheeloa Ad Builder -->
+      <section class="card" style="margin-bottom:14px;background:linear-gradient(135deg, var(--accent-soft), var(--surface));border-color:var(--accent-border);display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>Drop Any Format You Want to Replicate 1:1 for Pheeloa (URL or Local .MP4 Upload)</strong>
+          <span class="badge badge-green">Auto-Slices FFmpeg Cuts + Contact Sheet + Opens 5-Gate Pheeloa Project</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input class="input" id="inpUserFmtUrl" style="flex:1;min-width:230px;" placeholder="Paste TikTok URL, direct .mp4 link, or local C:\\...\\.mp4 path…">
+          <label class="btn" style="cursor:pointer;">
+            <input type="file" id="inpUserFmtFile" accept="video/mp4,video/*" style="display:none;">
+            <span id="lblUserFmtFile">Or Upload .MP4</span>
+          </label>
+          <select class="input" id="selUserFmtKit" style="width:auto;min-width:190px;">
+            <option value="PHL-BLK-V3 ($89 Matte Black Bar)">Matte Black Bar ($89)</option>
+            <option value="PHL-WHT-V3 ($89 Matte White Bar)">Matte White Bar ($89)</option>
+            <option value="PHL-PHOTO-4X6 ($19 4×6 Photo Block)">4×6 Floating Photo ($19)</option>
+            <option value="PHL-CTRL-KIT (PS5/Xbox Controller Cradle)">PS5/Xbox Controller Kit</option>
+            <option value="PHL-SLAB-KIT (PSA Graded Card Slab)">PSA Graded Card Slab Kit</option>
+            <option value="PHL-WATCH-KIT (Watch Velvet Cuff)">Watch Velvet Cuff Kit</option>
+          </select>
+          <input class="input" id="inpUserFmtNotes" style="width:230px;" placeholder="Angle/distance notes (e.g. 34cm 0° close-up)…">
+          <button class="btn btn-primary" type="button" id="btnImportUserFormat">Tear Down &amp; Make Pheeloa Ad →</button>
+        </div>
+      </section>
     ` : ""}
 
     <div class="preset-strip">
@@ -1107,7 +1133,7 @@ function renderFormatsOrExplorerAds({ embeddedInExplorer = false } = {}) {
             </div>
 
             <div>
-              <div style="font-size:11.5px;color:var(--muted);">${esc(f.id)} · <strong>${esc(f.sourceBrand || "DTC Winner")}</strong> ${f.estSpendUsd ? `· Est. Spend ${fmtUsd(f.estSpendUsd)}` : ""}</div>
+              <div style="font-size:11.5px;color:var(--muted);"><strong>${esc(f.formatCode || "")}</strong> · ${esc(f.id)} · <strong>${esc(f.sourceBrand || "DTC Winner")}</strong> ${f.estSpendUsd ? `· Est. Spend ${fmtUsd(f.estSpendUsd)}` : ""}</div>
               <strong style="font-size:13.5px;">${esc(f.title)}</strong>
               ${f.slotFormula ? `<div style="font-size:11.5px;color:var(--accent);margin-top:4px;font-weight:500;">Formula: ${esc(f.slotFormula)}</div>` : ""}
             </div>
@@ -2213,6 +2239,44 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
+  if (e.target.closest("#btnImportUserFormat")) {
+    const videoUrl = document.getElementById("inpUserFmtUrl")?.value?.trim() || "";
+    const targetKitSku = document.getElementById("selUserFmtKit")?.value || "PHL-BLK-V3 ($89 Matte Black Bar)";
+    const angleNotes = document.getElementById("inpUserFmtNotes")?.value?.trim() || "";
+    const fileEl = document.getElementById("inpUserFmtFile");
+    let base64Mp4 = "";
+    if (fileEl?.files?.[0]) {
+      const f = fileEl.files[0];
+      base64Mp4 = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.readAsDataURL(f);
+      });
+    }
+    if (!videoUrl && !base64Mp4) {
+      showToast("Paste a TikTok / direct MP4 URL / local file path or choose an .MP4 file first.");
+      return;
+    }
+    showToast("Downloading video, slicing FFmpeg cut timestamps & opening 1:1 Pheeloa 5-Gate Project…");
+    const res = await postApi("/api/v1/pheeloa/import-user-format", {
+      videoUrl,
+      base64Mp4,
+      targetKitSku,
+      angleNotes
+    });
+    if (res?.ok && res.project) {
+      if (res.videoProjects) state.studioOs.videoProjects = res.videoProjects;
+      if (res.format) state.formatCatalog.formats = [res.format, ...(state.formatCatalog.formats || [])];
+      state.selectedProjectId = res.project.id;
+      state.studioTab = "frame_first";
+      setRoute("studio");
+      showToast(`Imported ${res.format.id} (${res.project.cuts.length} cuts) into 5-Gate Pheeloa Studio!`);
+    } else {
+      showToast(res?.error || "Could not import video URL directly — upload the .mp4 file or send it in chat.");
+    }
+    return;
+  }
+
   const fmtTierBtn = e.target.closest("[data-fmt-tier]");
   if (fmtTierBtn) {
     state.fmtTier = fmtTierBtn.getAttribute("data-fmt-tier");
@@ -2529,6 +2593,9 @@ document.addEventListener("change", (e) => {
   } else if (e.target.id === "selVideoProject") {
     state.selectedProjectId = e.target.value;
     renderRoute();
+  } else if (e.target.id === "inpUserFmtFile" && e.target.files?.[0]) {
+    const lbl = document.getElementById("lblUserFmtFile");
+    if (lbl) lbl.textContent = `Selected: ${e.target.files[0].name.slice(0, 22)}`;
   } else if (e.target.id === "imageSearchInput" && e.target.files?.[0]) {
     const fname = e.target.files[0].name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
     state.searchQuery = fname.split(" ")[0] || "";
