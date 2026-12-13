@@ -172,26 +172,12 @@ function renderSparkline(growth = 18) {
     .join("")}</svg>`;
 }
 
-async function bootApp() {
-  // Detect tunnel config if hosted on GitHub Pages
-  const tun = await tryFetchJson(["./tunnel-config.json"]);
-  if (tun?.apiBase && location.hostname.includes("stinkatron.com")) {
-    state.apiBase = tun.apiBase.replace(/\/$/, "");
-  }
-
-  const [intelRes, fmtRes, studioRes, btRes, foldersRes] = await Promise.all([
-    tryFetchJson([state.apiBase ? `${state.apiBase}/api/intel-hub/summary` : "", "/api/intel-hub/summary", "./intel-hub-snapshot.json"]),
-    tryFetchJson([state.apiBase ? `${state.apiBase}/format-library.json` : "", "./format-library.json"]),
-    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/studio-os/boot` : "", "/api/v1/studio-os/boot", "./studio-os-snapshot.json"]),
-    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/intel/brandtracker` : "", "/api/v1/intel/brandtracker", "./brandtracker-snapshot.json"]),
-    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/intel/folders` : "", "/api/v1/intel/folders"])
-  ]);
-
+function applyBootPayloads(intelRes, fmtRes, studioRes, btRes, foldersRes) {
   if (intelRes) state.intel = intelRes;
   if (fmtRes?.formats) state.formatCatalog = fmtRes;
   if (studioRes?.ok) {
     state.studioOs = { ...state.studioOs, ...studioRes };
-    state.activeObsidianMarkdown = studioRes.obsidian?.mocMarkdown || "";
+    state.activeObsidianMarkdown = studioRes.obsidian?.mocMarkdown || state.activeObsidianMarkdown || "";
     if (studioRes.pheeloaOrganicScale?.recommendations) {
       state.pheeloaScale = studioRes.pheeloaOrganicScale;
     }
@@ -216,29 +202,56 @@ async function bootApp() {
     state.folders = foldersRes.folders;
     state.folderItems = foldersRes.items || [];
   }
+}
 
-  // Subscribe to live CLI SSE stream when local API is reachable
-  try {
-    const sseUrl = state.apiBase ? `${state.apiBase}/api/v1/cli/stream` : "/api/v1/cli/stream";
-    const es = new EventSource(sseUrl);
-    es.onmessage = (ev) => {
-      try {
-        const msg = JSON.parse(ev.data);
-        if (msg.type === "cli_chunk" && msg.chunk) {
-          state.cliOutputLog += msg.chunk;
-          const term = document.getElementById("cliTerminalBox");
-          if (term) {
-            term.textContent = state.cliOutputLog;
-            term.scrollTop = term.scrollHeight;
-          }
-        } else if (msg.type === "loop_step") {
-          showToast(`Loop Critic: Cut ${msg.cutNum} (${msg.side}) iter ${msg.iter} — ${msg.status}`);
-        }
-      } catch {}
-    };
-  } catch {}
-
+async function bootApp() {
+  // 1) Instant sub-50ms paint from static JSON snapshots first so UI never waits on CLI subprocesses
+  const [snapIntel, snapFmt, snapStudio, snapBt, tun] = await Promise.all([
+    tryFetchJson(["./intel-hub-snapshot.json"]),
+    tryFetchJson(["./format-library.json"]),
+    tryFetchJson(["./studio-os-snapshot.json"]),
+    tryFetchJson(["./brandtracker-snapshot.json"]),
+    tryFetchJson(["./tunnel-config.json"])
+  ]);
+  if (tun?.apiBase && location.hostname.includes("stinkatron.com")) {
+    state.apiBase = tun.apiBase.replace(/\/$/, "");
+  }
+  applyBootPayloads(snapIntel, snapFmt, snapStudio, snapBt, null);
   renderRoute();
+
+  // 2) Non-blocking live API refresh + SSE subscription in background
+  Promise.all([
+    tryFetchJson([state.apiBase ? `${state.apiBase}/format-library.json` : ""]),
+    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/studio-os/boot` : "", "/api/v1/studio-os/boot"]),
+    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/intel/brandtracker` : "", "/api/v1/intel/brandtracker"]),
+    tryFetchJson([state.apiBase ? `${state.apiBase}/api/v1/intel/folders` : "", "/api/v1/intel/folders"])
+  ]).then(([liveFmt, liveStudio, liveBt, liveFolders]) => {
+    applyBootPayloads(null, liveFmt, liveStudio, liveBt, liveFolders);
+    renderRoute();
+  }).catch(() => {});
+
+  // Defer live CLI SSE stream slightly so page load settles cleanly
+  setTimeout(() => {
+    try {
+      const sseUrl = state.apiBase ? `${state.apiBase}/api/v1/cli/stream` : "/api/v1/cli/stream";
+      const es = new EventSource(sseUrl);
+      es.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "cli_chunk" && msg.chunk) {
+            state.cliOutputLog += msg.chunk;
+            const term = document.getElementById("cliTerminalBox");
+            if (term) {
+              term.textContent = state.cliOutputLog;
+              term.scrollTop = term.scrollHeight;
+            }
+          } else if (msg.type === "loop_step") {
+            showToast(`Loop Critic: Cut ${msg.cutNum} (${msg.side}) iter ${msg.iter} — ${msg.status}`);
+          }
+        } catch {}
+      };
+    } catch {}
+  }, 1500);
 }
 
 function setRoute(nextRoute) {
