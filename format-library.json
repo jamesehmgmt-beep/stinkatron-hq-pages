@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T05:02:16.708Z",
+  "updatedAt": "2026-12-15T22:24:13.165Z",
   "summary": {
     "totalFormats": 51,
     "playableReferenceVideosCount": 51,
@@ -1367,8 +1367,8 @@
         "productFillPct": 46,
         "targetCuts": 6
       },
-      "formatNumber": 49,
-      "formatCode": "FMT-49",
+      "formatNumber": 48,
+      "formatCode": "FMT-48",
       "isViral": true,
       "reachGrowth7dPct": 240,
       "likesCount": 216749,
@@ -2882,8 +2882,8 @@
         "productFillPct": 40,
         "targetCuts": 3
       },
-      "formatNumber": 48,
-      "formatCode": "FMT-48"
+      "formatNumber": 49,
+      "formatCode": "FMT-49"
     },
     {
       "id": "PHL-REF-01-DGY5K0TRQEC",
@@ -2933,8 +2933,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -2952,20 +2952,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Reference 1",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Eye-Level 0° Plumb Side-On",
-        "cameraDistanceCm": 42,
-        "productFillPct": 44,
-        "targetCuts": 5
-      },
-      "formatNumber": 1,
-      "formatCode": "FMT-01"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "PHL-REF-02-DCEA5OOUWMH",
@@ -3012,8 +2999,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3031,20 +3018,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Reference 2",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Eye-Level 0° Plumb Side-On",
-        "cameraDistanceCm": 42,
-        "productFillPct": 44,
-        "targetCuts": 5
-      },
-      "formatNumber": 2,
-      "formatCode": "FMT-02"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-01-DFS2BVPOHTF",
@@ -3101,8 +3075,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3120,20 +3094,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Visual Surface-Reveal Hook → Rapid Tactile Unbox → Close-Up Hero Payoff",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Wide Room Eye-Level 0° → Macro",
-        "cameraDistanceCm": 165,
-        "productFillPct": 34,
-        "targetCuts": 5
-      },
-      "formatNumber": 3,
-      "formatCode": "FMT-03"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-02-DRFPQL0KAIG",
@@ -3196,8 +3157,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3215,20 +3176,7 @@
         "musicMoodBpm": "Pure Tactile Room Foley · 0 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "12-Cut Rapid Tabletop Drop → Lid Slide → Rip & Tactile Assembly ASMR",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "High-Angle -35° Close-Up",
-        "cameraDistanceCm": 32,
-        "productFillPct": 54,
-        "targetCuts": 5
-      },
-      "formatNumber": 4,
-      "formatCode": "FMT-04"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-03-DDZNOI7QFAW",
@@ -3285,8 +3233,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3304,20 +3252,7 @@
         "musicMoodBpm": "Pure Tactile Room Foley · 0 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "“Don't Let [Niche Buyer] See This” Gift Reaction → Product Unbox → Comment CTA",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "High-Angle -35° Close-Up",
-        "cameraDistanceCm": 32,
-        "productFillPct": 54,
-        "targetCuts": 5
-      },
-      "formatNumber": 5,
-      "formatCode": "FMT-05"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-04-DDVQVKNOI8T",
@@ -3380,8 +3315,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3399,20 +3334,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Retail Aisle Fakeout",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Wide Room Eye-Level 0° → Macro",
-        "cameraDistanceCm": 165,
-        "productFillPct": 34,
-        "targetCuts": 5
-      },
-      "formatNumber": 6,
-      "formatCode": "FMT-06"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-05-DQ3YGMIGRO",
@@ -3475,8 +3397,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3494,20 +3416,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Front-Camera Creator UGC Storyteller + Live Multi-Feature Walkthrough",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Eye-Level 0° Plumb",
-        "cameraDistanceCm": 44,
-        "productFillPct": 40,
-        "targetCuts": 5
-      },
-      "formatNumber": 7,
-      "formatCode": "FMT-07"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-06-DDPQSIDMJTO",
@@ -3570,8 +3479,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3589,20 +3498,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Macro Hands-On Mechanism Proof → Rapid Multi-Angle Feature Stack",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Eye-Level 0° Plumb",
-        "cameraDistanceCm": 44,
-        "productFillPct": 40,
-        "targetCuts": 5
-      },
-      "formatNumber": 8,
-      "formatCode": "FMT-08"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-07-DF8Z700OGBL",
@@ -3643,8 +3539,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3662,20 +3558,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "High-Contrast Visual Curiosity Opener → Satisfying Setup & Room Reveal",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Wide Room Eye-Level 0° → Macro",
-        "cameraDistanceCm": 165,
-        "productFillPct": 34,
-        "targetCuts": 5
-      },
-      "formatNumber": 9,
-      "formatCode": "FMT-09"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-08-DEKWDAVBTS",
@@ -3730,8 +3613,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3749,20 +3632,7 @@
         "musicMoodBpm": "Pure Tactile Room Foley · 0 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Overhead Knolled Unboxing → 60-Second Setup → Working Activation",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "High-Angle -35° Close-Up",
-        "cameraDistanceCm": 32,
-        "productFillPct": 54,
-        "targetCuts": 5
-      },
-      "formatNumber": 10,
-      "formatCode": "FMT-10"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-09-DE0GGJKSKTM",
@@ -3825,8 +3695,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3844,20 +3714,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Calm Aesthetic Room Upgrade",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte White (PHL-WHT-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Eye-Level 0° Plumb",
-        "cameraDistanceCm": 44,
-        "productFillPct": 40,
-        "targetCuts": 5
-      },
-      "formatNumber": 11,
-      "formatCode": "FMT-11"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-REF-10-DBJRGOPUNH",
@@ -3916,8 +3773,8 @@
       "viralTier": "viral_engagement",
       "isViral": true,
       "platform": "Instagram Reels",
-      "impressionsEst": 840000,
-      "reachGrowth7dPct": 75.2,
+      "impressionsEst": 680000,
+      "reachGrowth7dPct": 70.3,
       "estSpendUsd": 0,
       "viewsCount": 840000,
       "likesCount": 53760,
@@ -3935,20 +3792,7 @@
         "musicMoodBpm": "Trending TikTok Beat-Sync · 118 BPM",
         "ctaMechanism": "Native Caption Hook + Profile/Shop Anchor"
       },
-      "aiModelUsed": "gemini_4_carbon_vision",
-      "isVerifiedAdFormat": true,
-      "formatArchetype": "Fast Multi-Cut Gift & Collector Showcase → Bundle Value Close",
-      "slotFormula": "[0–2.5s Scroll-Stop Visual Hook] → [2.5–7s Hands-On Mechanism Proof] → [7–12s Room Transformation] → [12–15s Offer CTA]",
-      "pheeloaReplicationSpec": {
-        "recommendedFinish": "Matte Black (PHL-BLK-V3)",
-        "primaryM0Plate": "M0_EMPTY_DAY",
-        "cameraAngle": "Handheld POV Eye-Level +5°",
-        "cameraDistanceCm": 58,
-        "productFillPct": 40,
-        "targetCuts": 5
-      },
-      "formatNumber": 12,
-      "formatCode": "FMT-12"
+      "aiModelUsed": "gemini_teardown_tagged"
     },
     {
       "id": "UNI-META-NANOLEAF-166070",

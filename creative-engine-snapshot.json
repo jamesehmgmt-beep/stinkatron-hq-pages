@@ -1,0 +1,1653 @@
+{
+  "formats": {
+    "active_focus": {
+      "format_code": "Format 01",
+      "skill_id": "the-holdy-ad-format",
+      "version": "v19",
+      "product_focus": "Shoes (Signed LeBron / Jordan 1 Sneakers)",
+      "v19_upgrades": [
+        {
+          "gate": "Gate 0.5 \u2014 4-Angle Locked Room Pack (R1-R4)",
+          "fixes": "Stops light switch from appearing out of nowhere or doorframe shifting at lights-off (0:08-0:09)."
+        },
+        {
+          "gate": "Strict Magnet-Reference Ban on Floating Clips",
+          "fixes": "Blocks exposed silver magnet cup / X-ray / flatlay refs so zero fake magnet leaks onto shoe at 0:10."
+        },
+        {
+          "gate": "Chained 5s + 7s Smooth 25 deg/s Spin",
+          "fixes": "Splits overloaded 12s shot into 5s walk-up/catch/spin chained via exact last frame into 7s walk-back + switch flip."
+        },
+        {
+          "gate": "90.0 deg Plumb Straight-Down + <35% AI Optics",
+          "fixes": "Heel directly above toe tip across every spin angle, dual Captioned + Raw MP4s, zero AI metadata."
+        }
+      ],
+      "videos": [
+        {
+          "id": "f01-canon",
+          "title": "Canonical Movement Benchmark (17.6s)",
+          "tag": "Reference Motion @video1",
+          "url": "./media/format1-canon/format1_canonical_movement_ref.mp4",
+          "badge": "Ground Truth Timing"
+        },
+        {
+          "id": "f01-lebron-cap",
+          "title": "LeBron V3 Draft \u2014 Captioned (Pre-v19 Baseline)",
+          "tag": "Needs v19 Room + Spin Pass",
+          "url": "./media/format1-lebron-v3/FORMAT01_LEBRON_JUICEWRLD_V3_FULL_17S_480P_DRAFT.mp4",
+          "badge": "35.1% AI \u00b7 -14.8 LUFS"
+        },
+        {
+          "id": "f01-lebron-raw",
+          "title": "LeBron V3 Draft \u2014 Raw Camera-Roll (Zero Text)",
+          "tag": "Clean Body Export",
+          "url": "./media/format1-lebron-v3/FORMAT01_LEBRON_JUICEWRLD_V3_FULL_17S_480P_DRAFT_RAW.mp4",
+          "badge": "Zero Burned Text"
+        }
+      ],
+      "qa_sheets": [
+        {
+          "title": "Canonical 20-Frame Motion Grid",
+          "url": "./media/format1-canon/format1_canonical_movement_grid.jpg"
+        },
+        {
+          "title": "LeBron Gate A \u2014 6 Hanging Views",
+          "url": "./media/format1-lebron-v3/QA_GATE_A_6_HANGING_VIEWS.jpg"
+        },
+        {
+          "title": "LeBron V4 Straight-Down Keyframes",
+          "url": "./media/format1-lebron-v3/WALKUP_CLIP1_V4_STRAIGHT_DOWN_SHEET.jpg"
+        },
+        {
+          "title": "LeBron V3 Final 17.6s Frame Strip",
+          "url": "./media/format1-lebron-v3/QA_STRIP_FINAL_17S_LEBRON_V3.jpg"
+        }
+      ]
+    },
+    "skills_count": 13,
+    "skills": [
+      {
+        "id": "the-holdy-ad-format",
+        "format_code": "Format 01",
+        "version": "v19",
+        "status": "Active Focus (Shoes)",
+        "description": "Self-contained Pheeloa Format 01 skill (Close-Up Daylight Float -> Hallway Walk-Back Switch -> Dark-Room LED Bass-Drop Reveal). Always stops at Step 0 to ask mandatory pre-flight questions before generating any frames or spending credits, includes real video/cut examples, 6 hanging multi-views, distance-scaled Flow prompts, optional magnet-insert B-roll, Dreamina m2v + @video1 prompts, and auto-save to Format 01.",
+        "has_room_pack_v19": true,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-ad-format\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-02-distance-spin-swap",
+        "format_code": "Format 02",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 02 (~1.5 arm-lengths real cinematic spin under the 260x112x55mm outward Pheeloa bar where a spinning shoe swaps to another shoe OR a plushyflow.com plushie swaps to another plushie via Smart-Edit) using real @video1 motion (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-02-distance-spin-swap\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-03-concept-floor-drop",
+        "format_code": "Format 03",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 03 ('Concept vs. Real Thing') throwing a paper concept sketch of the 260x112x55mm outward Holdy onto the floor and tilting up to reveal the real outward Pheeloa bar floating a product across 22mm empty air (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-03-concept-floor-drop\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-04-glow-in-dark-float",
+        "format_code": "Format 04",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 04 ('Floating shoe with glow in the dark and closes light') beneath the 260x112x55mm outward Pheeloa bar using format1_canonical_movement_ref.mp4 lights-off motion (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-04-glow-in-dark-float\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-05-step-by-step-setup",
+        "format_code": "Format 05",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 05 ('Attaching the thing and adding a shoe and turning the light off') matching exact pheeloa.com 2-hole flush wall cleat (rev_06_cleat_mount.jpg) & 260x112x55mm outward slide-lock mount (07_Setup_WallMount_Safety_1x1.jpg, zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-05-step-by-step-setup\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-06-unboxing-asmr",
+        "format_code": "Format 06",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 06 ('UGC fast unboxing ASMR with good captions') strictly matching 06_Whats_Included_Flatlay_1x1.jpg (matte-black EVA box, 260x112x55mm outward bar, 2-hole cleat, 4x WHITE 3M strips, screws/augers, silver Recessed Inner Cup, 6x N52 discs, white 13-key remote, braided USB-C) + outward float reveal (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-06-unboxing-asmr\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-07-reel-transition-reveal",
+        "format_code": "Format 07",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 07 modeled 1:1 on IG Reel DgY5K0tRqeC ('this style with genjutsu') snapping from an empty daylight 260x112x55mm outward Pheeloa bar directly into a dark-room flush-LED floating spin using real @video1 motion (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-07-reel-transition-reveal\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-09-persona-framed-photo",
+        "format_code": "Format 09",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 09 ('Don't show this to a family person -> add a picture -> starts floating and spinning') strictly enforcing pheeloa.com's Double-Sided Crystal Acrylic Photo Block (PHL-PHOTO-4X6 $19 kit_01 / PHL-PHOTO-5X7 $26 kit_05b) using format1_canonical_movement_ref.mp4 as @video1 (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-09-persona-framed-photo\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-10-sentimental-mini-shoe",
+        "format_code": "Format 10",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 10 ('Baby shoe spinning') floating a tiny ~11cm toddler/baby sneaker 90-degrees vertically toe-down (1-2 N52 discs hidden inside heel) 22mm beneath the 260x112x55mm outward Matte Black or Matte White Pheeloa bar using format1_canonical_movement_ref.mp4 as @video1 (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-10-sentimental-mini-shoe\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-11-watch-wall-zoom-out",
+        "format_code": "Format 11",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 11 ('Someone putting the magnet on a watch then it zooms out and all the other watches are there') strictly enforcing pheeloa.com watch carriers (closed bracelet loop around silver Recessed Inner Cup 03_InRoom_Lifestyle_1x1.jpg OR $16 PHL-WATCH-CUFF clear pod kit_07b) and real walk-back @video1 motion (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-11-watch-wall-zoom-out\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-12-faith-floating-nightlight",
+        "format_code": "Format 12",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 12 ('Floating Jesus nightlight') strictly enforcing pheeloa.com's $24 3D Crystal-Etched Good Shepherd Devotional Nightlight Block (PHL-FAITH-PRISM kit_11_faith_prism_1x1.jpg, plus PHL-FAITH-ISLAM kit_17 & PHL-FAITH-JUDAICA kit_18) under warm 3000K downward light with real @video1 spin motion (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-12-faith-floating-nightlight\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-13-ugc-explainer-multi-hold",
+        "format_code": "Format 13",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 13 ('UGC style ad explaining what it is and what it can hold') using real website float & montage videos (pdp_float_loop_4s.mp4 + UGC04.mp4, zero C++ 3D grey-box) across Sneakers, PlushyFlow, Watches (PHL-WATCH-CUFF), PSA Graded Slabs (PHL-PSA-VAULT), Cologne (PHL-COLOGNE-POD), Controllers (PHL-GAME-CRADLE), Rings (PHL-RING-JEWEL), and Photos (PHL-PHOTO-4X6).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-13-ugc-explainer-multi-hold\\SKILL.md"
+      },
+      {
+        "id": "the-holdy-format-14-countdown-321-reveal",
+        "format_code": "Format 14",
+        "version": "v1",
+        "status": "Queued After Shoes",
+        "description": "Automate Format 14 ('3 2 1 lets see how it comes out' IG trend) holding the real unmounted 260x112x55mm solid sharp-90-degree Pheeloa bar (06_Whats_Included_Flatlay_1x1.jpg) in front of a bare daylight wall and cutting on the beat drop to a dark 3-Bar Outward Trio Wall using real @video1 spin motion (zero C++ 3D grey-box).",
+        "has_room_pack_v19": false,
+        "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-14-countdown-321-reveal\\SKILL.md"
+      }
+    ]
+  },
+  "dna": {
+    "count": 24,
+    "speech_decoded_count": 17,
+    "cuts_decoded_count": 12,
+    "viral_products": [
+      {
+        "product": "LED Mist / Night-Light Room Gadget",
+        "category": "LED & Ambient Decor",
+        "videos": 13,
+        "peak_outlier": 1896.6,
+        "avg_share_like": 30.8
+      },
+      {
+        "product": "Mini Espresso / Latte Coffee Maker",
+        "category": "Kitchen & Lifestyle",
+        "videos": 1,
+        "peak_outlier": 437.4,
+        "avg_share_like": 50.8
+      },
+      {
+        "product": "Pet Self-Wash / Autonomous Pet Toy",
+        "category": "Pets",
+        "videos": 4,
+        "peak_outlier": 203.9,
+        "avg_share_like": 48.6
+      },
+      {
+        "product": "Collector Shelf / Mini-Figure Display",
+        "category": "Collectibles & Gifts",
+        "videos": 2,
+        "peak_outlier": 26.8,
+        "avg_share_like": 36.4
+      },
+      {
+        "product": "Screen-Free Tactile Kids Toy",
+        "category": "Kids & Parenting",
+        "videos": 2,
+        "peak_outlier": 14.8,
+        "avg_share_like": 25.5
+      },
+      {
+        "product": "Levitating Magnetic Display Gadget",
+        "category": "Room Decor / Levitation",
+        "videos": 2,
+        "peak_outlier": 8.1,
+        "avg_share_like": 35.6
+      }
+    ],
+    "items": [
+      {
+        "dna_id": "ORG-TT-ALBERTVISOR-20",
+        "source_url": "https://www.tiktok.com/@albertmichael01/video/7693740321036946701",
+        "platform": "TikTok",
+        "creator_handle": "@albertmichael01",
+        "caption": "Car Sun Visor Must-Have! #tiktokshop #tiktomademebuyit",
+        "hook_pill_ocr": "(Zero 0s Text \u2014 Raw Blinding Headlight Glare Problem Shot -> Clip-On Visor Flip)",
+        "spoken_transcript": "If you drive a lot, I'd recommend keeping one of these in your car. Just clip it onto your sun visor. It helps reduce glare from the sun and oncoming high beams, so the light doesn't bother you as much while you're driving. When you're not using it, just fold it up. In the best part, order today and get free shipping. There aren't many left, so tap the car and grab yours.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 4.76, \"text\": \"If you drive a lot, I'd recommend keeping one of these in your car.\"}, {\"start\": 4.76, \"end\": 6.24, \"text\": \"Just clip it onto your sun visor.\"}, {\"start\": 6.24, \"end\": 9.9, \"text\": \"It helps reduce glare from the sun and oncoming high beams, so the light doesn't bother\"}, {\"start\": 9.9, \"end\": 11.4, \"text\": \"you as much while you're driving.\"}, {\"start\": 11.4, \"end\": 13.2, \"text\": \"When you're not using it, just fold it up.\"}, {\"start\": 13.2, \"end\": 15.6, \"text\": \"In the best part, order today and get free shipping.\"}, {\"start\": 15.6, \"end\": 17.88, \"text\": \"There aren't many left, so tap the car and grab yours.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 19.7,
+        "cuts_count": 9,
+        "cut_timestamps_json": "[0.53, 1.33, 2.13, 4.0, 8.27, 11.2, 12.0, 13.33, 18.93]",
+        "pacing_cuts_per_10s": 4.57,
+        "has_lights_off_drop": 1,
+        "lights_off_sec": 1.33,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Daylight Setup -> Lights-Off Dark LED Reveal",
+        "cta_keyword": "",
+        "outlier_multiplier": 1896.6,
+        "views_est": 5100000,
+        "share_to_like_pct": 20.1,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-ALBERTVISOR-20_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "0.0s Scuffed/cluttered floor pile of grail sneakers (zero text) -> 2.0s slide 90\u00b0 Holdy onto 2-hole wall cleat -> straight-down 22mm floating grail under LED.",
+        "remix_brick_advent": "0.0s Generic chocolate calendar mess -> 2.0s flip open collector 30-door M1_OPEN_TRAY_30 revealing 30 genuine LDraw builds.",
+        "hook_swap_lines_json": "[\"(Zero 0s Text \u2014 Raw Blinding Headlight Glare Problem Shot -> Clip-On Visor Flip)\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:15:48.424292+00:00",
+        "cuts": [
+          0.53,
+          1.33,
+          2.13,
+          4.0,
+          8.27,
+          11.2,
+          12.0,
+          13.33,
+          18.93
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 4.76,
+            "text": "If you drive a lot, I'd recommend keeping one of these in your car."
+          },
+          {
+            "start": 4.76,
+            "end": 6.24,
+            "text": "Just clip it onto your sun visor."
+          },
+          {
+            "start": 6.24,
+            "end": 9.9,
+            "text": "It helps reduce glare from the sun and oncoming high beams, so the light doesn't bother"
+          },
+          {
+            "start": 9.9,
+            "end": 11.4,
+            "text": "you as much while you're driving."
+          },
+          {
+            "start": 11.4,
+            "end": 13.2,
+            "text": "When you're not using it, just fold it up."
+          },
+          {
+            "start": 13.2,
+            "end": 15.6,
+            "text": "In the best part, order today and get free shipping."
+          },
+          {
+            "start": 15.6,
+            "end": 17.88,
+            "text": "There aren't many left, so tap the car and grab yours."
+          }
+        ],
+        "hook_swap_lines": [
+          "(Zero 0s Text \u2014 Raw Blinding Headlight Glare Problem Shot -> Clip-On Visor Flip)",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-BRRLATTE-18",
+        "source_url": "https://www.tiktok.com/@brrlatte/video/7718046337467501854",
+        "platform": "TikTok",
+        "creator_handle": "@brrlatte",
+        "caption": "Comment \u201cLatte\u201d if you need one!\u2615\ufe0f #coffee",
+        "hook_pill_ocr": "\u201cBabe you don't need that...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2615",
+        "spoken_transcript": "Okay, look at this.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 3.0, \"text\": \"Okay, look at this.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 12.97,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Mini Espresso / Latte Coffee Maker",
+        "product_category": "Kitchen & Lifestyle",
+        "core_angle": "Partner-Skeptic Dialogue -> Instant Payoff",
+        "cta_keyword": "LATTE",
+        "outlier_multiplier": 437.4,
+        "views_est": 149600,
+        "share_to_like_pct": 50.8,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-BRRLATTE-18_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "0.0s \u201cBabe you don't need another shoe display...\u201d \ud83d\ude44 Me: \ud83e\udd7a\ud83d\udc5f -> hard cut to 3-Bar Outward Trio Wall floating Signed LeBron 23 straight-down under purple LED + Comment \"FLOAT\".",
+        "remix_brick_advent": "0.0s \u201cBabe you're too old for an advent calendar...\u201d \ud83d\ude44 Me: \ud83e\udd7a\ud83e\uddf1 -> flip open 30-door M1_OPEN_TRAY_30 + completed genuine LDraw stadium lineup + Comment \"BUILD\".",
+        "hook_swap_lines_json": "[\"\u201cBabe you don't need that...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2615\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:15:40.156759+00:00",
+        "cuts": [],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 3.0,
+            "text": "Okay, look at this."
+          }
+        ],
+        "hook_swap_lines": [
+          "\u201cBabe you don't need that...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2615",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-THEPAWGO-13",
+        "source_url": "https://www.tiktok.com/@the.pawgo/video/7689791905269402913",
+        "platform": "TikTok",
+        "creator_handle": "@the.pawgo",
+        "caption": "Cons\u00edguelo en mi perfil! \ud83d\udc3e\ud83d\udc36 #dog #mascotas #perros",
+        "hook_pill_ocr": "Me compr\u00e9 esto para cuando no pueda jugar con ella \ud83e\udd7a\ud83c\udfbe",
+        "spoken_transcript": "...",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 2.0, \"text\": \"...\"}]",
+        "spoken_language": "ko",
+        "duration_sec": 8.0,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Pet Self-Wash / Autonomous Pet Toy",
+        "product_category": "Pets",
+        "core_angle": "Immediate 0.0s Physical Curiosity -> Demo",
+        "cta_keyword": "",
+        "outlier_multiplier": 203.9,
+        "views_est": 2100000,
+        "share_to_like_pct": 49.7,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-THEPAWGO-13_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "8-second Spanish/French/English seamless loop: lift straight-down sneaker into 22mm magnetic lock -> flick spin -> lights snap off purple LED.",
+        "remix_brick_advent": "8-second Spanish/French/Arabic 1-door punch + fast build snap loop.",
+        "hook_swap_lines_json": "[\"Me compr\u00e9 esto para cuando no pueda jugar con ella \ud83e\udd7a\ud83c\udfbe\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:29.447521+00:00",
+        "cuts": [],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 2.0,
+            "text": "..."
+          }
+        ],
+        "hook_swap_lines": [
+          "Me compr\u00e9 esto para cuando no pueda jugar con ella \ud83e\udd7a\ud83c\udfbe",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-THECATWASH7-10",
+        "source_url": "https://www.tiktok.com/@thecatwash7/video/7689975658079898894",
+        "platform": "TikTok",
+        "creator_handle": "@thecatwash7",
+        "caption": "Please don't hate\ud83e\udd79",
+        "hook_pill_ocr": "Cat moms with money please don't hate \ud83e\udd7a\ud83d\ude97\ud83e\uddfc",
+        "spoken_transcript": "Ready, two, one. Ready, two, one. Ready, two, one. Ready, two, one.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 4.0, \"text\": \"Ready, two, one. Ready, two, one. Ready, two, one. Ready, two, one.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 12.2,
+        "cuts_count": 2,
+        "cut_timestamps_json": "[6.75, 8.75]",
+        "pacing_cuts_per_10s": 1.64,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Pet Self-Wash / Autonomous Pet Toy",
+        "product_category": "Pets",
+        "core_angle": "Reverse-Envy Cloth-Pull Reveal",
+        "cta_keyword": "",
+        "outlier_multiplier": 124.4,
+        "views_est": 293300,
+        "share_to_like_pct": 91.0,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-THECATWASH7-10_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "0.0s 'Sneakerheads with money please don't hate \ud83e\udd7a\ud83d\udc5f' pulling cloth off Matte-Black EVA Holdy Box -> 4.0s cut to straight-down Signed LeBron 23 floating 22mm under dark purple LED.",
+        "remix_brick_advent": "0.0s FIXED-02 Cloth-Pull off M0_CLOSED_BOX ('Collector bfs please don't hate \ud83e\udd7a\ud83e\uddf1') -> flip open 30-door M1_OPEN_TRAY_30 -> genuine LDraw stadium/vehicle build.",
+        "hook_swap_lines_json": "[\"Cat moms with money please don't hate \ud83e\udd7a\ud83d\ude97\ud83e\uddfc\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:16.756402+00:00",
+        "cuts": [
+          6.75,
+          8.75
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 4.0,
+            "text": "Ready, two, one. Ready, two, one. Ready, two, one. Ready, two, one."
+          }
+        ],
+        "hook_swap_lines": [
+          "Cat moms with money please don't hate \ud83e\udd7a\ud83d\ude97\ud83e\uddfc",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-THECOZYDOODLE-19",
+        "source_url": "https://www.tiktok.com/@thecozydoodle/video/7700239953812311318",
+        "platform": "TikTok",
+        "creator_handle": "@thecozydoodle",
+        "caption": "Link in my profile \ud83d\ude0d\ud83c\udf85\ud83c\udffc #viral #christmas #blanket #cozy #coloring",
+        "hook_pill_ocr": "\u201cBabe, we DON'T need that\u201d \ud83d\ude12  Me: \ud83e\udd29",
+        "spoken_transcript": "Oh",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 2.0, \"text\": \"Oh\"}]",
+        "spoken_language": "en",
+        "duration_sec": 11.03,
+        "cuts_count": 3,
+        "cut_timestamps_json": "[4.0, 5.5, 10.0]",
+        "pacing_cuts_per_10s": 2.72,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Partner-Skeptic Dialogue -> Instant Payoff",
+        "cta_keyword": "",
+        "outlier_multiplier": 107.0,
+        "views_est": 518300,
+        "share_to_like_pct": 26.0,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-THECOZYDOODLE-19_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "0.0s Partner tosses matte-black EVA Holdy box onto bed -> cut to mounted 90\u00b0 bar floating straight-down grail sneaker while partner stares.",
+        "remix_brick_advent": "0.0s Partner hands/tosses M0_CLOSED_BOX onto desk (\"Babe, we DON'T need that\" \ud83d\ude12 / Me: \ud83e\udd29) -> 2.0s open 30-door tray -> punch Door #1 & snap genuine LDraw build.",
+        "hook_swap_lines_json": "[\"\u201cBabe, we DON'T need that\u201d \ud83d\ude12  Me: \ud83e\udd29\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:15:45.212713+00:00",
+        "cuts": [
+          4.0,
+          5.5,
+          10.0
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 2.0,
+            "text": "Oh"
+          }
+        ],
+        "hook_swap_lines": [
+          "\u201cBabe, we DON'T need that\u201d \ud83d\ude12  Me: \ud83e\udd29",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-CULTUREGLOW-11",
+        "source_url": "https://www.tiktok.com/@cultureglow.us/video/7705839448684039455",
+        "platform": "TikTok",
+        "creator_handle": "@cultureglow.us",
+        "caption": "Comment \u201cCULTURE\u201d if you want one \ud83d\udc78\ud83c\udffe\ud83d\ude0d #blackqueen #blackculture #christmas",
+        "hook_pill_ocr": "DO NOT show this to a Black Queen.. \ud83d\ude0d\ud83d\udc78\ud83c\udffe",
+        "spoken_transcript": "Three, two, one, let's see how it's done. One, two, one, let's see how it's done.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 3.0, \"text\": \"Three, two, one, let's see how it's done.\"}, {\"start\": 3.0, \"end\": 10.0, \"text\": \"One, two, one, let's see how it's done.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 15.6,
+        "cuts_count": 1,
+        "cut_timestamps_json": "[14.25]",
+        "pacing_cuts_per_10s": 0.64,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Identity Gatekeep + Friend-Tag Share Bait",
+        "cta_keyword": "CULTURE",
+        "outlier_multiplier": 91.4,
+        "views_est": 369400,
+        "share_to_like_pct": 45.4,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-CULTUREGLOW-11_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "0.0s 'DO NOT show this to a Lakers / Faith collector..' -> open EVA box -> slide 90\u00b0 Holdy onto 2-hole cleat -> straight-down grail float + Comment 'FLOAT'.",
+        "remix_brick_advent": "0.0s 'DO NOT show this to a Muslim / Jewish / Hoops family..' -> open 30-door collector tray -> 3D-CAD heritage landmark build + Comment 'CALENDAR'.",
+        "hook_swap_lines_json": "[\"DO NOT show this to a Black Queen.. \ud83d\ude0d\ud83d\udc78\ud83c\udffe\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:22.237281+00:00",
+        "cuts": [
+          14.25
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 3.0,
+            "text": "Three, two, one, let's see how it's done."
+          },
+          {
+            "start": 3.0,
+            "end": 10.0,
+            "text": "One, two, one, let's see how it's done."
+          }
+        ],
+        "hook_swap_lines": [
+          "DO NOT show this to a Black Queen.. \ud83d\ude0d\ud83d\udc78\ud83c\udffe",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-MERRYMIST2-14",
+        "source_url": "https://www.tiktok.com/@merrymist2/video/7694449345143360799",
+        "platform": "TikTok",
+        "creator_handle": "@merrymist2",
+        "caption": "Gift idea: FOUND \ud83c\udf81 #christmas #homedecor #holidaycountdown #christmasgiftideas",
+        "hook_pill_ocr": "Your new Christmas obsession \ud83c\udf85",
+        "spoken_transcript": "Into the black light of the smoke",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 5.0, \"text\": \"Into the black light of the smoke\"}]",
+        "spoken_language": "en",
+        "duration_sec": 5.75,
+        "cuts_count": 1,
+        "cut_timestamps_json": "[4.75]",
+        "pacing_cuts_per_10s": 1.74,
+        "has_lights_off_drop": 1,
+        "lights_off_sec": 2.25,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Daylight Setup -> Lights-Off Dark LED Reveal",
+        "cta_keyword": "",
+        "outlier_multiplier": 89.6,
+        "views_est": 347400,
+        "share_to_like_pct": 19.1,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-MERRYMIST2-14_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "5-second micro-loop variant of daylight lock -> dark room 3000K/purple LED float.",
+        "remix_brick_advent": "Holiday Village 30-Door Brick Calendar warm window-LED showcase.",
+        "hook_swap_lines_json": "[\"Your new Christmas obsession \ud83c\udf85\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:31.664801+00:00",
+        "cuts": [
+          4.75
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 5.0,
+            "text": "Into the black light of the smoke"
+          }
+        ],
+        "hook_swap_lines": [
+          "Your new Christmas obsession \ud83c\udf85",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-MYROYALSHELF-12",
+        "source_url": "https://www.tiktok.com/@myroyalshelf/video/7715557349687069966",
+        "platform": "TikTok",
+        "creator_handle": "@myroyalshelf",
+        "caption": "Tag a parent who needs this \ud83d\ude0d",
+        "hook_pill_ocr": "Don't show this to parents who's kids love squishes \ud83e\udd29",
+        "spoken_transcript": "Oh my god, I can't believe it's on.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 3.0, \"text\": \"Oh my god, I can't believe it's on.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 13.58,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Collector Shelf / Mini-Figure Display",
+        "product_category": "Collectibles & Gifts",
+        "core_angle": "Identity Gatekeep + Friend-Tag Share Bait",
+        "cta_keyword": "",
+        "outlier_multiplier": 26.8,
+        "views_est": 46800,
+        "share_to_like_pct": 40.7,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-MYROYALSHELF-12_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "0.0s Tap Holdy box on shelf -> lift inner EVA foam tray showing 90\u00b0 bar, silver cup & 6x N52 discs -> straight-down sneaker float.",
+        "remix_brick_advent": "1:1 Direct Blueprint \u2014 0.0s tap M0_CLOSED_BOX on shelf -> 1.8s flip lid to M1_OPEN_TRAY_30 -> 5.0s punch Door #1 & click genuine LDraw bricks -> 'Tag a [Niche] fan who needs this'.",
+        "hook_swap_lines_json": "[\"Don't show this to parents who's kids love squishes \ud83e\udd29\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:26.618341+00:00",
+        "cuts": [],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 3.0,
+            "text": "Oh my god, I can't believe it's on."
+          }
+        ],
+        "hook_swap_lines": [
+          "Don't show this to parents who's kids love squishes \ud83e\udd29",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-PUFFDOODLE-01",
+        "source_url": "https://www.tiktok.com/@puff.doodle",
+        "platform": "TikTok",
+        "creator_handle": "@puff.doodle",
+        "caption": "Comment \"Draw\" if you want this! \ud83c\udfa8\ud83c\udf08 #giftideas #usa #drawing #kidstoys",
+        "hook_pill_ocr": "POV: You found the only toy keeping kids off iPads for 3 hours \ud83d\ude2d\ud83c\udfa8",
+        "spoken_transcript": "",
+        "transcript_segments_json": "[]",
+        "spoken_language": "en",
+        "duration_sec": 14.0,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Screen-Free Tactile Kids Toy",
+        "product_category": "Kids & Parenting",
+        "core_angle": "POV Gift-Packing / Tactile ASMR Proof",
+        "cta_keyword": "DRAW",
+        "outlier_multiplier": 14.8,
+        "views_est": 1420000,
+        "share_to_like_pct": 36.4,
+        "storyboard_thumb_url": "",
+        "mp4_dropped": 1,
+        "remix_holdy": "0.0s Walk up to empty Holdy bar -> lift Signed LeBron straight-down into 22mm air gap -> spin flick -> Comment 'FLOAT' for link.",
+        "remix_brick_advent": "0.0s Punch perforated Door 14 -> pour genuine bricks -> 3-cut fast snap into miniature stadium -> Comment 'BUILD' for 30-day calendar.",
+        "hook_swap_lines_json": "[\"POV: You found the only toy keeping kids off iPads for 3 hours \ud83d\ude2d\ud83c\udfa8\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:39.638238+00:00",
+        "cuts": [],
+        "segments": [],
+        "hook_swap_lines": [
+          "POV: You found the only toy keeping kids off iPads for 3 hours \ud83d\ude2d\ud83c\udfa8",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-MUSICPUNCH-06",
+        "source_url": "https://www.tiktok.com/@factoryfornailsco?lang=en#musicpunch",
+        "platform": "TikTok",
+        "creator_handle": "@musicpunch",
+        "caption": "LINK IN BIO \ud83e\udd4a Such a great gift for anyone in the house. Kids, adults, everyone loves it \ud83c\udfb6 #boxingmachine",
+        "hook_pill_ocr": "Best wall install I ever put in my room \ud83e\udd4a\ud83d\udd25",
+        "spoken_transcript": "",
+        "transcript_segments_json": "[]",
+        "spoken_language": "en",
+        "duration_sec": 29.0,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Immediate 0.0s Physical Curiosity -> Demo",
+        "cta_keyword": "",
+        "outlier_multiplier": 9.3,
+        "views_est": 390000,
+        "share_to_like_pct": 15.5,
+        "storyboard_thumb_url": "",
+        "mp4_dropped": 1,
+        "remix_holdy": "Format 05 Setup + Reveal: press white 3M strips & 2-hole cleat onto drywall -> slide 90\u00b0 outward Holdy bar down -> float straight-down sneaker on 808 drop!",
+        "remix_brick_advent": "Championship Boxing 30-Door Brick Calendar cross-promo for combat-sports fans.",
+        "hook_swap_lines_json": "[\"Best wall install I ever put in my room \ud83e\udd4a\ud83d\udd25\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:44.019263+00:00",
+        "cuts": [],
+        "segments": [],
+        "hook_swap_lines": [
+          "Best wall install I ever put in my room \ud83e\udd4a\ud83d\udd25",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-BYVEELORAA-09",
+        "source_url": "https://www.tiktok.com/@byveeloraa",
+        "platform": "TikTok",
+        "creator_handle": "@byveeloraa",
+        "caption": "Mi padre vive solo y ha sufrido varias ca\u00eddas en casa. Esto es lo que hicimos para no volver a pasar por eso.",
+        "hook_pill_ocr": "Mi padre vive solo\u2026 esto nos dio tranquilidad \ud83d\ude4f\u2764\ufe0f",
+        "spoken_transcript": "",
+        "transcript_segments_json": "[]",
+        "spoken_language": "en",
+        "duration_sec": 18.0,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Pet Self-Wash / Autonomous Pet Toy",
+        "product_category": "Pets",
+        "core_angle": "Zero-Text Raw Pain -> 1-Click Hardware Fix",
+        "cta_keyword": "",
+        "outlier_multiplier": 8.8,
+        "views_est": 185000,
+        "share_to_like_pct": 26.4,
+        "storyboard_thumb_url": "",
+        "mp4_dropped": 1,
+        "remix_holdy": "Format 09 Family Crystal Photo Block & Format 12 Faith Nightlight translated into Spanish/French/Arabic burner accounts!",
+        "remix_brick_advent": "Multilingual EN/FR/AR/ES niche brick calendar rollout.",
+        "hook_swap_lines_json": "[\"Mi padre vive solo\u2026 esto nos dio tranquilidad \ud83d\ude4f\u2764\ufe0f\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:52.138755+00:00",
+        "cuts": [],
+        "segments": [],
+        "hook_swap_lines": [
+          "Mi padre vive solo\u2026 esto nos dio tranquilidad \ud83d\ude4f\u2764\ufe0f",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-CROWNGLOW-02",
+        "source_url": "https://www.tiktok.com/@crownglow.us",
+        "platform": "TikTok",
+        "creator_handle": "@crownglow.us",
+        "caption": "Send this to a book girly!! \ud83e\udd2d\ud83d\udcda\ud83d\udc96 #bookworm #bookish #bookshelf (Geo: Los Angeles, CA)",
+        "hook_pill_ocr": "Send this to a book girly who needs this on her shelf \ud83e\udd2d\ud83d\udcda",
+        "spoken_transcript": "",
+        "transcript_segments_json": "[]",
+        "spoken_language": "en",
+        "duration_sec": 12.0,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Identity Gatekeep + Friend-Tag Share Bait",
+        "cta_keyword": "",
+        "outlier_multiplier": 8.4,
+        "views_est": 94000,
+        "share_to_like_pct": 57.1,
+        "storyboard_thumb_url": "",
+        "mp4_dropped": 1,
+        "remix_holdy": "Send this to a LeBron / Sneakerhead bf!! \ud83d\udc51\ud83d\ude2d (165cm walk-up -> straight-down 22mm float -> lights off purple glow).",
+        "remix_brick_advent": "Send this to a BookTok / Romantasy girly!! \ud83d\udcda\u2728 (30-door BookTok Library brick calendar shelf glow).",
+        "hook_swap_lines_json": "[\"Send this to a book girly who needs this on her shelf \ud83e\udd2d\ud83d\udcda\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:39.638238+00:00",
+        "cuts": [],
+        "segments": [],
+        "hook_swap_lines": [
+          "Send this to a book girly who needs this on her shelf \ud83e\udd2d\ud83d\udcda",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-KINETIQMAGIC-03",
+        "source_url": "https://www.instagram.com/reels/Dg9mKW9vGNU/",
+        "platform": "IG Reels",
+        "creator_handle": "@kinetiqmagic",
+        "caption": "Comment Telekinesis If You Want To Get One For Yourself Too \ud83d\ude01\u2764\ufe0f #telekinesis #strangerthingsfan",
+        "hook_pill_ocr": "My roommate still thinks our apartment is haunted \ud83d\ude2d\ud83e\uddf2",
+        "spoken_transcript": "Oh, no! Oh, no! Oh, no!",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 5.0, \"text\": \"Oh, no!\"}, {\"start\": 5.0, \"end\": 10.0, \"text\": \"Oh, no!\"}, {\"start\": 10.0, \"end\": 13.0, \"text\": \"Oh, no!\"}]",
+        "spoken_language": "en",
+        "duration_sec": 13.53,
+        "cuts_count": 5,
+        "cut_timestamps_json": "[2.13, 4.27, 7.73, 10.93, 12.53]",
+        "pacing_cuts_per_10s": 3.7,
+        "has_lights_off_drop": 1,
+        "lights_off_sec": 7.2,
+        "viral_product_detected": "Levitating Magnetic Display Gadget",
+        "product_category": "Room Decor / Levitation",
+        "core_angle": "Daylight Setup -> Lights-Off Dark LED Reveal",
+        "cta_keyword": "",
+        "outlier_multiplier": 8.1,
+        "views_est": 118000,
+        "share_to_like_pct": 41.3,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-KINETIQMAGIC-03_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "1:1 Direct Match \u2014 pass thin card / finger through the 22mm air gap above straight-down LeBron 23 -> walk back to doorway switch.",
+        "remix_brick_advent": "Day-31 Master Combiner build levitating on Holdy bar for ultimate crossover reel.",
+        "hook_swap_lines_json": "[\"My roommate still thinks our apartment is haunted \ud83d\ude2d\ud83e\uddf2\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:44.018256+00:00",
+        "cuts": [
+          2.13,
+          4.27,
+          7.73,
+          10.93,
+          12.53
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 5.0,
+            "text": "Oh, no!"
+          },
+          {
+            "start": 5.0,
+            "end": 10.0,
+            "text": "Oh, no!"
+          },
+          {
+            "start": 10.0,
+            "end": 13.0,
+            "text": "Oh, no!"
+          }
+        ],
+        "hook_swap_lines": [
+          "My roommate still thinks our apartment is haunted \ud83d\ude2d\ud83e\uddf2",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-HEROSTACK-IRON-23",
+        "source_url": "https://www.instagram.com/reels/Dg8Xtj-hMzm/",
+        "platform": "IG Reels",
+        "creator_handle": "@herostack.co",
+        "caption": "Comment \"IRON\" for the link \ud83c\udf81\ud83d\udd25 4 mugs, 1 hero. Looks good in every room \ud83d\udc40 #marvel #doomsday #ironman #christmas #mug",
+        "hook_pill_ocr": "Marvel fans don't ask, they just buy it \ud83d\ude02\ud83c\udf81",
+        "spoken_transcript": "",
+        "transcript_segments_json": "[]",
+        "spoken_language": "en",
+        "duration_sec": 9.12,
+        "cuts_count": 6,
+        "cut_timestamps_json": "[2.5, 3.25, 4.0, 5.0, 6.0, 7.5]",
+        "pacing_cuts_per_10s": 6.58,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Immediate 0.0s Physical Curiosity -> Demo",
+        "cta_keyword": "IRON",
+        "outlier_multiplier": 7.6,
+        "views_est": 29500,
+        "share_to_like_pct": 38.1,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-HEROSTACK-IRON-23_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "0.0s \"Sneakerheads don't ask, they just buy it \ud83d\ude02\ud83d\udc5f\" lifting 90\u00b0 Holdy bar out of matte-black EVA foam box -> straight-down float.",
+        "remix_brick_advent": "0.0s \"[Niche] fans don't ask, they just buy it \ud83d\ude02\ud83c\udf81\" lifting M1_OPEN_TRAY_30 collector box -> 4-stage Day-31 combiner build + Comment \"BUILD\".",
+        "hook_swap_lines_json": "[\"Marvel fans don't ask, they just buy it \ud83d\ude02\ud83c\udf81\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:06.410065+00:00",
+        "cuts": [
+          2.5,
+          3.25,
+          4.0,
+          5.0,
+          6.0,
+          7.5
+        ],
+        "segments": [],
+        "hook_swap_lines": [
+          "Marvel fans don't ask, they just buy it \ud83d\ude02\ud83c\udf81",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-GRIDMIST-07",
+        "source_url": "https://www.instagram.com/reels/Dg-vOd1t6qP/",
+        "platform": "IG Reels",
+        "creator_handle": "@_gridmist_",
+        "caption": "Dark room LED mist diffuser aesthetic desk/bedroom upgrade \u2728\ud83d\udca8 #roomdecor #humidifier #ledsetup",
+        "hook_pill_ocr": "Wait until I turn the bedroom lights off\u2026 \ud83d\ude33\ud83d\udca8",
+        "spoken_transcript": "Let me all out for my boy",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 2.0, \"text\": \"Let me all out for my boy\"}]",
+        "spoken_language": "en",
+        "duration_sec": 14.28,
+        "cuts_count": 2,
+        "cut_timestamps_json": "[4.32, 7.44]",
+        "pacing_cuts_per_10s": 1.4,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Daylight Setup -> Lights-Off Dark LED Reveal",
+        "cta_keyword": "",
+        "outlier_multiplier": 7.5,
+        "views_est": 165000,
+        "share_to_like_pct": 27.5,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-GRIDMIST-07_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "Validates lights-on -> switch-off dark LED reveal as the #1 dark-room gadget conversion mechanic on IG Reels right now.",
+        "remix_brick_advent": "Adapt 'Daylight Setup -> Lights-Off Dark LED Reveal' for Brick Advent Calendars: open on locked M0_CLOSED_BOX -> flip open 30-door tray M1_OPEN_TRAY_30 -> build click reveal + Comment \"BUILD\".",
+        "hook_swap_lines_json": "[\"Wait until I turn the bedroom lights off\u2026 \ud83d\ude33\ud83d\udca8\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:47.501280+00:00",
+        "cuts": [
+          4.32,
+          7.44
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 2.0,
+            "text": "Let me all out for my boy"
+          }
+        ],
+        "hook_swap_lines": [
+          "Wait until I turn the bedroom lights off\u2026 \ud83d\ude33\ud83d\udca8",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-ANIFINDS-05",
+        "source_url": "https://www.tiktok.com/@factoryfornailsco?lang=en#anifinds",
+        "platform": "TikTok",
+        "creator_handle": "@anifinds",
+        "caption": "Comment \u201cBABY\u201d if you want yours \ud83d\ude02 I think I found the best stroller yet #babystroller #momfinds #amazonfinds",
+        "hook_pill_ocr": "POV: Your husband finally approves a baby purchase \ud83d\ude02\ud83d\udc4f",
+        "spoken_transcript": "",
+        "transcript_segments_json": "[]",
+        "spoken_language": "en",
+        "duration_sec": 11.0,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Screen-Free Tactile Kids Toy",
+        "product_category": "Kids & Parenting",
+        "core_angle": "Partner-Skeptic Dialogue -> Instant Payoff",
+        "cta_keyword": "BABY",
+        "outlier_multiplier": 7.3,
+        "views_est": 112000,
+        "share_to_like_pct": 14.6,
+        "storyboard_thumb_url": "",
+        "mp4_dropped": 1,
+        "remix_holdy": "Format 10 Sentimental Baby/Toddler First Sneaker floating straight-down under Holdy ('Comment BABY for nursery link').",
+        "remix_brick_advent": "11-second rapid 1-door tear + build click loop targeting 135% average watch duration.",
+        "hook_swap_lines_json": "[\"POV: Your husband finally approves a baby purchase \ud83d\ude02\ud83d\udc4f\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:44.018256+00:00",
+        "cuts": [],
+        "segments": [],
+        "hook_swap_lines": [
+          "POV: Your husband finally approves a baby purchase \ud83d\ude02\ud83d\udc4f",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-HEROSTACK-15",
+        "source_url": "https://www.instagram.com/reels/Dg-keYzAHjt/",
+        "platform": "IG Reels",
+        "creator_handle": "@herostack.co",
+        "caption": "Comment \"SPIDER\" for the link \ud83c\udf81\ud83d\udd25 #spiderman #marvel #christmas #mug #giftsforhim",
+        "hook_pill_ocr": "DON'T show this to a Spider-Man fan \ud83d\ude0d\ud83c\udf84",
+        "spoken_transcript": "I don't care about the present",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 8.0, \"text\": \"I don't care about the present\"}]",
+        "spoken_language": "en",
+        "duration_sec": 9.79,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Identity Gatekeep + Friend-Tag Share Bait",
+        "cta_keyword": "SPIDER",
+        "outlier_multiplier": 7.2,
+        "views_est": 28000,
+        "share_to_like_pct": 33.3,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-HEROSTACK-15_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "Stack/swap 3 collector items sequentially under a 3-Bar Outward Trio Wall.",
+        "remix_brick_advent": "1:1 Fit for Day-31 Master Combiner & 4-stage progressive CAD assembly shots (base -> chassis -> walls -> roof click + Comment 'BUILD').",
+        "hook_swap_lines_json": "[\"DON'T show this to a Spider-Man fan \ud83d\ude0d\ud83c\udf84\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:33.303546+00:00",
+        "cuts": [],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 8.0,
+            "text": "I don't care about the present"
+          }
+        ],
+        "hook_swap_lines": [
+          "DON'T show this to a Spider-Man fan \ud83d\ude0d\ud83c\udf84",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-BLOOMSWING-16",
+        "source_url": "https://www.instagram.com/reels/Dg-w0UFA04D/",
+        "platform": "IG Reels",
+        "creator_handle": "@bloomswing.co",
+        "caption": "Comment \u201cSWING\u201d if you want one! \ud83e\udd23\ud83d\ude02 #usa #fyp #giftideas #christmasgiftideas",
+        "hook_pill_ocr": "Send this to somebody who will absolutely do this with you \ud83d\ude2d\ud83d\ude02",
+        "spoken_transcript": "Three, two, one. Let's see how it comes out.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 3.0, \"text\": \"Three, two, one.\"}, {\"start\": 3.0, \"end\": 5.0, \"text\": \"Let's see how it comes out.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 14.37,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Identity Gatekeep + Friend-Tag Share Bait",
+        "cta_keyword": "SWING",
+        "outlier_multiplier": 7.0,
+        "views_est": 31000,
+        "share_to_like_pct": 45.0,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-BLOOMSWING-16_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "Blanket pull off Holdy box -> cut to mounted 90\u00b0 bar floating straight-down sneaker with roommate reaction.",
+        "remix_brick_advent": "Confirms Cloth-Pull Retail Box Reveal (FIXED-02) is actively running across BOTH TikTok (@thecatwash7) and IG Reels (@bloomswing.co) today.",
+        "hook_swap_lines_json": "[\"Send this to somebody who will absolutely do this with you \ud83d\ude2d\ud83d\ude02\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:35.296620+00:00",
+        "cuts": [],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 3.0,
+            "text": "Three, two, one."
+          },
+          {
+            "start": 3.0,
+            "end": 5.0,
+            "text": "Let's see how it comes out."
+          }
+        ],
+        "hook_swap_lines": [
+          "Send this to somebody who will absolutely do this with you \ud83d\ude2d\ud83d\ude02",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-PAWGLOWUSA-21",
+        "source_url": "https://www.tiktok.com/@pawglow.usa/video/7711900172908891406",
+        "platform": "TikTok",
+        "creator_handle": "@pawglow.usa",
+        "caption": "Comment \u201cPaw\u201d if you want it!\ud83c\udf84\ud83d\udc36 #christmas #dog #doglover #christmasdog",
+        "hook_pill_ocr": "Do NOT let a DOG MOM See this... \ud83d\ude0d\ud83c\udf84\ud83d\udc36",
+        "spoken_transcript": "\u9019\u8f29\u5b50\u5c31\u8981\u96e2 \u5f85\u6703\u5152\u6709\u8da3",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 3.04, \"text\": \"\u9019\u8f29\u5b50\u5c31\u8981\u96e2\"}, {\"start\": 3.04, \"end\": 4.84, \"text\": \"\u5f85\u6703\u5152\u6709\u8da3\"}]",
+        "spoken_language": "zh",
+        "duration_sec": 10.18,
+        "cuts_count": 3,
+        "cut_timestamps_json": "[4.75, 7.25, 8.5]",
+        "pacing_cuts_per_10s": 2.95,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Identity Gatekeep + Friend-Tag Share Bait",
+        "cta_keyword": "PAW",
+        "outlier_multiplier": 7.0,
+        "views_est": 3316,
+        "share_to_like_pct": 22.4,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-PAWGLOWUSA-21_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "Confirms the `*glow.us` / `*glow.usa` multi-burner naming blueprint \u2014 spin dedicated persona burners (`Do NOT let a SNEAKERHEAD / FAITH MOM See this...`) with 10s Comment-to-DM loops.",
+        "remix_brick_advent": "Dedicated niche burners per calendar edition (`Do NOT let a [Niche] Mom/BF See this...` + Comment \"DOOR\").",
+        "hook_swap_lines_json": "[\"Do NOT let a DOG MOM See this... \ud83d\ude0d\ud83c\udf84\ud83d\udc36\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:15:56.476238+00:00",
+        "cuts": [
+          4.75,
+          7.25,
+          8.5
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 3.04,
+            "text": "\u9019\u8f29\u5b50\u5c31\u8981\u96e2"
+          },
+          {
+            "start": 3.04,
+            "end": 4.84,
+            "text": "\u5f85\u6703\u5152\u6709\u8da3"
+          }
+        ],
+        "hook_swap_lines": [
+          "Do NOT let a DOG MOM See this... \ud83d\ude0d\ud83c\udf84\ud83d\udc36",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-THEFANVAULT-08",
+        "source_url": "https://www.instagram.com/reels/Dg-I-PZIxWe/",
+        "platform": "IG Reels",
+        "creator_handle": "@thefanvault_us",
+        "caption": "Collector fandom display vault (.us handle) \ud83c\udfc6\ud83d\udd25 #nba #sneakerhead #collectibles #usa",
+        "hook_pill_ocr": "Don't show this to a sports collector \ud83d\udd25\ud83c\udfc6",
+        "spoken_transcript": "5 problems on the product that will make 1 minute in 27. The last one is the total game changer. The first is the magnetic phone fill light. Tide off dark photos. This compact light attaches magnetically to your phone and provides soft adjustable lighting for better shots. Perfect for content creators and vloggers. The second is the magnetic infinite key holder. Always losing your keys. Its magnetic holder keeps keys organized while building LED lighting creates a stylish display. Perfect for car enthusiasts and gadgets lovers. The third is the Android 7Dic Board of All-Inner gadgets. This customer 7Dic combines both both computing with a futuristic design, making everyday tech more unique. Perfect for tech lovers and creators. Follow me in comment 107. I will send you training product leads personally.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 3.68, \"text\": \"5 problems on the product that will make 1 minute in 27.\"}, {\"start\": 3.68, \"end\": 5.6, \"text\": \"The last one is the total game changer.\"}, {\"start\": 5.6, \"end\": 7.88, \"text\": \"The first is the magnetic phone fill light.\"}, {\"start\": 7.88, \"end\": 9.28, \"text\": \"Tide off dark photos.\"}, {\"start\": 9.28, \"end\": 14.8, \"text\": \"This compact light attaches magnetically to your phone and provides soft adjustable lighting\"}, {\"start\": 14.8, \"end\": 15.92, \"text\": \"for better shots.\"}, {\"start\": 15.92, \"end\": 18.72, \"text\": \"Perfect for content creators and vloggers.\"}, {\"start\": 18.72, \"end\": 21.64, \"text\": \"The second is the magnetic infinite key holder.\"}, {\"start\": 21.64, \"end\": 23.2, \"text\": \"Always losing your keys.\"}, {\"start\": 23.2, \"end\": 29.84, \"text\": \"Its magnetic holder keeps keys organized while building LED lighting creates a stylish display.\"}, {\"start\": 29.84, \"end\": 32.84, \"text\": \"Perfect for car enthusiasts and gadgets lovers.\"}, {\"start\": 32.84, \"end\": 36.84, \"text\": \"The third is the Android 7Dic Board of All-Inner gadgets.\"}, {\"start\": 36.84, \"end\": 41.76, \"text\": \"This customer 7Dic combines both both computing with a futuristic design, making everyday\"}, {\"start\": 41.76, \"end\": 42.76, \"text\": \"tech more unique.\"}, {\"start\": 42.76, \"end\": 45.12, \"text\": \"Perfect for tech lovers and creators.\"}, {\"start\": 45.12, \"end\": 47.08, \"text\": \"Follow me in comment 107.\"}, {\"start\": 47.08, \"end\": 49.28, \"text\": \"I will send you training product leads personally.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 49.43,
+        "cuts_count": 14,
+        "cut_timestamps_json": "[5.6, 8.27, 12.0, 18.93, 27.2, 28.27, 31.2, 32.27, 33.07, 35.2, 36.8, 40.53, 43.47, 45.33]",
+        "pacing_cuts_per_10s": 2.83,
+        "has_lights_off_drop": 1,
+        "lights_off_sec": 18.4,
+        "viral_product_detected": "Levitating Magnetic Display Gadget",
+        "product_category": "Room Decor / Levitation",
+        "core_angle": "Identity Gatekeep + Friend-Tag Share Bait",
+        "cta_keyword": "",
+        "outlier_multiplier": 6.9,
+        "views_est": 134000,
+        "share_to_like_pct": 29.9,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-THEFANVAULT-08_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "Exact match for Signed Lakers LeBron 23 (Royal Purple LED), Signed Jordan 1 (Crimson Red LED), and PHL-PSA-VAULT graded slab carrier!",
+        "remix_brick_advent": "Hoops Basketball & Sneakerhead Jordans Vault 30-Door Brick Calendars.",
+        "hook_swap_lines_json": "[\"Don't show this to a sports collector \ud83d\udd25\ud83c\udfc6\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:52.138755+00:00",
+        "cuts": [
+          5.6,
+          8.27,
+          12.0,
+          18.93,
+          27.2,
+          28.27,
+          31.2,
+          32.27,
+          33.07,
+          35.2,
+          36.8,
+          40.53,
+          43.47,
+          45.33
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 3.68,
+            "text": "5 problems on the product that will make 1 minute in 27."
+          },
+          {
+            "start": 3.68,
+            "end": 5.6,
+            "text": "The last one is the total game changer."
+          },
+          {
+            "start": 5.6,
+            "end": 7.88,
+            "text": "The first is the magnetic phone fill light."
+          },
+          {
+            "start": 7.88,
+            "end": 9.28,
+            "text": "Tide off dark photos."
+          },
+          {
+            "start": 9.28,
+            "end": 14.8,
+            "text": "This compact light attaches magnetically to your phone and provides soft adjustable lighting"
+          },
+          {
+            "start": 14.8,
+            "end": 15.92,
+            "text": "for better shots."
+          },
+          {
+            "start": 15.92,
+            "end": 18.72,
+            "text": "Perfect for content creators and vloggers."
+          },
+          {
+            "start": 18.72,
+            "end": 21.64,
+            "text": "The second is the magnetic infinite key holder."
+          },
+          {
+            "start": 21.64,
+            "end": 23.2,
+            "text": "Always losing your keys."
+          },
+          {
+            "start": 23.2,
+            "end": 29.84,
+            "text": "Its magnetic holder keeps keys organized while building LED lighting creates a stylish display."
+          },
+          {
+            "start": 29.84,
+            "end": 32.84,
+            "text": "Perfect for car enthusiasts and gadgets lovers."
+          },
+          {
+            "start": 32.84,
+            "end": 36.84,
+            "text": "The third is the Android 7Dic Board of All-Inner gadgets."
+          },
+          {
+            "start": 36.84,
+            "end": 41.76,
+            "text": "This customer 7Dic combines both both computing with a futuristic design, making everyday"
+          },
+          {
+            "start": 41.76,
+            "end": 42.76,
+            "text": "tech more unique."
+          },
+          {
+            "start": 42.76,
+            "end": 45.12,
+            "text": "Perfect for tech lovers and creators."
+          },
+          {
+            "start": 45.12,
+            "end": 47.08,
+            "text": "Follow me in comment 107."
+          },
+          {
+            "start": 47.08,
+            "end": 49.28,
+            "text": "I will send you training product leads personally."
+          }
+        ],
+        "hook_swap_lines": [
+          "Don't show this to a sports collector \ud83d\udd25\ud83c\udfc6",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-GRUMPYPRESS-17",
+        "source_url": "https://www.instagram.com/reels/Dg-PdPHII1u/",
+        "platform": "IG Reels",
+        "creator_handle": "@grumpypress",
+        "caption": "Comment \u201cGRUMPY\u201d if you want one \ud83d\ude3c #grumpycat #officehumor #deskdecor",
+        "hook_pill_ocr": "Grumpy cat fans, this one's for you \ud83e\udd23",
+        "spoken_transcript": "What do you want? What?",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 6.0, \"text\": \"What do you want?\"}, {\"start\": 6.0, \"end\": 11.0, \"text\": \"What?\"}]",
+        "spoken_language": "en",
+        "duration_sec": 11.43,
+        "cuts_count": 2,
+        "cut_timestamps_json": "[2.93, 8.8]",
+        "pacing_cuts_per_10s": 1.75,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Pet Self-Wash / Autonomous Pet Toy",
+        "product_category": "Pets",
+        "core_angle": "Immediate 0.0s Physical Curiosity -> Demo",
+        "cta_keyword": "GRUMPY",
+        "outlier_multiplier": 6.9,
+        "views_est": 42000,
+        "share_to_like_pct": 27.3,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-GRUMPYPRESS-17_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "Office desk / shelf floating collectible reveal with coworker double-take.",
+        "remix_brick_advent": "Office / Desk Humor 30-Door Calendar & future Adult-Humor Brick Brand kinetic desk builds.",
+        "hook_swap_lines_json": "[\"Grumpy cat fans, this one's for you \ud83e\udd23\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:39.638238+00:00",
+        "cuts": [
+          2.93,
+          8.8
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 6.0,
+            "text": "What do you want?"
+          },
+          {
+            "start": 6.0,
+            "end": 11.0,
+            "text": "What?"
+          }
+        ],
+        "hook_swap_lines": [
+          "Grumpy cat fans, this one's for you \ud83e\udd23",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-FREEDOMBEAM-04",
+        "source_url": "https://www.tiktok.com/@factoryfornailsco?lang=en#freedombeam",
+        "platform": "TikTok",
+        "creator_handle": "@freedombeam",
+        "caption": "Comment \"Frost\" if you need one #christmas #winter #car (Flagged: Contains AI-generated media)",
+        "hook_pill_ocr": "Why is nobody talking about this winter car hack?! \u2744\ufe0f\ud83d\ude97",
+        "spoken_transcript": "",
+        "transcript_segments_json": "[]",
+        "spoken_language": "en",
+        "duration_sec": 13.0,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "Immediate 0.0s Physical Curiosity -> Demo",
+        "cta_keyword": "FROST",
+        "outlier_multiplier": 6.5,
+        "views_est": 64000,
+        "share_to_like_pct": 12.4,
+        "storyboard_thumb_url": "",
+        "mp4_dropped": 1,
+        "remix_holdy": "Proves why our `strip_and_verify_ai_markers.py` + `<35%` iPhone ISP pass is mandatory\u2014FreedomBeam left C2PA/Lavf metadata intact so TikTok stamped 'Contains AI-generated media' and throttled share rate to 12.4%!",
+        "remix_brick_advent": "Adapt 'Immediate 0.0s Physical Curiosity -> Demo' for Brick Advent Calendars: open on locked M0_CLOSED_BOX -> flip open 30-door tray M1_OPEN_TRAY_30 -> build click reveal + Comment \"FROST\".",
+        "hook_swap_lines_json": "[\"Why is nobody talking about this winter car hack?! \u2744\ufe0f\ud83d\ude97\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:44.018256+00:00",
+        "cuts": [],
+        "segments": [],
+        "hook_swap_lines": [
+          "Why is nobody talking about this winter car hack?! \u2744\ufe0f\ud83d\ude97",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-IG-PAWCH-24",
+        "source_url": "https://www.instagram.com/reels/Dg-5PH6K0FJ/",
+        "platform": "IG Reels",
+        "creator_handle": "@pawch",
+        "caption": "Comment \u201cALANI\u201d if your bestie needs one! \ud83e\ude77\ud83c\udf84 #alaninu #alaniplushie",
+        "hook_pill_ocr": "POV: packing an Alani plushie for your bestie \ud83c\udf81\ud83c\udf84",
+        "spoken_transcript": "I don't want a lot of Christmas, there is just more thing I need.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 7.0, \"text\": \"I don't want a lot of Christmas, there is just more thing I need.\"}]",
+        "spoken_language": "en",
+        "duration_sec": 7.2,
+        "cuts_count": 1,
+        "cut_timestamps_json": "[4.0]",
+        "pacing_cuts_per_10s": 1.39,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "LED Mist / Night-Light Room Gadget",
+        "product_category": "LED & Ambient Decor",
+        "core_angle": "POV Gift-Packing / Tactile ASMR Proof",
+        "cta_keyword": "ALANI",
+        "outlier_multiplier": 4.4,
+        "views_est": 4200,
+        "share_to_like_pct": 38.9,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-IG-PAWCH-24_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "Order-packing EVA foam tray (bar + cleat + white 3M strips + silver cup + 6x N52 discs) fulfillment ASMR.",
+        "remix_brick_advent": "\"POV: packing 30 custom brick bags into our [Niche] calendar \ud83c\udf81\ud83e\uddf1\" behind-the-scenes kitting B-roll.",
+        "hook_swap_lines_json": "[\"POV: packing an Alani plushie for your bestie \ud83c\udf81\ud83c\udf84\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:08.405297+00:00",
+        "cuts": [
+          4.0
+        ],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 7.0,
+            "text": "I don't want a lot of Christmas, there is just more thing I need."
+          }
+        ],
+        "hook_swap_lines": [
+          "POV: packing an Alani plushie for your bestie \ud83c\udf81\ud83c\udf84",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      },
+      {
+        "dna_id": "ORG-TT-GRINCHKLING-22",
+        "source_url": "https://www.tiktok.com/@grinchklingco/video/7709248559656291597",
+        "platform": "TikTok",
+        "creator_handle": "@grinchklingco",
+        "caption": "Comment \u201cGRINCH\u201d if you need one!\ud83e\udee3\ud83d\udc9a#grinch",
+        "hook_pill_ocr": "Every Biker NEEDS this \ud83d\ude02\ud83d\udc9a",
+        "spoken_transcript": ". , \ub418. , \uc65c, \uc65c. , \uc65c, \uc65c, \uc65c, \uc65c.",
+        "transcript_segments_json": "[{\"start\": 0.0, \"end\": 2.9, \"text\": \".\"}, {\"start\": 7.14, \"end\": 9.08, \"text\": \", \ub418.\"}, {\"start\": 10.62, \"end\": 11.66, \"text\": \", \uc65c, \uc65c.\"}, {\"start\": 11.98, \"end\": 14.14, \"text\": \", \uc65c, \uc65c, \uc65c, \uc65c.\"}]",
+        "spoken_language": "ko",
+        "duration_sec": 16.17,
+        "cuts_count": 0,
+        "cut_timestamps_json": "[]",
+        "pacing_cuts_per_10s": 0.0,
+        "has_lights_off_drop": 0,
+        "lights_off_sec": null,
+        "viral_product_detected": "Collector Shelf / Mini-Figure Display",
+        "product_category": "Collectibles & Gifts",
+        "core_angle": "Immediate 0.0s Physical Curiosity -> Demo",
+        "cta_keyword": "GRINCH",
+        "outlier_multiplier": 1.2,
+        "views_est": 48100,
+        "share_to_like_pct": 32.0,
+        "storyboard_thumb_url": "./media/dna-thumbs/ORG-TT-GRINCHKLING-22_strip.jpg",
+        "mp4_dropped": 0,
+        "remix_holdy": "\"Every Sneakerhead NEEDS this \ud83d\ude02\ud83d\udc5f\" \u2014 0.0s mount sneaker straight-down into 22mm magnetic air lock.",
+        "remix_brick_advent": "\"Every Car Guy / Biker NEEDS this \ud83d\ude02\ud83c\udfce\ufe0f\" \u2014 Motorsports & Superbike 30-Door Brick Calendar.",
+        "hook_swap_lines_json": "[\"Every Biker NEEDS this \ud83d\ude02\ud83d\udc9a\", \"\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728\", \"Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2\"]",
+        "decoded_at": "2026-12-15T22:16:04.502889+00:00",
+        "cuts": [],
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 2.9,
+            "text": "."
+          },
+          {
+            "start": 7.14,
+            "end": 9.08,
+            "text": ", \ub418."
+          },
+          {
+            "start": 10.62,
+            "end": 11.66,
+            "text": ", \uc65c, \uc65c."
+          },
+          {
+            "start": 11.98,
+            "end": 14.14,
+            "text": ", \uc65c, \uc65c, \uc65c, \uc65c."
+          }
+        ],
+        "hook_swap_lines": [
+          "Every Biker NEEDS this \ud83d\ude02\ud83d\udc9a",
+          "\u201cBabe you don't need another display...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2728",
+          "Wait until the lights turn off\u2026 \ud83d\ude33\ud83e\uddf2"
+        ]
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "concept_id": "CONCEPT-HOLDY-F01",
+      "brand_slug": "pheeloa",
+      "title": "The Holdy Format 01 \u2014 Straight-Down Walk-Back Lights-Off Reveal (v19 Room-Locked)",
+      "source_dna_id": "ORG-TT-BRRLATTE-18",
+      "source_url": "https://pheeloa.com",
+      "master_body_path": "C:\\Users\\risky\\OpenBot\\Shared\\pheeloa-levitation-ads\\format1-canonical-ref\\format1_canonical_movement_ref.mp4",
+      "brief_markdown": "1) 0.0s-2.5s Swapped Viral Hook Pill -> 2) 5s Smooth 25deg/s Plumb Spin -> 3) 7s Hallway Switch Walk-Back -> 4) Dark LED Bass-Drop Reveal + Comment 'FLOAT'.",
+      "hook_scripts_json": "[\"POV: DO NOT show this to a sneakerhead\", \"Babe you don't need another shoe display... Me:\", \"Wait until I turn the bedroom lights off...\", \"Sneakerheads with money please don't hate\", \"My roommate still thinks our room is haunted\"]",
+      "angle_tag": "Lights-Off Reveal + Partner Objection",
+      "autopilot_enabled": 1,
+      "daily_target_ads": 40,
+      "status": "autopilot_active",
+      "created_at": "2026-12-15T22:16:40Z",
+      "updated_at": "2026-12-15T22:16:40Z",
+      "hook_scripts": [
+        "POV: DO NOT show this to a sneakerhead",
+        "Babe you don't need another shoe display... Me:",
+        "Wait until I turn the bedroom lights off...",
+        "Sneakerheads with money please don't hate",
+        "My roommate still thinks our room is haunted"
+      ]
+    }
+  ],
+  "factory": {
+    "daily_capacity": {
+      "programmatic_hook_swaps": 40,
+      "ai_new_scenes": 10,
+      "total_target": 50
+    },
+    "flow_engine_online": true,
+    "approved_bodies": [
+      {
+        "body_id": "BODY-HOLDY-F01-LEBRON-RAW",
+        "brand_slug": "pheeloa",
+        "label": "The Holdy \u2014 Format 01 Clean Raw Master Body (Zero Text \u00b7 17.6s)",
+        "path": "C:\\Users\\risky\\OpenBot\\Shared\\pheeloa-levitation-ads\\format1-lebron-juicewrld-v3\\FORMAT01_LEBRON_JUICEWRLD_V3_FULL_17S_480P_DRAFT_RAW.mp4"
+      }
+    ],
+    "recommended_hooks": [
+      "(Zero 0s Text \u2014 Raw Blinding Headlight Glare Problem Shot -> Clip-On Visor Flip)",
+      "\u201cBabe you don't need that...\u201d \ud83d\ude44  Me: \ud83e\udd7a\u2615",
+      "Me compr\u00e9 esto para cuando no pueda jugar con ella \ud83e\udd7a\ud83c\udfbe",
+      "Cat moms with money please don't hate \ud83e\udd7a\ud83d\ude97\ud83e\uddfc",
+      "\u201cBabe, we DON'T need that\u201d \ud83d\ude12  Me: \ud83e\udd29",
+      "DO NOT show this to a Black Queen.. \ud83d\ude0d\ud83d\udc78\ud83c\udffe",
+      "Your new Christmas obsession \ud83c\udf85",
+      "Don't show this to parents who's kids love squishes \ud83e\udd29",
+      "POV: You found the only toy keeping kids off iPads for 3 hours \ud83d\ude2d\ud83c\udfa8",
+      "Best wall install I ever put in my room \ud83e\udd4a\ud83d\udd25",
+      "Mi padre vive solo\u2026 esto nos dio tranquilidad \ud83d\ude4f\u2764\ufe0f",
+      "Send this to a book girly who needs this on her shelf \ud83e\udd2d\ud83d\udcda",
+      "My roommate still thinks our apartment is haunted \ud83d\ude2d\ud83e\uddf2",
+      "Marvel fans don't ask, they just buy it \ud83d\ude02\ud83c\udf81",
+      "Wait until I turn the bedroom lights off\u2026 \ud83d\ude33\ud83d\udca8",
+      "POV: Your husband finally approves a baby purchase \ud83d\ude02\ud83d\udc4f",
+      "DON'T show this to a Spider-Man fan \ud83d\ude0d\ud83c\udf84",
+      "Do NOT let a DOG MOM See this... \ud83d\ude0d\ud83c\udf84\ud83d\udc36",
+      "Send this to somebody who will absolutely do this with you \ud83d\ude2d\ud83d\ude02",
+      "Grumpy cat fans, this one's for you \ud83e\udd23"
+    ],
+    "rendered_count": 3,
+    "variants": [
+      {
+        "variant_id": "VAR-PHEELO-958A64C7",
+        "concept_id": "CONCEPT-HOLDY-F01",
+        "brand_slug": "pheeloa",
+        "hook_id": "HK-8357BE",
+        "hook_text": "Wait until I turn the bedroom lights off...",
+        "body_id": "BODY-HOLDY-F01-LEBRON-RAW",
+        "angle_tag": "Partner-Skeptic + Lights-Off Reveal",
+        "cta_text": "The Holdy - pheeloa.com",
+        "captioned_mp4_path": "./media/factory/VAR-PHEELO-958A64C7_CAPTIONED.mp4",
+        "raw_mp4_path": "./media/factory/VAR-PHEELO-958A64C7_RAW.mp4",
+        "duration_sec": 17.6,
+        "ai_prob_pct": 31.8,
+        "metadata_clean": 1,
+        "hold_rate_3s_pct": 0.0,
+        "share_to_like_pct": 0.0,
+        "dm_triggers_count": 0,
+        "winner_score": 0.0,
+        "status": "rendered",
+        "created_at": "2026-12-15T22:21:19.932290+00:00"
+      },
+      {
+        "variant_id": "VAR-PHEELO-6D79EA83",
+        "concept_id": "CONCEPT-HOLDY-F01",
+        "brand_slug": "pheeloa",
+        "hook_id": "HK-568062",
+        "hook_text": "POV: DO NOT show this to a sneakerhead",
+        "body_id": "BODY-HOLDY-F01-LEBRON-RAW",
+        "angle_tag": "Partner-Skeptic + Lights-Off Reveal",
+        "cta_text": "The Holdy - pheeloa.com",
+        "captioned_mp4_path": "./media/factory/VAR-PHEELO-6D79EA83_CAPTIONED.mp4",
+        "raw_mp4_path": "./media/factory/VAR-PHEELO-6D79EA83_RAW.mp4",
+        "duration_sec": 17.6,
+        "ai_prob_pct": 31.8,
+        "metadata_clean": 1,
+        "hold_rate_3s_pct": 0.0,
+        "share_to_like_pct": 0.0,
+        "dm_triggers_count": 0,
+        "winner_score": 0.0,
+        "status": "rendered",
+        "created_at": "2026-12-15T22:21:13.077293+00:00"
+      },
+      {
+        "variant_id": "VAR-PHEELO-230A9B1C",
+        "concept_id": "CONCEPT-HOLDY-F01",
+        "brand_slug": "pheeloa",
+        "hook_id": "HK-B79DF4",
+        "hook_text": "Babe you don't need another shoe display... Me:",
+        "body_id": "BODY-HOLDY-F01-LEBRON-RAW",
+        "angle_tag": "Partner-Skeptic + Lights-Off Reveal",
+        "cta_text": "The Holdy - pheeloa.com",
+        "captioned_mp4_path": "./media/factory/VAR-PHEELO-230A9B1C_CAPTIONED.mp4",
+        "raw_mp4_path": "./media/factory/VAR-PHEELO-230A9B1C_RAW.mp4",
+        "duration_sec": 17.6,
+        "ai_prob_pct": 31.8,
+        "metadata_clean": 1,
+        "hold_rate_3s_pct": 0.0,
+        "share_to_like_pct": 0.0,
+        "dm_triggers_count": 0,
+        "winner_score": 0.0,
+        "status": "rendered",
+        "created_at": "2026-12-15T22:21:05.960055+00:00"
+      }
+    ]
+  },
+  "motion": {
+    "total_variants": 3,
+    "angles": [
+      {
+        "angle": "Partner-Skeptic + Lights-Off Reveal",
+        "ads": 3,
+        "avg_hold": 0.0,
+        "avg_share": 0.0,
+        "total_dms": 0,
+        "top_score": 0.0
+      }
+    ],
+    "variants": [
+      {
+        "variant_id": "VAR-PHEELO-958A64C7",
+        "concept_id": "CONCEPT-HOLDY-F01",
+        "brand_slug": "pheeloa",
+        "hook_id": "HK-8357BE",
+        "hook_text": "Wait until I turn the bedroom lights off...",
+        "body_id": "BODY-HOLDY-F01-LEBRON-RAW",
+        "angle_tag": "Partner-Skeptic + Lights-Off Reveal",
+        "cta_text": "The Holdy - pheeloa.com",
+        "captioned_mp4_path": "./media/factory/VAR-PHEELO-958A64C7_CAPTIONED.mp4",
+        "raw_mp4_path": "./media/factory/VAR-PHEELO-958A64C7_RAW.mp4",
+        "duration_sec": 17.6,
+        "ai_prob_pct": 31.8,
+        "metadata_clean": 1,
+        "hold_rate_3s_pct": 0.0,
+        "share_to_like_pct": 0.0,
+        "dm_triggers_count": 0,
+        "winner_score": 0.0,
+        "status": "rendered",
+        "created_at": "2026-12-15T22:21:19.932290+00:00"
+      },
+      {
+        "variant_id": "VAR-PHEELO-6D79EA83",
+        "concept_id": "CONCEPT-HOLDY-F01",
+        "brand_slug": "pheeloa",
+        "hook_id": "HK-568062",
+        "hook_text": "POV: DO NOT show this to a sneakerhead",
+        "body_id": "BODY-HOLDY-F01-LEBRON-RAW",
+        "angle_tag": "Partner-Skeptic + Lights-Off Reveal",
+        "cta_text": "The Holdy - pheeloa.com",
+        "captioned_mp4_path": "./media/factory/VAR-PHEELO-6D79EA83_CAPTIONED.mp4",
+        "raw_mp4_path": "./media/factory/VAR-PHEELO-6D79EA83_RAW.mp4",
+        "duration_sec": 17.6,
+        "ai_prob_pct": 31.8,
+        "metadata_clean": 1,
+        "hold_rate_3s_pct": 0.0,
+        "share_to_like_pct": 0.0,
+        "dm_triggers_count": 0,
+        "winner_score": 0.0,
+        "status": "rendered",
+        "created_at": "2026-12-15T22:21:13.077293+00:00"
+      },
+      {
+        "variant_id": "VAR-PHEELO-230A9B1C",
+        "concept_id": "CONCEPT-HOLDY-F01",
+        "brand_slug": "pheeloa",
+        "hook_id": "HK-B79DF4",
+        "hook_text": "Babe you don't need another shoe display... Me:",
+        "body_id": "BODY-HOLDY-F01-LEBRON-RAW",
+        "angle_tag": "Partner-Skeptic + Lights-Off Reveal",
+        "cta_text": "The Holdy - pheeloa.com",
+        "captioned_mp4_path": "./media/factory/VAR-PHEELO-230A9B1C_CAPTIONED.mp4",
+        "raw_mp4_path": "./media/factory/VAR-PHEELO-230A9B1C_RAW.mp4",
+        "duration_sec": 17.6,
+        "ai_prob_pct": 31.8,
+        "metadata_clean": 1,
+        "hold_rate_3s_pct": 0.0,
+        "share_to_like_pct": 0.0,
+        "dm_triggers_count": 0,
+        "winner_score": 0.0,
+        "status": "rendered",
+        "created_at": "2026-12-15T22:21:05.960055+00:00"
+      }
+    ]
+  }
+}

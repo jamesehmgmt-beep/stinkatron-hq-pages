@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stinkatron Ad Formats &amp; Creative Engine</title>
+  <style>
+    :root {
+      --canvas: #F6F9FC;
+      --surface: #FFFFFF;
+      --border: #E3E8EE;
+      --ink: #0A2540;
+      --muted: #425466;
+      --subtle: #697386;
+      --accent: #635BFF;
+      --accent-hover: #5248E5;
+      --green: #0E9F6E;
+      --green-bg: #ECFDF5;
+      --blue-bg: #EEF2FF;
+      --radius: 10px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--canvas); color: var(--ink); }
+    .tab-btn.active { background: var(--blue-bg); color: var(--accent); border-color: #D9D6FE; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #F8FAFC; }
+    .btn-primary { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 24px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .kpi-label { font-size: 12px; color: var(--subtle); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 6px; color: var(--ink); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill-green { background: var(--green-bg); color: var(--green); border-color: #A7F3D0; }
+    .pill-accent { background: var(--blue-bg); color: var(--accent); border-color: #C7D2FE; }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #FFF;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .dna-card { display: flex; flex-direction: column; gap: 10px; }
+    .dna-strip { width: 100%; height: 116px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #0F172A; }
+    .qa-thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #0F172A; display: block; }
+    .transcript-box {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12.5px;
+      color: var(--ink);
+      max-height: 82px;
+      overflow: auto;
+    }
+    .video-card { display: flex; flex-direction: column; gap: 8px; }
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 10px;
+      background: #0A2540;
+      object-fit: cover;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 11.5px; text-transform: uppercase; color: var(--subtle); font-weight: 600; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #FFF;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      display: none; z-index: 50;
+    }
+    @media (max-width: 960px) {
+      .metrics, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .topbar { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Stinkatron Creative Studio</span>
+      <span class="pill pill-accent" id="modeBadge">Format 01 · Shoes</span>
+    </div>
+    <nav class="nav" aria-label="Studio Sections">
+      <button class="tab-btn active" data-tab="formats">Ad Formats &amp; Skills</button>
+      <button class="tab-btn" data-tab="factory">50 Ads/Day Factory</button>
+      <button class="tab-btn" data-tab="radar">Viral DNA Radar</button>
+      <button class="tab-btn" data-tab="motion">Winner Loop</button>
+    </nav>
+    <div class="top-actions">
+      <a class="btn" id="trendtrackLink" href="./">TrendTrack Explorer</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="metrics" id="kpiStrip">
+      <div class="card"><div class="kpi-label">Active Format Focus</div><div class="kpi-val">Format 01 v19</div><div class="kpi-sub">Shoes first · Room-locked</div></div>
+      <div class="card"><div class="kpi-label">Holdy Format Skills</div><div class="kpi-val" id="kpiSkills">—</div><div class="kpi-sub">Formats 02-14 queued next</div></div>
+      <div class="card"><div class="kpi-label">Factory Variants</div><div class="kpi-val" id="kpiVariants">—</div><div class="kpi-sub">Captioned + Raw (0 AI markers)</div></div>
+      <div class="card"><div class="kpi-label">Decoded Viral DNA</div><div class="kpi-val" id="kpiDna">—</div><div class="kpi-sub" id="kpiDnaSub">Whisper + FFmpeg cut maps</div></div>
+    </section>
+
+    <div id="mount"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const isLocalStudio = ["127.0.0.1", "localhost"].includes(location.hostname) && location.port === "4290";
+    const state = {
+      tab: "formats",
+      liveApi: isLocalStudio,
+      formats: null,
+      dna: null,
+      concepts: [],
+      factory: null,
+      motion: null,
+      search: "",
+    };
+
+    const ttLink = document.getElementById("trendtrackLink");
+    if (isLocalStudio) {
+      ttLink.href = "http://127.0.0.1:4280";
+      ttLink.target = "_blank";
+      ttLink.rel = "noopener";
+      ttLink.textContent = "TrendTrack (:4280) ↗";
+    } else {
+      ttLink.href = "./";
+      ttLink.textContent = "← TrendTrack Explorer";
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function notify(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3400);
+    }
+
+    async function loadAll() {
+      let loadedLive = false;
+      if (isLocalStudio) {
+        try {
+          const [fmt, dna, con, fac, mot] = await Promise.all([
+            fetch("/api/v1/holdy-formats").then(r => r.json()),
+            fetch("/api/v1/creative-dna").then(r => r.json()),
+            fetch("/api/v1/concepts").then(r => r.json()),
+            fetch("/api/v1/factory/state").then(r => r.json()),
+            fetch("/api/v1/motion/analytics").then(r => r.json()),
+          ]);
+          state.formats = fmt;
+          state.dna = dna;
+          state.concepts = con.concepts || [];
+          state.factory = fac;
+          state.motion = mot;
+          state.liveApi = true;
+          loadedLive = true;
+        } catch (_) {
+          loadedLive = false;
+        }
+      }
+      if (!loadedLive) {
+        state.liveApi = false;
+        const snap = await fetch("./creative-engine-snapshot.json?v=" + Date.now()).then(r => r.json());
+        state.formats = snap.formats;
+        state.dna = snap.dna;
+        state.concepts = snap.concepts || [];
+        state.factory = snap.factory;
+        state.motion = snap.motion;
+        document.getElementById("modeBadge").textContent = "Live on stinkatron.com";
+      }
+
+      document.getElementById("kpiSkills").textContent = state.formats?.skills_count || 0;
+      document.getElementById("kpiVariants").textContent = state.factory?.rendered_count || 0;
+      document.getElementById("kpiDna").textContent = state.dna?.count || 0;
+      document.getElementById("kpiDnaSub").textContent = `${state.dna?.speech_decoded_count || 0} speech · ${state.dna?.cuts_decoded_count || 0} cut-maps`;
+      render();
+    }
+
+    function renderFormats() {
+      const af = state.formats?.active_focus || {};
+      const videos = af.videos || [];
+      const upgrades = af.v19_upgrades || [];
+      const sheets = af.qa_sheets || [];
+      const skills = state.formats?.skills || [];
+      return `
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-head">
+            <div>
+              <h2>Format 01 — ${esc(af.product_focus || "Shoes")} (${esc(af.skill_id || "the-holdy-ad-format")} ${esc(af.version || "v19")})</h2>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">
+                Active priority: lock glitch-free shoe levitation under v19 before expanding to other products and Formats 02-14.
+              </div>
+            </div>
+            <span class="pill pill-green">v19 Room Pack + Zero-Magnet + 5s/7s Ready</span>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:18px;">
+            ${videos.map(v => `
+              <div class="card video-card" style="padding:12px;">
+                <video src="${esc(v.url)}" controls playsinline preload="metadata"></video>
+                <div style="font-weight:700;font-size:13px;">${esc(v.title)}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="pill pill-accent">${esc(v.tag)}</span>
+                  <span class="pill">${esc(v.badge)}</span>
+                </div>
+                <div>
+                  <a class="btn" href="${esc(v.url)}" download style="font-size:12px;padding:6px 10px;">Download MP4</a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="section-head"><h2>v19 Anti-Glitch Skill Upgrades Locked for the Next Shoe Pass</h2></div>
+          <div class="grid-2" style="margin-bottom:18px;">
+            ${upgrades.map(u => `
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--canvas);">
+                <div style="font-weight:700;font-size:13px;color:var(--ink);">${esc(u.gate)}</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${esc(u.fixes)}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="section-head"><h2>Shoe Visual QA Contact Sheets (Click to Inspect Full Resolution)</h2></div>
+          <div class="grid-4">
+            ${sheets.map(s => `
+              <a href="${esc(s.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#FFF;">
+                <img class="qa-thumb" src="${esc(s.url)}" alt="${esc(s.title)}" loading="lazy" style="border:0;border-radius:0;">
+                <div style="padding:8px 10px;font-size:12px;font-weight:600;">${esc(s.title)}</div>
+              </a>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>All ${skills.length} Active Holdy Format Skills (Replicable Catalog)</h2>
+            <span class="pill">Shoes first · Formats 02-14 queued after Format 01 passes</span>
+          </div>
+          <table>
+            <thead><tr><th>Format</th><th>Skill ID</th><th>Status</th><th>What It Replicates</th></tr></thead>
+            <tbody>
+              ${skills.map(sk => `
+                <tr>
+                  <td><strong>${esc(sk.format_code)}</strong></td>
+                  <td><code>${esc(sk.id)}</code></td>
+                  <td><span class="pill ${sk.format_code === "Format 01" ? "pill-green" : ""}">${esc(sk.status)}</span></td>
+                  <td style="color:var(--muted);font-size:12.5px;">${esc(sk.description)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderFactory() {
+      const f = state.factory || {};
+      const bodies = f.approved_bodies || [];
+      const variants = f.variants || [];
+      const recHooks = (f.recommended_hooks || []).slice(0, 8).join("\n");
+      return `
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="section-head">
+              <h2>Programmatic Hook-Swap Batcher (40 Ads/Day @ $0 Video Credits)</h2>
+              <span class="pill pill-green">${state.liveApi ? "Live Local Engine" : "Run on Local :4290"}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <select id="facBody">
+                ${bodies.map(b => `<option value="${esc(b.body_id)}">${esc(b.label)}</option>`).join("")}
+              </select>
+              <input type="text" id="facAngle" value="Partner-Skeptic + Lights-Off Reveal" placeholder="Angle tag for Motion tracking">
+              <input type="text" id="facCta" value="The Holdy · pheeloa.com" placeholder="Ending CTA Pill">
+              <textarea id="facHooks" placeholder="Paste 1 hook per line to generate Captioned + Raw MP4s...">${esc(recHooks)}</textarea>
+              <div>
+                <button class="btn btn-primary" id="btnGenBatch">Render Playable 9:16 Batch Now ($0 Credits)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2>Owner-Led Concept Intake</h2>
+              <span class="pill ${f.flow_engine_online ? "pill-green" : ""}">${f.flow_engine_online ? "Flow :4399 Online" : "Hybrid 40+10/day"}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <input type="text" id="conTitle" placeholder="New concept name (e.g. Jordan 1 Chicago Partner-Skeptic Drop)">
+              <input type="text" id="conAngle" placeholder="Core Angle (e.g. Lights-Off Reveal)">
+              <textarea id="conHooks" style="min-height:68px;" placeholder="0-2.5s hook lines (1 per line)..."></textarea>
+              <div>
+                <button class="btn btn-primary" id="btnCreateConcept">Save Concept to Queue</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head"><h2>Playable 9:16 Factory Creatives (${variants.length})</h2></div>
+        <div class="grid-4">
+          ${variants.map(v => `
+            <div class="card video-card">
+              ${v.captioned_mp4_path ? `<video src="${esc(v.captioned_mp4_path)}" controls playsinline preload="metadata"></video>` : `<div style="padding:40px 12px;text-align:center;background:#F1F5F9;border-radius:8px;">Spec Queued</div>`}
+              <div style="font-weight:700;font-size:12.5px;">${esc(v.hook_text)}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="pill">${esc(v.hook_id)}</span>
+                <span class="pill pill-green">${v.ai_prob_pct}% AI · Clean Meta</span>
+              </div>
+              <div style="display:flex;gap:8px;font-size:12px;">
+                ${v.captioned_mp4_path ? `<a class="btn" href="${esc(v.captioned_mp4_path)}" download>Captioned</a>` : ""}
+                ${v.raw_mp4_path ? `<a class="btn" href="${esc(v.raw_mp4_path)}" download>Raw</a>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderRadar() {
+      const items = (state.dna?.items || []).filter(it => {
+        if (!state.search) return true;
+        const q = state.search.toLowerCase();
+        return (it.creator_handle + " " + it.viral_product_detected + " " + it.spoken_transcript + " " + it.hook_pill_ocr + " " + it.core_angle).toLowerCase().includes(q);
+      });
+      const prods = state.dna?.viral_products || [];
+      return `
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-head"><h2>Viral Products &amp; AI-Organic Hooks Detected (${prods.length})</h2><span class="pill pill-green">Decode-and-Drop JSON DNA</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${prods.map(p => `<span class="pill"><strong>${esc(p.product)}</strong>&nbsp;· ${p.peak_outlier}x peak · ${p.avg_share_like}% S/L</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Decoded Creative DNA (${items.length})</h2>
+          <input type="text" id="dnaSearch" value="${esc(state.search)}" placeholder="Filter by product, spoken word, hook, or angle..." style="max-width:340px;">
+        </div>
+
+        <div class="grid-3">
+          ${items.map(it => `
+            <div class="card dna-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>${esc(it.creator_handle)}</strong>
+                <span class="pill pill-accent">${it.outlier_multiplier}x · ${it.share_to_like_pct}% S/L</span>
+              </div>
+              ${it.storyboard_thumb_url ? `<img class="dna-strip" src="${esc(it.storyboard_thumb_url)}" alt="Storyboard" loading="lazy">` : ""}
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="pill pill-green">${esc(it.viral_product_detected)}</span>
+                <span class="pill">${it.cuts_count} cuts · ${it.duration_sec}s</span>
+                ${it.has_lights_off_drop ? `<span class="pill pill-accent">Lights-Off @ ${it.lights_off_sec}s</span>` : ""}
+              </div>
+              <div style="font-size:12.5px;"><strong>Hook Pill:</strong> ${esc(it.hook_pill_ocr || "(visual hook)")}</div>
+              <div class="transcript-box"><strong>Whisper (${esc(it.spoken_language)}):</strong> ${esc(it.spoken_transcript || "(music / non-verbal audio)")}</div>
+              <div style="font-size:12px;color:var(--muted);"><strong>Holdy Remix:</strong> ${esc(it.remix_holdy)}</div>
+              <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
+                <a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">Source Video ↗</a>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderMotion() {
+      const m = state.motion || { angles: [], variants: [] };
+      return `
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-head"><h2>Active Concepts (${state.concepts.length})</h2></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${state.concepts.map(c => `
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div>
+                  <strong>${esc(c.title)}</strong>
+                  <div style="font-size:12px;color:var(--muted);">${esc(c.angle_tag)} · Target ${c.daily_target_ads} ads/day</div>
+                </div>
+                <span class="pill ${c.autopilot_enabled ? "pill-green" : ""}">${c.autopilot_enabled ? "24/7 Autopilot ON" : "Owner Draft"}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="section-head"><h2>Performance by Angle</h2></div>
+          <table>
+            <thead><tr><th>Angle</th><th>Ads Tested</th><th>Avg 3s Hold %</th><th>Avg Share/Like %</th><th>Comment DMs</th><th>Top Score</th></tr></thead>
+            <tbody>
+              ${(m.angles || []).map(a => `
+                <tr>
+                  <td><strong>${esc(a.angle)}</strong></td>
+                  <td>${a.ads}</td>
+                  <td>${a.avg_hold}%</td>
+                  <td>${a.avg_share}%</td>
+                  <td>${a.total_dms}</td>
+                  <td><span class="pill pill-accent">${a.top_score}</span></td>
+                </tr>
+              `).join("") || `<tr><td colspan="6" style="color:var(--subtle);">No angle metrics yet.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="section-head"><h2>Variant Leaderboard</h2></div>
+          <table>
+            <thead><tr><th>Variant</th><th>Hook</th><th>Angle</th><th>Hold 3s %</th><th>Share/Like %</th><th>Score</th></tr></thead>
+            <tbody>
+              ${(m.variants || []).map(v => `
+                <tr>
+                  <td><code>${esc(v.variant_id)}</code></td>
+                  <td>${esc(v.hook_text)}</td>
+                  <td>${esc(v.angle_tag)}</td>
+                  <td>${v.hold_rate_3s_pct}%</td>
+                  <td>${v.share_to_like_pct}%</td>
+                  <td><strong>${v.winner_score}</strong></td>
+                </tr>
+              `).join("") || `<tr><td colspan="6" style="color:var(--subtle);">No rendered variants yet.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      const mount = document.getElementById("mount");
+      if (state.tab === "formats") mount.innerHTML = renderFormats();
+      else if (state.tab === "factory") mount.innerHTML = renderFactory();
+      else if (state.tab === "radar") mount.innerHTML = renderRadar();
+      else mount.innerHTML = renderMotion();
+      bindEvents();
+    }
+
+    function bindEvents() {
+      document.getElementById("dnaSearch")?.addEventListener("input", e => { state.search = e.target.value; render(); });
+      document.getElementById("btnCreateConcept")?.addEventListener("click", async () => {
+        if (!state.liveApi) return notify("Open local http://127.0.0.1:4290 to create live concepts");
+        const title = document.getElementById("conTitle").value.trim();
+        if (!title) return notify("Enter a concept title first");
+        const hooks = document.getElementById("conHooks").value.split("\n").map(s => s.trim()).filter(Boolean);
+        await fetch("/api/v1/concepts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            brand_slug: "pheeloa",
+            title,
+            angle_tag: document.getElementById("conAngle").value.trim() || "Lights-Off Reveal",
+            hook_scripts: hooks,
+            autopilot_enabled: false,
+          }),
+        });
+        notify("Concept saved");
+        loadAll();
+      });
+      document.getElementById("btnGenBatch")?.addEventListener("click", async () => {
+        if (!state.liveApi) return notify("Open local http://127.0.0.1:4290 to render new FFmpeg batches");
+        const hooks = document.getElementById("facHooks").value.split("\n").map(s => s.trim()).filter(Boolean);
+        notify(`Rendering ${Math.min(hooks.length || 3, 20)} playable 9:16 variants...`);
+        await fetch("/api/v1/factory/generate-batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            body_id: document.getElementById("facBody").value,
+            angle_tag: document.getElementById("facAngle").value.trim(),
+            cta_text: document.getElementById("facCta").value.trim(),
+            hooks,
+            render_video: true,
+          }),
+        });
+        notify("Batch rendered");
+        loadAll();
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    loadAll();
+  </script>
+</body>
+</html>
