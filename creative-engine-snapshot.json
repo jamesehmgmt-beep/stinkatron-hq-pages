@@ -3,39 +3,39 @@
     "active_focus": {
       "format_code": "Format 01",
       "skill_id": "the-holdy-ad-format",
-      "version": "v22",
+      "version": "v23",
       "product_focus": "Shoes (Signed LeBron / Jordan 1 Sneakers)",
       "v19_upgrades": [
         {
-          "gate": "Single Unbroken 11s Clip 1 (Zero Mid-Clip Splice or Spin Reversal)",
-          "fixes": "Removed the old 4.2s Clip 1A->1B split completely so catch, single-direction clockwise spin, walk-out pan to switch, lights-off click, and pan-back dark reveal happen in one continuous handheld take."
+          "gate": "Real-Life Downward-Only Rim Shading (Zero Studio Cutout Glow)",
+          "fixes": "Flush bottom lens casts purple rim light strictly downward onto the top heel/collar while the wall above the bar stays pitch dark and the lower sneaker falls into natural room shadow."
         },
         {
-          "gate": "Switch-Only Outer Hallway Framing (Zero Fake Wall Wipe)",
-          "fixes": "Outer hallway switch shot shows only the beige drywall, white doorframe edge, Decora switch, and hand (zero shoe or bar in frame while flipping lights off)."
+          "gate": "Walk-Up Approach + Continuous Doorway Peek-Back (Zero Jump Cut)",
+          "fixes": "Single unbroken 12s Clip 1 starts with a v21-style walk-up approach, steps out to the switch-only hallway wall, clicks OFF, and physically leans back around the dark doorframe into the bedroom."
         },
         {
-          "gate": "True Real-World Shoe-to-Holdy Scale + Zero-Slop Panel Lock",
-          "fixes": "Calibrated sneaker size directly to the 260x112x55mm outward bar (~1.15x bar length) across all 3 fresh clips and both opposite dark angles."
+          "gate": "Slow Dead-Vertical Real-Life Spin (~35 deg/s) + True Scale",
+          "fixes": "Gentle single-direction clockwise rotation with live moving highlights and shadows across the leather, keeping compact real-life shoe-to-Holdy proportions across all 3 clips."
         },
         {
-          "gate": "Anti-AI Optics (33.4% AI) + Real Room Audio + 808 Drop Sync",
-          "fixes": "'Forever' 808 bass drop locked to 7.367s switch click, mastered to -14.77 LUFS, 0 C2PA/JUMBF/IPTC/SynthID/Lavf markers."
+          "gate": "Anti-AI Optics (41.2% AI) + Real Switch Click + 808 Drop Sync",
+          "fixes": "'Forever' 808 bass drop locked to 8.533s switch click, mastered to -14.80 LUFS, 0 C2PA/JUMBF/IPTC/SynthID/Lavf markers."
         }
       ],
       "videos": [
         {
-          "id": "f01-lebron-v22-cap",
-          "title": "LeBron v22 \u2014 Captioned (17.0s Verified)",
-          "tag": "v22 Single-Take \u00b7 Switch-Only \u00b7 True Scale",
-          "url": "./media/format1-lebron-v22/FORMAT01_LEBRON_V22_FULL_480P_DRAFT.mp4",
-          "badge": "33.4% AI \u00b7 -14.8 LUFS"
+          "id": "f01-lebron-v23-cap",
+          "title": "LeBron v23 \u2014 Captioned (18.2s Verified)",
+          "tag": "v23 Realistic Shading \u00b7 Walk-Up \u00b7 Peek-Back",
+          "url": "./media/format1-lebron-v23/FORMAT01_LEBRON_V23_FULL_480P_DRAFT.mp4",
+          "badge": "41.2% AI \u00b7 -14.8 LUFS"
         },
         {
-          "id": "f01-lebron-v22-raw",
-          "title": "LeBron v22 \u2014 Raw Camera-Roll (Zero Text)",
-          "tag": "Clean Body Export (v22)",
-          "url": "./media/format1-lebron-v22/FORMAT01_LEBRON_V22_FULL_480P_DRAFT_RAW.mp4",
+          "id": "f01-lebron-v23-raw",
+          "title": "LeBron v23 \u2014 Raw Camera-Roll (Zero Text)",
+          "tag": "Clean Body Export (v23)",
+          "url": "./media/format1-lebron-v23/FORMAT01_LEBRON_V23_FULL_480P_DRAFT_RAW.mp4",
           "badge": "Zero Burned Text"
         },
         {
@@ -48,16 +48,16 @@
       ],
       "qa_sheets": [
         {
-          "title": "LeBron v22 \u2014 Final 17.0s 8-Beat Frame Strip",
-          "url": "./media/format1-lebron-v22/QA_STRIP_FINAL_LEBRON_V22.jpg"
+          "title": "LeBron v23 \u2014 Final 18.2s 8-Beat Frame Strip",
+          "url": "./media/format1-lebron-v23/QA_STRIP_FINAL_LEBRON_V23.jpg"
         },
         {
-          "title": "LeBron v22 \u2014 6 True-Scale & Switch-Only Keyframes",
-          "url": "./media/format1-lebron-v22/QA_V22_SCALE_AND_SWITCH_KEYFRAMES.jpg"
+          "title": "LeBron v23 \u2014 7 Realistic-Physics & Peek-Back Keyframes",
+          "url": "./media/format1-lebron-v23/QA_V23_REALISTIC_PHYSICS_KEYFRAMES.jpg"
         },
         {
-          "title": "LeBron v22 \u2014 5 Clean Turnaround Views (Zero Slop)",
-          "url": "./media/format1-lebron-v22/QA_GATEA_5_CLEAN_VIEWS.jpg"
+          "title": "LeBron v23 \u2014 5 Clean Turnaround Views (Zero Slop)",
+          "url": "./media/format1-lebron-v23/QA_GATEA_5_CLEAN_VIEWS.jpg"
         }
       ]
     },
@@ -66,7 +66,7 @@
       {
         "id": "the-holdy-ad-format",
         "format_code": "Format 01",
-        "version": "v22",
+        "version": "v23",
         "status": "Active Focus (Shoes)",
         "description": "Self-contained Pheeloa Format 01 skill (Close-Up Daylight Float -> Hallway Walk-Back Switch -> Dark-Room LED Bass-Drop Reveal). Always stops at Step 0 to ask mandatory pre-flight questions before generating any frames or spending credits, includes real video/cut examples, 6 hanging multi-views, distance-scaled Flow prompts, optional magnet-insert B-roll, Dreamina m2v + @video1 prompts, and auto-save to Format 01.",
         "has_room_pack_v19": true,
