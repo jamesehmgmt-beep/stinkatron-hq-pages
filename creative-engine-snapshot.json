@@ -3,39 +3,67 @@
     "active_focus": {
       "format_code": "Format 01",
       "skill_id": "the-holdy-ad-format",
-      "version": "v23d",
-      "product_focus": "Shoes (Signed LeBron / Jordan 1 Sneakers)",
+      "version": "v25",
+      "product_focus": "3 Themed Sneakers (Jordan 1 Chicago, Travis Scott Mocha, Kobe 6 Grinch)",
       "v19_upgrades": [
         {
-          "gate": "Juice WRLD Open-Hand Brush-Flick (A/B Proven: With-Img Winner) + One-Way 360 Spin",
-          "fixes": "A/B tested with KF01b_v23d_juice_brush_flick.jpg vs. no-image; with-image nailed the exact casual horizontal wrist brush-flick and silky strictly one-way 360 rotation with zero wobble or reversal."
+          "gate": "Far Walk-In Start (2.0-2.3m) + Themed Collector Bedrooms",
+          "fixes": "Starts back near the entrance so the creator visibly walks into each dedicated collector room (Chicago #23, Travis walnut/espresso, Kobe #24 Lakers) with 100% same-room bottom-left continuity."
         },
         {
-          "gate": "Real-Life Downward-Only Rim Shading (Zero Studio Cutout Glow)",
-          "fixes": "Flush bottom lens casts purple rim light strictly downward onto the top heel/collar while the wall above the bar stays pitch dark and the lower sneaker falls into natural room shadow."
+          "gate": "Dim Top-20% Rim Falloff + Deep Authentic Shadow",
+          "fixes": "Downward bar LED lights only the top ~18-20% heel collar while the lower 75-80% (including white leather & neon green scales) drops into natural night shadow\u2014zero fake studio cutout glow."
         },
         {
-          "gate": "Walk-Up Approach + Switch-Only Click + Continuous Doorway Peek-Back",
-          "fixes": "Single unbroken 12s Clip 1 starts inside the bedroom, catches at 22mm, backs out to the switch-only hallway wall, clicks OFF, and physically leans back around the dark doorframe."
+          "gate": "Solid Hallway Switch Wall + Closer 70cm Clip 2 + Plumb 90.0 deg Clip 3",
+          "fixes": "Zero open doorway gap during switch click; tighter ~70cm Clip 2 framing prevents giant-shoe illusion; Start+End front anchors lock dead-vertical 90.0 deg hanging spin."
         },
         {
-          "gate": "Anti-AI Optics (31.9% AI) + Real Switch Click + 808 Drop Sync",
-          "fixes": "'Forever' 808 bass drop locked to 8.833s switch click, mastered to -14.79 LUFS, 0 C2PA/JUMBF/IPTC/SynthID/Lavf markers."
+          "gate": "Juice WRLD Brush-Flick + Anti-AI Optics (<35% AI) + Dual Exports",
+          "fixes": "All 3 shoes use relaxed open-hand brush-flick, beat-synced drops mastered to -14.8 LUFS, 0 AI metadata markers, and both Captioned + Raw Camera-Roll MP4s."
         }
       ],
       "videos": [
         {
-          "id": "f01-lebron-v23d-cap",
-          "title": "LeBron v23d \u2014 Captioned (18.2s Verified)",
-          "tag": "v23d Juice Brush-Flick \u00b7 One-Way 360 Spin \u00b7 Peek-Back",
-          "url": "./media/format1-lebron-v23d/FORMAT01_LEBRON_V23D_FULL_480P_DRAFT.mp4",
-          "badge": "31.9% AI \u00b7 -14.8 LUFS"
+          "id": "f01-shoe1_jordan1_chicago-v25-cap",
+          "title": "Jordan 1 Chicago v25 \u2014 Captioned (18.2s)",
+          "tag": "Chicago #23 Room \u00b7 Crimson Dim Rim \u00b7 Jumpman Drop",
+          "url": "./media/format1-3shoes-v25/FORMAT01_JORDAN1_CHICAGO_V25_FULL_480P_DRAFT.mp4",
+          "badge": "42.5% AI \u00b7 -15.3 LUFS"
         },
         {
-          "id": "f01-lebron-v23d-raw",
-          "title": "LeBron v23d \u2014 Raw Camera-Roll (Zero Text)",
-          "tag": "Clean Body Export (v23d)",
-          "url": "./media/format1-lebron-v23d/FORMAT01_LEBRON_V23D_FULL_480P_DRAFT_RAW.mp4",
+          "id": "f01-shoe1_jordan1_chicago-v25-raw",
+          "title": "Jordan 1 Chicago v25 \u2014 Raw Camera-Roll",
+          "tag": "Zero Burned Text (v25)",
+          "url": "./media/format1-3shoes-v25/FORMAT01_JORDAN1_CHICAGO_V25_FULL_480P_DRAFT_RAW.mp4",
+          "badge": "Zero Burned Text"
+        },
+        {
+          "id": "f01-shoe2_travis_mocha-v25-cap",
+          "title": "Travis Scott Mocha v25 \u2014 Captioned (18.2s)",
+          "tag": "Walnut/Mocha Room \u00b7 Warm Amber Rim \u00b7 Metamorphosis Drop",
+          "url": "./media/format1-3shoes-v25/FORMAT01_TRAVIS_MOCHA_V25_FULL_480P_DRAFT.mp4",
+          "badge": "35.2% AI \u00b7 -15.2 LUFS"
+        },
+        {
+          "id": "f01-shoe2_travis_mocha-v25-raw",
+          "title": "Travis Scott Mocha v25 \u2014 Raw Camera-Roll",
+          "tag": "Zero Burned Text (v25)",
+          "url": "./media/format1-3shoes-v25/FORMAT01_TRAVIS_MOCHA_V25_FULL_480P_DRAFT_RAW.mp4",
+          "badge": "Zero Burned Text"
+        },
+        {
+          "id": "f01-shoe3_kobe6_grinch-v25-cap",
+          "title": "Kobe 6 Grinch v25 \u2014 Captioned (18.2s)",
+          "tag": "Lakers #24 Room \u00b7 Muted Lime Rim \u00b7 Forever Drop",
+          "url": "./media/format1-3shoes-v25/FORMAT01_KOBE6_GRINCH_V25_FULL_480P_DRAFT.mp4",
+          "badge": "27.8% AI \u00b7 -14.8 LUFS"
+        },
+        {
+          "id": "f01-shoe3_kobe6_grinch-v25-raw",
+          "title": "Kobe 6 Grinch v25 \u2014 Raw Camera-Roll",
+          "tag": "Zero Burned Text (v25)",
+          "url": "./media/format1-3shoes-v25/FORMAT01_KOBE6_GRINCH_V25_FULL_480P_DRAFT_RAW.mp4",
           "badge": "Zero Burned Text"
         },
         {
@@ -48,16 +76,28 @@
       ],
       "qa_sheets": [
         {
-          "title": "LeBron v23d \u2014 Final 18.2s 8-Beat Frame Strip",
-          "url": "./media/format1-lebron-v23d/QA_STRIP_FINAL_LEBRON_V23D.jpg"
+          "title": "Jordan 1 Chicago v25 \u2014 Final 8-Beat Frame Strip",
+          "url": "./media/format1-3shoes-v25/QA_STRIP_FINAL_JORDAN1_CHICAGO_V25.jpg"
         },
         {
-          "title": "LeBron v23d \u2014 Juice Brush-Flick + 4-Face 360 Turnaround Refs",
-          "url": "./media/format1-lebron-v23d/QA_V23D_JUICE_FLICK_AND_360_REFS.jpg"
+          "title": "Jordan 1 Chicago v25 \u2014 8 v25 Themed-Room Keyframes",
+          "url": "./media/format1-3shoes-v25/QA_KEYFRAMES_V25_shoe1_jordan1_chicago.jpg"
         },
         {
-          "title": "LeBron v23d \u2014 7 Realistic-Physics & Peek-Back Keyframes",
-          "url": "./media/format1-lebron-v23d/QA_V23_REALISTIC_PHYSICS_KEYFRAMES.jpg"
+          "title": "Travis Scott Mocha v25 \u2014 Final 8-Beat Frame Strip",
+          "url": "./media/format1-3shoes-v25/QA_STRIP_FINAL_TRAVIS_MOCHA_V25.jpg"
+        },
+        {
+          "title": "Travis Scott Mocha v25 \u2014 8 v25 Themed-Room Keyframes",
+          "url": "./media/format1-3shoes-v25/QA_KEYFRAMES_V25_shoe2_travis_mocha.jpg"
+        },
+        {
+          "title": "Kobe 6 Grinch v25 \u2014 Final 8-Beat Frame Strip",
+          "url": "./media/format1-3shoes-v25/QA_STRIP_FINAL_KOBE6_GRINCH_V25.jpg"
+        },
+        {
+          "title": "Kobe 6 Grinch v25 \u2014 8 v25 Themed-Room Keyframes",
+          "url": "./media/format1-3shoes-v25/QA_KEYFRAMES_V25_shoe3_kobe6_grinch.jpg"
         }
       ]
     },
@@ -66,7 +106,7 @@
       {
         "id": "the-holdy-ad-format",
         "format_code": "Format 01",
-        "version": "v23d",
+        "version": "v25",
         "status": "Active Focus (Shoes)",
         "description": "Self-contained Pheeloa Format 01 skill (Close-Up Daylight Float -> Hallway Walk-Back Switch -> Dark-Room LED Bass-Drop Reveal). Always stops at Step 0 to ask mandatory pre-flight questions before generating any frames or spending credits, includes real video/cut examples, 6 hanging multi-views, distance-scaled Flow prompts, optional magnet-insert B-roll, Dreamina m2v + @video1 prompts, and auto-save to Format 01.",
         "has_room_pack_v19": true,
@@ -75,8 +115,8 @@
       {
         "id": "the-holdy-format-02-distance-spin-swap",
         "format_code": "Format 02",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 02 (~1.5 arm-lengths real cinematic spin under the 260x112x55mm outward Pheeloa bar where a spinning shoe swaps to another shoe OR a plushyflow.com plushie swaps to another plushie via Smart-Edit) using real @video1 motion (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-02-distance-spin-swap\\SKILL.md"
@@ -84,8 +124,8 @@
       {
         "id": "the-holdy-format-03-concept-floor-drop",
         "format_code": "Format 03",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 03 ('Concept vs. Real Thing') throwing a paper concept sketch of the 260x112x55mm outward Holdy onto the floor and tilting up to reveal the real outward Pheeloa bar floating a product across 22mm empty air (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-03-concept-floor-drop\\SKILL.md"
@@ -93,8 +133,8 @@
       {
         "id": "the-holdy-format-04-glow-in-dark-float",
         "format_code": "Format 04",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 04 ('Floating shoe with glow in the dark and closes light') beneath the 260x112x55mm outward Pheeloa bar using format1_canonical_movement_ref.mp4 lights-off motion (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-04-glow-in-dark-float\\SKILL.md"
@@ -102,8 +142,8 @@
       {
         "id": "the-holdy-format-05-step-by-step-setup",
         "format_code": "Format 05",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 05 ('Attaching the thing and adding a shoe and turning the light off') matching exact pheeloa.com 2-hole flush wall cleat (rev_06_cleat_mount.jpg) & 260x112x55mm outward slide-lock mount (07_Setup_WallMount_Safety_1x1.jpg, zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-05-step-by-step-setup\\SKILL.md"
@@ -111,8 +151,8 @@
       {
         "id": "the-holdy-format-06-unboxing-asmr",
         "format_code": "Format 06",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 06 ('UGC fast unboxing ASMR with good captions') strictly matching 06_Whats_Included_Flatlay_1x1.jpg (matte-black EVA box, 260x112x55mm outward bar, 2-hole cleat, 4x WHITE 3M strips, screws/augers, silver Recessed Inner Cup, 6x N52 discs, white 13-key remote, braided USB-C) + outward float reveal (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-06-unboxing-asmr\\SKILL.md"
@@ -120,8 +160,8 @@
       {
         "id": "the-holdy-format-07-reel-transition-reveal",
         "format_code": "Format 07",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 07 modeled 1:1 on IG Reel DgY5K0tRqeC ('this style with genjutsu') snapping from an empty daylight 260x112x55mm outward Pheeloa bar directly into a dark-room flush-LED floating spin using real @video1 motion (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-07-reel-transition-reveal\\SKILL.md"
@@ -129,8 +169,8 @@
       {
         "id": "the-holdy-format-09-persona-framed-photo",
         "format_code": "Format 09",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 09 ('Don't show this to a family person -> add a picture -> starts floating and spinning') strictly enforcing pheeloa.com's Double-Sided Crystal Acrylic Photo Block (PHL-PHOTO-4X6 $19 kit_01 / PHL-PHOTO-5X7 $26 kit_05b) using format1_canonical_movement_ref.mp4 as @video1 (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-09-persona-framed-photo\\SKILL.md"
@@ -138,8 +178,8 @@
       {
         "id": "the-holdy-format-10-sentimental-mini-shoe",
         "format_code": "Format 10",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 10 ('Baby shoe spinning') floating a tiny ~11cm toddler/baby sneaker 90-degrees vertically toe-down (1-2 N52 discs hidden inside heel) 22mm beneath the 260x112x55mm outward Matte Black or Matte White Pheeloa bar using format1_canonical_movement_ref.mp4 as @video1 (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-10-sentimental-mini-shoe\\SKILL.md"
@@ -147,8 +187,8 @@
       {
         "id": "the-holdy-format-11-watch-wall-zoom-out",
         "format_code": "Format 11",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 11 ('Someone putting the magnet on a watch then it zooms out and all the other watches are there') strictly enforcing pheeloa.com watch carriers (closed bracelet loop around silver Recessed Inner Cup 03_InRoom_Lifestyle_1x1.jpg OR $16 PHL-WATCH-CUFF clear pod kit_07b) and real walk-back @video1 motion (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-11-watch-wall-zoom-out\\SKILL.md"
@@ -156,8 +196,8 @@
       {
         "id": "the-holdy-format-12-faith-floating-nightlight",
         "format_code": "Format 12",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 12 ('Floating Jesus nightlight') strictly enforcing pheeloa.com's $24 3D Crystal-Etched Good Shepherd Devotional Nightlight Block (PHL-FAITH-PRISM kit_11_faith_prism_1x1.jpg, plus PHL-FAITH-ISLAM kit_17 & PHL-FAITH-JUDAICA kit_18) under warm 3000K downward light with real @video1 spin motion (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-12-faith-floating-nightlight\\SKILL.md"
@@ -165,8 +205,8 @@
       {
         "id": "the-holdy-format-13-ugc-explainer-multi-hold",
         "format_code": "Format 13",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 13 ('UGC style ad explaining what it is and what it can hold') using real website float & montage videos (pdp_float_loop_4s.mp4 + UGC04.mp4, zero C++ 3D grey-box) across Sneakers, PlushyFlow, Watches (PHL-WATCH-CUFF), PSA Graded Slabs (PHL-PSA-VAULT), Cologne (PHL-COLOGNE-POD), Controllers (PHL-GAME-CRADLE), Rings (PHL-RING-JEWEL), and Photos (PHL-PHOTO-4X6).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-13-ugc-explainer-multi-hold\\SKILL.md"
@@ -174,8 +214,8 @@
       {
         "id": "the-holdy-format-14-countdown-321-reveal",
         "format_code": "Format 14",
-        "version": "v1",
-        "status": "Queued After Shoes",
+        "version": "v2.0",
+        "status": "Upgraded to v25 Standard (Parallel Ready)",
         "description": "Automate Format 14 ('3 2 1 lets see how it comes out' IG trend) holding the real unmounted 260x112x55mm solid sharp-90-degree Pheeloa bar (06_Whats_Included_Flatlay_1x1.jpg) in front of a bare daylight wall and cutting on the beat drop to a dark 3-Bar Outward Trio Wall using real @video1 spin motion (zero C++ 3D grey-box).",
         "has_room_pack_v19": false,
         "path": "C:\\Users\\risky\\OpenBot\\Agents\\agent-bbd48192-f1d8-4129-ba15-9b45b8d486bb\\skill-sources\\the-holdy-format-14-countdown-321-reveal\\SKILL.md"
