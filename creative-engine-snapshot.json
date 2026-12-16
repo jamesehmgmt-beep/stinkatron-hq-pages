@@ -3,12 +3,12 @@
     "active_focus": {
       "format_code": "Format 01",
       "skill_id": "the-holdy-ad-format",
-      "version": "v23b",
+      "version": "v23c",
       "product_focus": "Shoes (Signed LeBron / Jordan 1 Sneakers)",
       "v19_upgrades": [
         {
-          "gate": "Active Full 360-Degree Clockwise Spin (Daylight + Dark Peek-Back)",
-          "fixes": "Re-rolled Clip 1 with an explicit finger release nudge and full 360-degree clockwise turnaround progression so the shoe visibly spins in both daylight and the dark doorway reveal."
+          "gate": "Fingertip Tap-to-Spin + Strictly One-Way 360 Rotation",
+          "fixes": "Re-rolled Clip 1 with a dedicated fingertip-tap keyframe (KF01b) and verified 4-face turnaround (lateral -> laces -> medial -> hanging purple outsole) so the sneaker spins continuously in one direction with zero reversal."
         },
         {
           "gate": "Real-Life Downward-Only Rim Shading (Zero Studio Cutout Glow)",
@@ -19,23 +19,23 @@
           "fixes": "Single unbroken 12s Clip 1 starts inside the bedroom, catches at 22mm, backs out to the switch-only hallway wall, clicks OFF, and physically leans back around the dark doorframe."
         },
         {
-          "gate": "Anti-AI Optics (30.6% AI) + Real Switch Click + 808 Drop Sync",
-          "fixes": "'Forever' 808 bass drop locked to 8.5s switch click, mastered to -14.80 LUFS, 0 C2PA/JUMBF/IPTC/SynthID/Lavf markers."
+          "gate": "Anti-AI Optics (30.1% AI) + Real Switch Click + 808 Drop Sync",
+          "fixes": "'Forever' 808 bass drop locked to 8.833s switch click, mastered to -14.79 LUFS, 0 C2PA/JUMBF/IPTC/SynthID/Lavf markers."
         }
       ],
       "videos": [
         {
-          "id": "f01-lebron-v23b-cap",
-          "title": "LeBron v23b \u2014 Captioned (18.2s Verified)",
-          "tag": "v23b Active 360 Spin \u00b7 Real Shading \u00b7 Peek-Back",
-          "url": "./media/format1-lebron-v23b/FORMAT01_LEBRON_V23B_FULL_480P_DRAFT.mp4",
-          "badge": "30.6% AI \u00b7 -14.8 LUFS"
+          "id": "f01-lebron-v23c-cap",
+          "title": "LeBron v23c \u2014 Captioned (18.2s Verified)",
+          "tag": "v23c Fingertip Tap \u00b7 One-Way 360 Spin \u00b7 Peek-Back",
+          "url": "./media/format1-lebron-v23c/FORMAT01_LEBRON_V23C_FULL_480P_DRAFT.mp4",
+          "badge": "30.1% AI \u00b7 -14.8 LUFS"
         },
         {
-          "id": "f01-lebron-v23b-raw",
-          "title": "LeBron v23b \u2014 Raw Camera-Roll (Zero Text)",
-          "tag": "Clean Body Export (v23b)",
-          "url": "./media/format1-lebron-v23b/FORMAT01_LEBRON_V23B_FULL_480P_DRAFT_RAW.mp4",
+          "id": "f01-lebron-v23c-raw",
+          "title": "LeBron v23c \u2014 Raw Camera-Roll (Zero Text)",
+          "tag": "Clean Body Export (v23c)",
+          "url": "./media/format1-lebron-v23c/FORMAT01_LEBRON_V23C_FULL_480P_DRAFT_RAW.mp4",
           "badge": "Zero Burned Text"
         },
         {
@@ -48,16 +48,16 @@
       ],
       "qa_sheets": [
         {
-          "title": "LeBron v23b \u2014 Final 18.2s 8-Beat Frame Strip",
-          "url": "./media/format1-lebron-v23b/QA_STRIP_FINAL_LEBRON_V23B.jpg"
+          "title": "LeBron v23c \u2014 Final 18.2s 8-Beat Frame Strip",
+          "url": "./media/format1-lebron-v23c/QA_STRIP_FINAL_LEBRON_V23C.jpg"
         },
         {
-          "title": "LeBron v23b \u2014 7 Realistic-Physics & Peek-Back Keyframes",
-          "url": "./media/format1-lebron-v23b/QA_V23_REALISTIC_PHYSICS_KEYFRAMES.jpg"
+          "title": "LeBron v23c \u2014 Tap-to-Spin + 4-Face 360 Turnaround Refs",
+          "url": "./media/format1-lebron-v23c/QA_V23C_TAP_AND_360_REFS.jpg"
         },
         {
-          "title": "LeBron v23b \u2014 5 Clean Turnaround Views (Zero Slop)",
-          "url": "./media/format1-lebron-v23b/QA_GATEA_5_CLEAN_VIEWS.jpg"
+          "title": "LeBron v23c \u2014 7 Realistic-Physics & Peek-Back Keyframes",
+          "url": "./media/format1-lebron-v23c/QA_V23_REALISTIC_PHYSICS_KEYFRAMES.jpg"
         }
       ]
     },
@@ -66,7 +66,7 @@
       {
         "id": "the-holdy-ad-format",
         "format_code": "Format 01",
-        "version": "v23b",
+        "version": "v23c",
         "status": "Active Focus (Shoes)",
         "description": "Self-contained Pheeloa Format 01 skill (Close-Up Daylight Float -> Hallway Walk-Back Switch -> Dark-Room LED Bass-Drop Reveal). Always stops at Step 0 to ask mandatory pre-flight questions before generating any frames or spending credits, includes real video/cut examples, 6 hanging multi-views, distance-scaled Flow prompts, optional magnet-insert B-roll, Dreamina m2v + @video1 prompts, and auto-save to Format 01.",
         "has_room_pack_v19": true,
