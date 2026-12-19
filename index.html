@@ -6,30 +6,30 @@
   <title>Explorer | Trendtrack</title>
   <style>
     :root {
-      --shell-dark: #111211;
-      --rail-hover: #1B1D1B;
-      --rail-active-bg: #1F241D;
+      --shell-dark: #0A2540;
+      --rail-hover: #163354;
+      --rail-active-bg: rgba(99, 91, 255, 0.22);
       --tt-lime: #9FE800;
-      --tt-green: #16A34A;
-      --tt-green-soft: #DCFCE7;
-      --tt-blue: #0F62FE;
-      --tt-blue-dark: #1D4ED8;
-      --bg: #FFFFFF;
-      --bg-subtle: #F8F9FA;
-      --bg-muted: #F3F4F6;
+      --tt-green: #0E9F6E;
+      --tt-green-soft: #ECFDF5;
+      --tt-blue: #635BFF;
+      --tt-blue-dark: #5248E5;
+      --bg: #F6F9FC;
+      --bg-subtle: #F6F9FC;
+      --bg-muted: #EEF2F6;
       --surface: #FFFFFF;
       --surface-elevated: #FFFFFF;
-      --ink: #111827;
-      --text: #374151;
-      --muted: #6B7280;
-      --line: #E5E7EB;
-      --line-strong: #D1D5DB;
-      --accent: #16A34A;
-      --accent-hover: #15803D;
-      --accent-soft: #ECFDF5;
-      --accent-border: #A7F3D0;
-      --green-ink: #15803D;
-      --green-bg: #DCFCE7;
+      --ink: #0A2540;
+      --text: #425466;
+      --muted: #697386;
+      --line: #E3E8EE;
+      --line-strong: #CBD5E1;
+      --accent: #635BFF;
+      --accent-hover: #5248E5;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --green-ink: #0E9F6E;
+      --green-bg: #ECFDF5;
       --amber-ink: #B45309;
       --amber-bg: #FEF3C7;
       --red-ink: #B91C1C;
@@ -37,8 +37,8 @@
       --rail-w: 68px;
       --radius: 10px;
       --radius-pill: 9999px;
-      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-md: 0 4px 14px rgba(17, 24, 39, 0.07);
+      --shadow-xs: 0 1px 2px rgba(10, 37, 64, 0.04);
+      --shadow-md: 0 6px 18px rgba(10, 37, 64, 0.07);
       --font: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
@@ -152,7 +152,7 @@
     .rail-item:hover { background: var(--rail-hover); color: #F3F4F6; }
     .rail-item.active {
       background: var(--rail-active-bg);
-      color: var(--tt-lime);
+      color: #FFFFFF;
       font-weight: 600;
     }
     .rail-dot {
@@ -312,7 +312,7 @@
       box-shadow: var(--shadow-xs);
       font-weight: 600;
     }
-    .ttx-ent-btn.active .ttx-ent-ico { color: #16A34A; }
+    .ttx-ent-btn.active .ttx-ent-ico { color: var(--accent); }
 
     /* Inline Ads -> Meta / TikTok / Google Capsule (1:1 TrendTrack) */
     .ttx-ads-capsule {
@@ -340,7 +340,7 @@
       cursor: pointer;
     }
     .ttx-sub-plat.active {
-      background: #111827;
+      background: var(--accent);
       color: #FFFFFF;
       font-weight: 600;
     }
@@ -353,20 +353,21 @@
     }
     .ttx-search-pill {
       width: 100%;
-      max-width: 470px;
-      height: 36px;
+      max-width: 520px;
+      height: 38px;
       padding: 0 12px;
       border-radius: 10px;
-      background: #F3F4F6;
-      border: 1px solid transparent;
+      background: var(--surface);
+      border: 1px solid var(--line);
       display: flex;
       align-items: center;
       gap: 8px;
+      box-shadow: var(--shadow-xs);
     }
     .ttx-search-pill:focus-within {
       background: var(--surface);
-      border-color: var(--line-strong);
-      box-shadow: var(--shadow-xs);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.12);
     }
     .ttx-search-pill input {
       flex: 1;
@@ -411,16 +412,17 @@
       color: var(--ink);
     }
 
-    /* Split Multi-Box TrendTrack Filter Container */
+    /* Split Multi-Box TrendTrack Filter Container (Stripe Surface) */
     .ttx-filter-card {
-      background: #F8F9FA;
-      border: 1px solid #EBEBEF;
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 12px 16px;
       display: grid;
       grid-template-columns: 1.35fr 1fr 0.85fr;
       gap: 16px;
       margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
     }
     .ttx-filter-card.two-col {
       grid-template-columns: 1.6fr 1fr;
@@ -430,7 +432,7 @@
       flex-direction: column;
       gap: 8px;
       padding-right: 14px;
-      border-right: 1px solid #E5E7EB;
+      border-right: 1px solid var(--line);
     }
     .ttx-filter-col:last-child {
       padding-right: 0;
@@ -442,7 +444,7 @@
       justify-content: space-between;
       font-size: 11.5px;
       font-weight: 600;
-      color: #4B5563;
+      color: var(--text);
     }
     .ttx-pill-wrap {
       display: flex;
@@ -451,12 +453,12 @@
       flex-wrap: wrap;
     }
     .ttx-fpill, select.ttx-fpill-sel {
-      height: 29px;
-      padding: 0 10px;
+      min-height: 32px;
+      padding: 0 11px;
       border-radius: 999px;
-      border: 1px solid #E5E7EB;
-      background: #FFFFFF;
-      color: #1F2937;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 500;
@@ -465,13 +467,13 @@
       gap: 5px;
       cursor: pointer;
       outline: none;
-      box-shadow: 0 1px 1px rgba(0,0,0,0.02);
+      box-shadow: var(--shadow-xs);
     }
     select.ttx-fpill-sel { padding-right: 22px; }
-    .ttx-fpill:hover, select.ttx-fpill-sel:hover { border-color: #CBD5E1; }
+    .ttx-fpill:hover, select.ttx-fpill-sel:hover { border-color: var(--line-strong); }
     .ttx-fpill.blue-eu, select.ttx-fpill-sel.blue-eu {
-      background: #0F62FE;
-      border-color: #0F62FE;
+      background: var(--accent);
+      border-color: var(--accent);
       color: #FFFFFF;
       font-weight: 600;
     }
@@ -658,6 +660,279 @@
       pointer-events: none;
     }
 
+    /* Upgraded TrendTrack Shops Visual Components (Stripe Minimal) */
+    .ttx-harvest-bar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+    .ttx-harvest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ttx-harvest-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ttx-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #EEF2F6;
+      overflow: hidden;
+    }
+    .ttx-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #635BFF, #0E9F6E);
+      transition: width 0.25s ease;
+    }
+
+    /* TrendTrack Store Visual Cards Grid */
+    .ttx-store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 14px;
+    }
+    .ttx-store-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ttx-store-card:hover {
+      border-color: #C7D2FE;
+      box-shadow: var(--shadow-md);
+    }
+    .ttx-store-shot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #F6F9FC;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .ttx-store-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .ttx-store-shot-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F6F9FC 100%);
+    }
+    .ttx-browser-chrome {
+      height: 22px;
+      padding: 0 9px;
+      border-bottom: 1px solid var(--line);
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .ttx-browser-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      flex-shrink: 0;
+    }
+    .ttx-browser-url {
+      margin-left: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ttx-shot-body-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+    .ttx-shot-status-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .ttx-shot-status-pill.ready {
+      background: rgba(236, 253, 245, 0.94);
+      color: #0E9F6E;
+      border-color: #A7F3D0;
+    }
+    .ttx-shot-status-pill.queued {
+      background: rgba(255, 255, 255, 0.92);
+      color: #425466;
+      border-color: #E3E8EE;
+    }
+    .ttx-shot-status-pill.waf {
+      background: rgba(254, 243, 199, 0.94);
+      color: #B45309;
+      border-color: #FDE68A;
+    }
+    .ttx-store-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .ttx-store-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ttx-store-logo-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .ttx-store-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 1px rgba(10, 37, 64, 0.32));
+    }
+    .ttx-store-logo-fallback {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid #C7D2FE;
+      background: #EEF2FF;
+      color: #635BFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ttx-store-logo-mini {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .ttx-store-logo-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 1px rgba(10, 37, 64, 0.32));
+    }
+    .ttx-store-prods {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .ttx-sku-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #F6F9FC;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .ttx-sku-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ttx-sku-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 58px;
+      border-radius: 8px;
+      border: 1px dashed #CBD5E1;
+      background: #F6F9FC;
+      color: #697386;
+      font-size: 10px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      padding: 4px;
+    }
+    .ttx-store-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .ttx-kpi-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .ttx-kpi-cell span {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .ttx-kpi-cell strong {
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
     /* Exact 8-Column TrendTrack Shops Table Thumbs */
     .ttx-shop-cell {
       display: flex;
@@ -665,11 +940,11 @@
       gap: 11px;
     }
     .ttx-shop-preview {
-      width: 50px;
-      height: 84px;
-      border-radius: 7px;
-      border: 1px solid #E5E7EB;
-      background: linear-gradient(160deg, #F8FAFC, #E2E8F0);
+      width: 92px;
+      height: 58px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #F6F9FC;
       overflow: hidden;
       flex-shrink: 0;
       position: relative;
@@ -677,20 +952,129 @@
       align-items: center;
       justify-content: center;
     }
-    .ttx-shop-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .ttx-shop-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .ttx-bestseller-strip {
       display: flex;
       align-items: center;
       gap: 6px;
     }
     .ttx-sku-thumb {
-      width: 66px;
-      height: 66px;
+      width: 60px;
+      height: 60px;
       border-radius: 8px;
-      border: 1px solid #E5E7EB;
-      background: #F8FAFC;
+      border: 1px solid var(--line);
+      background: #F6F9FC;
       object-fit: cover;
       flex-shrink: 0;
+    }
+    .ttx-sku-thumb-empty {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      border: 1px dashed #CBD5E1;
+      background: #F6F9FC;
+      color: #697386;
+      font-size: 9.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Organic Format Clusters & Shot-by-Shot Beat Timeline (No Stored MP4 Needed) */
+    .org-cluster-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .org-cluster-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .org-cluster-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .org-formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .org-videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+    }
+    .org-video-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .org-beat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .org-beat-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .org-beat-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .org-beat-meta {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .org-beat-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
     }
     .ttx-topads-strip {
       display: flex;
@@ -718,22 +1102,22 @@
     .tt-mobile-nav button { min-height: 36px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-subtle); color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .tt-mobile-nav button.active { background: #111827; border-color: #111827; color: var(--tt-lime); }
 
-    .btn { min-height: 34px; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none; box-shadow: var(--shadow-xs); }
+    .btn { min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none; box-shadow: var(--shadow-xs); }
     .btn:hover { background: var(--bg-subtle); border-color: var(--line-strong); }
-    .btn-primary { background: #111827; border-color: #111827; color: #FFFFFF; font-weight: 600; }
-    .btn-primary:hover { background: #1F2937; color: #FFFFFF; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
     .entity-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .entity-tab { min-height: 34px; padding: 5px 11px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .entity-tab { min-height: 36px; padding: 5px 11px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .entity-tab:hover { color: var(--ink); background: var(--bg-muted); }
-    .entity-tab.active { color: var(--ink); background: var(--bg-muted); border-color: var(--line); font-weight: 600; }
+    .entity-tab.active { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); font-weight: 600; }
     .preset-strip, .filter-pills-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .tt-pill { min-height: 32px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-    .tt-pill.active { background: #111827; border-color: #111827; color: #FFFFFF; font-weight: 600; }
-    select.tt-pill-select { min-height: 32px; padding: 4px 24px 4px 10px; border-radius: 999px; border: 1px solid var(--line); background-color: var(--surface); color: var(--text); font-family: inherit; font-size: 12px; cursor: pointer; outline: none; }
+    .tt-pill { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .tt-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
+    select.tt-pill-select { min-height: 36px; padding: 4px 24px 4px 10px; border-radius: 999px; border: 1px solid var(--line); background-color: var(--surface); color: var(--text); font-family: inherit; font-size: 12px; cursor: pointer; outline: none; }
 
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow-xs); }
     .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); background: var(--bg-subtle); color: var(--text); }
-    .badge-accent { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+    .badge-accent { background: #EEF2FF; color: #635BFF; border-color: #C7D2FE; }
     .badge-green { background: var(--green-bg); color: var(--green-ink); border-color: transparent; }
     .badge-amber { background: var(--amber-bg); color: var(--amber-ink); border-color: transparent; }
     .badge-red { background: var(--red-bg); color: var(--red-ink); border-color: transparent; }
@@ -765,7 +1149,8 @@
       .tt-main { margin: 0; border-radius: 0; min-height: 100vh; }
       .tt-mobile-nav { display: flex; }
       .tt-body { padding: 12px 12px 56px; }
-      .tv-layout, .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .tv-layout, .grid-3, .grid-2, .grid-4, .ttx-store-grid, .org-videos-grid { grid-template-columns: 1fr; }
+      .org-beat-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -833,10 +1218,11 @@
       <!-- Always-Visible Mobile/Tablet Quick Navigation Strip (<=900px) -->
       <nav class="tt-mobile-nav" aria-label="Mobile Primary Navigation">
         <button type="button" class="active" data-route="explorer">Explorer</button>
+        <button type="button" data-exp-entity="shops">Stores</button>
+        <button type="button" data-exp-entity="ai_organic">Organic Formats</button>
         <button type="button" data-route="tv">TV</button>
         <button type="button" data-route="brandtracker">Brandtracker</button>
-        <button type="button" data-route="folders">Folders</button>
-        <a data-creative-link href="./creative.html" style="display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#635BFF;color:#FFF;font-size:12px;font-weight:600;text-decoration:none;">Ad Formats ↗</a>
+        <a data-creative-link href="./creative.html" style="display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:#635BFF;color:#FFF;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;">Ad Formats ↗</a>
       </nav>
 
       <!-- Dynamic Route Surface -->
@@ -847,6 +1233,6 @@
   </div>
 
   <div class="toast" id="ttToast" role="status" aria-live="polite"></div>
-  <script type="module" src="./trendtrack-1to1.mjs?v=20261215v5"></script>
+  <script type="module" src="./trendtrack-1to1.mjs?v=20261218v3"></script>
 </body>
 </html>

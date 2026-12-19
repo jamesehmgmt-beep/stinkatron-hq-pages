@@ -1,0 +1,10 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" id="Layer_1">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #dfff48;
+      }
+    </style>
+  </defs>
+  <circle r="16" cy="16" cx="16" class="cls-1"></circle>
+</svg>

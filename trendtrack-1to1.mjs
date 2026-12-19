@@ -21,6 +21,10 @@ const state = {
   expShopifyOnly: true,
   expEmailSubtab: "inbox", // inbox | popups
   aiOrganic: { scrollerStatus: {}, trackedBurnerAccounts: [], formats: [] },
+  organicClusters: null,
+  orgViewMode: "clusters", // clusters | burners | flat
+  orgClusterFilter: "all",
+  orgPlatformFilter: "all",
   expandedOrgId: "ORG-TT-PUFFDOODLE-01",
   pheeloa14: {
     loaded: false,
@@ -65,12 +69,23 @@ const state = {
   rewindTab: "overview",
   activeTool: "roas",
   // Explorer state (1:1 TrendTrack)
-  expEntity: "ads", // shops | products | ads | advertisers | emails | lps | ai_organic
+  expEntity: "shops", // shops | products | ads | advertisers | emails | lps | ai_organic
   expPreset: "all", // all | gems | scaling | leaders | ad_peak | traffic_peak
-  expViewMode: "list", // list | cards
+  expViewMode: "cards", // cards | list
+  shopsLimit: 60,
+  productsCatalog: null,
+  explorerEntities: null,
+  productsLimit: 48,
+  productsFilters: {
+    category: "",
+    priceRange: "",
+    domain: "",
+    sortBy: "score"
+  },
   expFilters: {
     origin: "",
     niche: "",
+    visualStatus: "all", // all | complete | has_screenshot | has_products | queued | waf
     visitsMin: 0,
     revenueMin: 0,
     activeAdsMin: 0,
@@ -79,7 +94,7 @@ const state = {
     appExclude: "",
     pixelInclude: "",
     shopifyPlusOnly: false,
-    sortBy: "estMonthlySales",
+    sortBy: "visualsFirst",
     // Ads specific filters
     viralTier: "all", // all | viral_impressions | viral_engagement
     hookType: "",
@@ -141,11 +156,168 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+function resolveVisualUrl(rawUrl) {
+  const u = String(rawUrl || "").trim();
+  if (!u) return "";
+  if (u.startsWith("/media/")) return "." + u;
+  return u;
+}
+
+function getShopScreenshotUrl(s) {
+  return resolveVisualUrl(s?.homepageScreenshot || s?.screenshotUrl || "");
+}
+
+function getShopLogoUrl(s) {
+  return resolveVisualUrl(s?.logoUrl || s?.logo || "");
+}
+
+const IS_LOCAL_HOST = ["127.0.0.1", "localhost"].includes(location.hostname);
+
+function isPheeloaFallbackForOtherShop(url, domain) {
+  if (!url) return false;
+  if (String(domain || "").toLowerCase().includes("pheeloa.com")) return false;
+  return String(url).toLowerCase().includes("/media/pheeloa/");
+}
+
+function getShopProducts(s) {
+  const list = Array.isArray(s?.bestSellers) ? s.bestSellers : [];
+  const dom = s?.domain || "";
+  return list
+    .filter((b) => b && typeof b === "object")
+    .map((b, idx) => {
+      const rawLocal = resolveVisualUrl(b.localImage || "");
+      const rawRemote = resolveVisualUrl(b.imageUrl || b.image || "");
+      const localImg = isPheeloaFallbackForOtherShop(rawLocal, dom) ? "" : rawLocal;
+      const remoteImg = isPheeloaFallbackForOtherShop(rawRemote, dom) ? "" : rawRemote;
+      const primaryImg = IS_LOCAL_HOST ? (localImg || remoteImg) : (remoteImg || localImg);
+      const fallbackImg = IS_LOCAL_HOST
+        ? (localImg && remoteImg && localImg !== remoteImg ? remoteImg : "")
+        : (remoteImg && localImg && remoteImg !== localImg ? localImg : "");
+      return {
+        rank: b.rank || idx + 1,
+        title: b.title || `${s?.brandName || "Store"} Product ${idx + 1}`,
+        price: Number(b.price || 0),
+        productUrl: b.productUrl || b.url || (dom ? `https://${dom}` : "#"),
+        primaryImg,
+        fallbackImg
+      };
+    })
+    .filter((p) => Boolean(p.primaryImg));
+}
+
+function getShopTopAds(s) {
+  const dom = String(s?.domain || "").toLowerCase();
+  const list = Array.isArray(s?.topAds) ? s.topAds : [];
+  return list
+    .filter((a) => a && typeof a === "object" && (!a.domain || String(a.domain).toLowerCase() === dom))
+    .map((a) => {
+      const localImg = resolveVisualUrl(a.imageUrl || "");
+      const pubImg = resolveVisualUrl(a.publicImageUrl || (String(a.imageUrl || "").startsWith("http") ? a.imageUrl : ""));
+      const rawThumb = IS_LOCAL_HOST ? (localImg || pubImg) : pubImg;
+      const thumbUrl = isPheeloaFallbackForOtherShop(rawThumb, dom) ? "" : rawThumb;
+      return {
+        ...a,
+        thumbUrl,
+        externalUrl: a.externalPreviewUrl || `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=${encodeURIComponent(s?.domain || s?.brandName || "")}`
+      };
+    })
+    .slice(0, 3);
+}
+
+function getShopVisualMeta(s) {
+  const ss = getShopScreenshotUrl(s);
+  const logo = getShopLogoUrl(s);
+  const prods = getShopProducts(s).filter((p) => p.primaryImg);
+  const rawStatus = String(s?.visualHarvestStatus || "").toLowerCase();
+  if (ss && (logo || prods.length > 0)) {
+    return { status: "done", label: "Visuals Ready", pillClass: "ready", hasScreenshot: true, hasLogo: Boolean(logo), productCount: prods.length };
+  }
+  if (rawStatus === "waf_blocked_skipped") {
+    return { status: "waf_blocked_skipped", label: "WAF Protected", pillClass: "waf", hasScreenshot: false, hasLogo: Boolean(logo), productCount: prods.length };
+  }
+  if (rawStatus === "error") {
+    return { status: "error", label: "Retry Queued", pillClass: "queued", hasScreenshot: Boolean(ss), hasLogo: Boolean(logo), productCount: prods.length };
+  }
+  if (ss || prods.length > 0 || logo) {
+    return {
+      status: "partial",
+      label: ss ? "Partial Visuals" : "Screenshot Queued",
+      pillClass: "queued",
+      hasScreenshot: Boolean(ss),
+      hasLogo: Boolean(logo),
+      productCount: prods.length
+    };
+  }
+  return { status: "queued", label: "Queued for Capture", pillClass: "queued", hasScreenshot: false, hasLogo: false, productCount: 0 };
+}
+
+function getBrandInitials(name, domain) {
+  const cleaned = String(name || domain || "ST").replace(/[^a-zA-Z0-9\s]/g, " ").trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return cleaned.slice(0, 2).toUpperCase() || "ST";
+}
+
+function renderBrandLogoBadge(s, size = "card") {
+  const logo = getShopLogoUrl(s);
+  const initials = getBrandInitials(s?.brandName, s?.domain);
+  if (size === "mini") {
+    if (!logo) {
+      return `<span class="ttx-store-logo-mini" style="background:#EEF2FF;border-color:#C7D2FE;color:#635BFF;font-weight:700;font-size:9px;">${esc(initials)}</span>`;
+    }
+    return `<span class="ttx-store-logo-mini"><img src="${esc(logo)}" alt="${esc(s?.brandName || "")} logo" loading="lazy" data-fallback-type="logo-mini" data-initials="${esc(initials)}"></span>`;
+  }
+  if (!logo) {
+    return `<span class="ttx-store-logo-fallback">${esc(initials)}</span>`;
+  }
+  return `<span class="ttx-store-logo-box"><img src="${esc(logo)}" alt="${esc(s?.brandName || "")} logo" loading="lazy" data-fallback-type="logo" data-initials="${esc(initials)}"></span>`;
+}
+
+function renderScreenshotPlaceholder(s, vm, compact = false) {
+  const dom = s?.domain || "store.com";
+  const initials = getBrandInitials(s?.brandName, dom);
+  if (compact) {
+    return `
+      <div class="ttx-store-shot-placeholder" style="width:100%;height:100%;">
+        <div class="ttx-browser-chrome" style="height:14px;padding:0 5px;gap:3px;">
+          <span class="ttx-browser-dot" style="width:4px;height:4px;"></span>
+          <span class="ttx-browser-dot" style="width:4px;height:4px;"></span>
+        </div>
+        <div class="ttx-shot-body-empty" style="padding:4px;gap:2px;">
+          <span style="font-weight:700;font-size:11px;color:#0A2540;">${esc(initials)}</span>
+          <span style="font-size:8.5px;color:#697386;">${vm.status === "waf_blocked_skipped" ? "WAF" : "Queued"}</span>
+        </div>
+      </div>
+    `;
+  }
+  return `
+    <div class="ttx-store-shot-placeholder">
+      <div class="ttx-browser-chrome">
+        <span class="ttx-browser-dot"></span>
+        <span class="ttx-browser-dot"></span>
+        <span class="ttx-browser-dot"></span>
+        <span class="ttx-browser-url">${esc(dom)}</span>
+      </div>
+      <div class="ttx-shot-body-empty">
+        <span class="ttx-store-logo-fallback" style="width:38px;height:38px;font-size:13px;">${esc(initials)}</span>
+        <div style="font-size:11.5px;font-weight:600;color:#0A2540;">${esc(s?.brandName || dom)}</div>
+        <div style="font-size:10.5px;color:#697386;">${vm.status === "waf_blocked_skipped" ? "Protected by storefront WAF · skipped safely" : "Homepage screenshot queued in visual harvester"}</div>
+      </div>
+    </div>
+  `;
+}
+
 function fmtNum(n) {
   const v = Number(n || 0);
   if (!Number.isFinite(v)) return "0";
   if (v >= 1_000_000) return (v / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
   if (v >= 1_000) return (v / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+  return Math.round(v).toLocaleString("en-US");
+}
+
+function fmtInt(n) {
+  const v = Number(n || 0);
+  if (!Number.isFinite(v)) return "0";
   return Math.round(v).toLocaleString("en-US");
 }
 
@@ -313,16 +485,36 @@ function renderAreaSparkline(seed = 18, color = "#16A34A") {
 }
 
 async function bootApp() {
+  // Support clean deep-link query params (?entity=shops|ai_organic|ads|products)
+  try {
+    const sp = new URLSearchParams(location.search);
+    const qEnt = sp.get("entity");
+    const qRoute = sp.get("route");
+    const qView = sp.get("view");
+    if (qEnt && ["shops", "products", "ads", "advertisers", "emails", "lps", "ai_organic"].includes(qEnt)) {
+      state.expEntity = qEnt;
+      if (qEnt === "ai_organic") state.route = "trends";
+    }
+    if (qRoute) state.route = qRoute;
+    if (qView && ["cards", "list"].includes(qView)) state.expViewMode = qView;
+  } catch {}
+
   // 1) Instant sub-50ms paint from static JSON snapshots first so UI never waits on CLI subprocesses
-  const [snapIntel, snapFmt, snapStudio, snapBt, snapOrg, tun] = await Promise.all([
+  const [snapIntel, snapFmt, snapStudio, snapBt, snapOrg, snapClusters, snapProducts, snapEntities, tun] = await Promise.all([
     tryFetchJson(["./intel-hub-snapshot.json"]),
     tryFetchJson(["./format-library.json"]),
     tryFetchJson(["./studio-os-snapshot.json"]),
     tryFetchJson(["./brandtracker-snapshot.json"]),
     tryFetchJson(["./ai-organic-snapshot.json"]),
+    tryFetchJson(["./organic-format-clusters.json"]),
+    tryFetchJson(["./products-catalog.json"]),
+    tryFetchJson(["./explorer-entities-snapshot.json"]),
     tryFetchJson(["./tunnel-config.json"])
   ]);
   if (snapOrg?.formats) state.aiOrganic = snapOrg;
+  if (snapClusters?.clusters) state.organicClusters = snapClusters;
+  if (snapProducts?.products) state.productsCatalog = snapProducts;
+  if (snapEntities?.totals) state.explorerEntities = snapEntities;
   if (tun?.apiBase && location.hostname.includes("stinkatron.com")) {
     state.apiBase = tun.apiBase.replace(/\/$/, "");
   }
@@ -661,6 +853,18 @@ function getFilteredShops() {
   if (state.expPreset === "ad_peak") list = list.filter((s) => (s.activeAds || 0) >= 80);
   if (state.expPreset === "traffic_peak") list = list.filter((s) => (s.monthlyVisits || 0) >= 500000);
 
+  if (f.visualStatus && f.visualStatus !== "all") {
+    list = list.filter((s) => {
+      const vm = getShopVisualMeta(s);
+      if (f.visualStatus === "complete") return vm.hasScreenshot && vm.hasLogo && vm.productCount > 0;
+      if (f.visualStatus === "has_screenshot") return vm.hasScreenshot;
+      if (f.visualStatus === "has_products") return vm.productCount > 0;
+      if (f.visualStatus === "queued") return !vm.hasScreenshot && vm.status !== "waf_blocked_skipped";
+      if (f.visualStatus === "waf") return vm.status === "waf_blocked_skipped";
+      return true;
+    });
+  }
+
   if (f.niche) list = list.filter((s) => String(s.category || "").toLowerCase().includes(f.niche.toLowerCase()));
   if (f.visitsMin > 0) list = list.filter((s) => (s.monthlyVisits || 0) >= f.visitsMin);
   if (f.revenueMin > 0) list = list.filter((s) => (s.estMonthlySales || 0) >= f.revenueMin);
@@ -673,19 +877,31 @@ function getFilteredShops() {
   if (f.origin === "Europe") list = list.filter((s) => /\.(uk|de|fr|nl|eu|es|it)$/i.test(s.domain));
   if (f.origin === "Big 4") list = list.filter((s) => /\.(com|co|shop|uk|ca|au)$/i.test(s.domain));
 
-  const key = f.sortBy || "estMonthlySales";
-  list.sort((a, b) => Number(b[key] || 0) - Number(a[key] || 0));
+  const key = f.sortBy || "visualsFirst";
+  if (key === "visualsFirst") {
+    list.sort((a, b) => {
+      const va = getShopVisualMeta(a);
+      const vb = getShopVisualMeta(b);
+      const scoreA = (va.hasScreenshot ? 4 : 0) + (va.hasLogo ? 2 : 0) + (va.productCount > 0 ? 1 : 0);
+      const scoreB = (vb.hasScreenshot ? 4 : 0) + (vb.hasLogo ? 2 : 0) + (vb.productCount > 0 ? 1 : 0);
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      return Number(b.estMonthlySales || 0) - Number(a.estMonthlySales || 0);
+    });
+  } else {
+    list.sort((a, b) => Number(b[key] || 0) - Number(a[key] || 0));
+  }
   return list;
 }
 
 function renderTrendTrackTopHeader() {
   const isAds = state.expEntity === "ads" && state.route === "explorer";
+  const isOrganic = state.route === "trends" || state.expEntity === "ai_organic";
   const liveCount = (state.intel?.shops || []).length;
   return `
     <div class="ttx-header">
       <div class="ttx-left-chips">
         <button type="button" class="ttx-chip-muted active" style="font-weight:600;color:var(--ink);">Today</button>
-        <span class="ttx-chip-muted" style="color:#15803D;background:#ECFDF5;border-color:#A7F3D0;font-weight:600;" title="24/7 Silent All-Store Discovery Daemon Active">● ${fmtNum(liveCount)} live stores</span>
+        <span class="ttx-chip-muted" style="color:#0E9F6E;background:#ECFDF5;border-color:#A7F3D0;font-weight:600;" title="Live Tracked Stores Index">● ${fmtInt(liveCount)} live stores</span>
       </div>
 
       <div class="ttx-entity-bar">
@@ -711,6 +927,9 @@ function renderTrendTrackTopHeader() {
           </button>
         `}
 
+        <button type="button" class="ttx-ent-btn ${isOrganic ? "active" : ""}" data-exp-entity="ai_organic">
+          <span class="ttx-ent-ico">✦</span><span>Organic Formats</span>
+        </button>
         <button type="button" class="ttx-ent-btn ${state.route === "explorer" && state.expEntity === "advertisers" ? "active" : ""}" data-exp-entity="advertisers">
           <span class="ttx-ent-ico">👤</span><span>Advertisers</span>
         </button>
@@ -723,8 +942,8 @@ function renderTrendTrackTopHeader() {
       </div>
 
       <div class="ttx-right-chips">
-        <button type="button" class="ttx-chip-muted" data-route="folders" title="Saved Folders &amp; Hidden Items">👁 Hidden</button>
-        <a href="http://127.0.0.1:4290" target="_blank" rel="noopener" class="ttx-chip-muted" style="text-decoration:none;color:#635BFF;border-color:#C7D2FE;font-weight:600;" title="Open Separated Creative Engine &amp; 50 Ads/Day Studio">Creative Engine :4290 ↗</a>
+        <button type="button" class="ttx-chip-muted" data-route="folders" title="Saved Folders &amp; Hidden Items">👁 Saved</button>
+        <a href="./creative.html" class="ttx-chip-muted" style="text-decoration:none;color:#635BFF;background:#EEF2FF;border-color:#C7D2FE;font-weight:600;" title="Open Stinkatron Creative Studio &amp; Viral DNA Radar">Creative Studio ↗</a>
       </div>
     </div>
   `;
@@ -936,128 +1155,490 @@ function renderTrendTrack5ColAdsExplorer() {
   `;
 }
 
+function inferOrganicClusterMeta(rec) {
+  if (rec?.clusterId && rec?.clusterName) {
+    return {
+      clusterId: rec.clusterId,
+      clusterName: rec.clusterName,
+      archetype: rec.formatArchetype || rec.clusterName
+    };
+  }
+  const text = [
+    rec?.clusterKey,
+    rec?.formatArchetype,
+    rec?.hookType,
+    rec?.hook_pill_ocr,
+    rec?.hookText,
+    rec?.slot_formula,
+    rec?.slotFormula,
+    rec?.niche,
+    rec?.opening_0_3s,
+    ...(Array.isArray(rec?.shotByShotBeats) ? rec.shotByShotBeats.map((b) => (typeof b === "string" ? b : b?.action || b?.visual || "")) : [])
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  if (/(lights off|lights-off|dark room|room dims|switch click|night glow|chimney)/.test(text)) {
+    return { clusterId: "CLUSTER-01-DAYLIGHT-TO-DARK-REVEAL", clusterName: "Daylight Setup → Lights-Off LED / Glow Reveal", archetype: "Light-Switch / Dark-Room Transformation" };
+  }
+  if (/(babe|partner|boyfriend|girlfriend|husband|wife|don't need)/.test(text)) {
+    return { clusterId: "CLUSTER-02-PARTNER-SKEPTIC-REVEAL", clusterName: "Partner-Skeptic Dialogue / Toss-In → Proof Reveal", archetype: "Partner Objection Dialogue Hook" };
+  }
+  if (/(blanket|cloth|towel|cover pull|cloth-pull|unveil)/.test(text)) {
+    return { clusterId: "CLUSTER-03-CLOTH-PULL-UNVEIL", clusterName: "Cloth / Blanket Pull Unveil → Installed Room Payoff", archetype: "Tactile Cloth-Pull Reveal" };
+  }
+  if (/(do not show|don't show|don't let|gatekeep|fans|needs this)/.test(text)) {
+    return { clusterId: "CLUSTER-04-PERSONA-GATEKEEP-UNBOX", clusterName: "Persona / Fandom Gatekeep Pill + Tactile Unbox / Demo", archetype: "Identity Gatekeep + Comment-to-DM" };
+  }
+  if (/(unbox|tray|box|lid|polybag|packing|vacuum|stack|rack)/.test(text)) {
+    return { clusterId: "CLUSTER-05-TACTILE-UNBOX-ASSEMBLY", clusterName: "Tactile Unbox / Packaging Tray → Rapid Assembly Stack", archetype: "ASMR Unbox & Modular Stack" };
+  }
+  if (/(glare|problem|clutter|clip|loop|mechanical|autonomous|floating|levitat|hand pass)/.test(text)) {
+    return { clusterId: "CLUSTER-06-ZERO-TEXT-MECHANISM-PROOF", clusterName: "Immediate Problem / Physics Anomaly → Hardware Mechanism Proof", archetype: "Visual Mechanism & Optical Proof" };
+  }
+  return { clusterId: "CLUSTER-07-DIRECT-DEMO-LOOP", clusterName: "Short-Form Direct Demo & Loop", archetype: "Direct Product Demo Loop" };
+}
+
+function normalizeShotBeats(rawBeats, fallbackOpening, fallbackFormula, durationSec) {
+  if (Array.isArray(rawBeats) && rawBeats.length > 0) {
+    return rawBeats.map((b, idx) => {
+      if (typeof b === "string") {
+        const m = b.match(/^(\d+(?:\.\d+)?s?(?:\s*[-–]\s*\d+(?:\.\d+)?s?)?)\s*[:\-–]?\s*(.*)$/i);
+        return {
+          time: m ? m[1].trim() : `Shot ${idx + 1}`,
+          action: m ? m[2].trim() : b,
+          camera: "",
+          transition: "",
+          overlay: ""
+        };
+      }
+      const start = b.startSec ?? b.start ?? b.tStart;
+      const end = b.endSec ?? b.end ?? b.tEnd;
+      const time =
+        b.time ||
+        b.timestamp ||
+        b.timeRange ||
+        b.range ||
+        b.t ||
+        (start !== undefined && end !== undefined ? `${start}s–${end}s` : start !== undefined ? `${start}s` : `Shot ${b.beat || b.shot || idx + 1}`);
+      return {
+        time: String(time),
+        action: String(b.action || b.visual || b.description || b.beatDescription || b.summary || ""),
+        camera: String(b.cameraDistance || b.camera || b.shotType || b.distance || b.framing || ""),
+        angle: String(b.cameraAngle || b.angle || ""),
+        transition: String(b.transition || b.cutType || ""),
+        overlay: String(b.onScreenText || b.overlayText || b.caption || b.text || ""),
+        audio: String(b.audio || b.sfx || "")
+      };
+    });
+  }
+
+  const parts = String(fallbackFormula || "")
+    .split(/\s*(?:->|→)\s*/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+  if (parts.length > 0) {
+    const dur = Math.max(6, Number(durationSec || 12));
+    const step = dur / parts.length;
+    return parts.map((p, idx) => {
+      const m = p.match(/^(\d+(?:\.\d+)?s?(?:\s*[-–]\s*\d+(?:\.\d+)?s?)?)\s+(.*)$/i);
+      const tStart = (idx * step).toFixed(1);
+      const tEnd = ((idx + 1) * step).toFixed(1);
+      return {
+        time: m ? m[1] : `${tStart}s–${tEnd}s`,
+        action: m ? m[2] : p,
+        camera: idx === 0 ? "Opening Hook Framing" : idx === parts.length - 1 ? "Payoff / CTA Beat" : "Mid-Cut Proof",
+        angle: "",
+        transition: idx === 0 ? "Pattern Interrupt" : "Hard Cut",
+        overlay: "",
+        audio: ""
+      };
+    });
+  }
+  if (fallbackOpening) {
+    return [{ time: "0.0s–3.0s", action: String(fallbackOpening), camera: "Hook Shot", angle: "", transition: "Cut", overlay: "", audio: "" }];
+  }
+  return [];
+}
+
+function getResolvedOrganicClusters() {
+  const org = state.aiOrganic || {};
+  const fmts = Array.isArray(org.formats) ? org.formats : [];
+  const byId = new Map(fmts.map((f) => [f.id, f]));
+
+  if (state.organicClusters && Array.isArray(state.organicClusters.clusters) && state.organicClusters.clusters.length > 0) {
+    const clusters = state.organicClusters.clusters.map((cl) => ({
+      ...cl,
+      videos: (cl.videos || []).map((v) => {
+        const extra = byId.get(v.id) || {};
+        return {
+          ...v,
+          shareToLikePct: v.shareToLikePct ?? extra.share_to_like_pct ?? 0,
+          viewsEst: v.viewsEst ?? extra.views_est ?? 0,
+          likes: v.likes ?? extra.likes ?? 0,
+          shares: v.shares ?? extra.shares ?? 0,
+          ctaMechanic: v.ctaMechanic || extra.cta_mechanic || "",
+          aiLabelStatus: v.aiLabelStatus || extra.ai_label_status || "Clean",
+          replications: v.replications || extra.replications || null,
+          opening03s: extra.opening_0_3s || "",
+          beats: normalizeShotBeats(v.shotByShotBeats, extra.opening_0_3s, v.slotFormula || extra.slot_formula, v.durationSec || extra.duration_sec)
+        };
+      })
+    }));
+    return {
+      source: "organic_format_clusters_json",
+      summary: state.organicClusters.summary || {
+        totalVideosWatchedEndToEnd: clusters.reduce((acc, c) => acc + (c.videos?.length || 0), 0),
+        totalFormatClusters: clusters.length,
+        tempMp4sRemainingOnDisk: 0
+      },
+      watcherModel: state.organicClusters.watcherModel || "Gemini 4 Hydrogen",
+      tempDiskPolicy: state.organicClusters.tempDiskPolicy || "0 retained temp MP4s",
+      updatedAt: state.organicClusters.updatedAt || "",
+      clusters
+    };
+  }
+
+  // Graceful fallback grouping from ai-organic-snapshot.json while organic-format-clusters.json is building
+  const map = new Map();
+  for (const f of fmts) {
+    const meta = inferOrganicClusterMeta(f);
+    if (!map.has(meta.clusterId)) {
+      map.set(meta.clusterId, {
+        clusterId: meta.clusterId,
+        clusterName: meta.clusterName,
+        archetype: meta.archetype,
+        videoCount: 0,
+        avgDurationSec: 0,
+        avgOutlierMultiplier: 0,
+        commonHookMechanics: [],
+        commonTransitions: [],
+        cameraDistanceBands: [],
+        repeatableSlotFormula: f.slot_formula || "",
+        pheeloaReplicationBlueprint: f.replications?.pheeloa_holdy || "",
+        videos: []
+      });
+    }
+    const cl = map.get(meta.clusterId);
+    const hasNativeBeats = Array.isArray(f.shotByShotBeats) && f.shotByShotBeats.length > 0;
+    cl.videos.push({
+      id: f.id,
+      platform: f.platform || "TikTok",
+      creatorHandle: f.creator_handle || "@creator",
+      videoUrl: f.video_url || "",
+      durationSec: Number(f.duration_sec || 0),
+      outlierMultiplier: Number(f.outlier_multiplier || 0),
+      hookText: f.hook_pill_ocr || f.caption || "",
+      hookType: f.cta_mechanic || meta.archetype,
+      transitions: Array.isArray(f.transitions) ? f.transitions : [],
+      cameraDistances: Array.isArray(f.cameraDistances) ? f.cameraDistances : [],
+      shotCount: hasNativeBeats ? f.shotByShotBeats.length : normalizeShotBeats(null, f.opening_0_3s, f.slot_formula, f.duration_sec).length,
+      shotByShotBeats: f.shotByShotBeats || [],
+      beats: normalizeShotBeats(f.shotByShotBeats, f.opening_0_3s, f.slot_formula, f.duration_sec),
+      slotFormula: f.slot_formula || "",
+      watchedMode: hasNativeBeats ? (f.watchedMode || "native_full_video_end_to_end") : "formula_preview_queued_for_full_watch",
+      tempMp4Deleted: true,
+      watchedAt: f.fullVideoWatchedAt || "",
+      shareToLikePct: Number(f.share_to_like_pct || 0),
+      viewsEst: Number(f.views_est || 0),
+      likes: Number(f.likes || 0),
+      shares: Number(f.shares || 0),
+      ctaMechanic: f.cta_mechanic || "",
+      aiLabelStatus: f.ai_label_status || "Clean",
+      replications: f.replications || null
+    });
+  }
+
+  const clusters = Array.from(map.values())
+    .sort((a, b) => b.videos.length - a.videos.length || a.clusterId.localeCompare(b.clusterId))
+    .map((cl) => {
+      const durs = cl.videos.map((v) => v.durationSec).filter((x) => x > 0);
+      const outs = cl.videos.map((v) => v.outlierMultiplier).filter((x) => x > 0);
+      cl.videoCount = cl.videos.length;
+      cl.avgDurationSec = durs.length ? Number((durs.reduce((a, b) => a + b, 0) / durs.length).toFixed(1)) : 0;
+      cl.avgOutlierMultiplier = outs.length ? Number((outs.reduce((a, b) => a + b, 0) / outs.length).toFixed(1)) : 0;
+      const hooks = new Set();
+      const trans = new Set();
+      const dists = new Set();
+      for (const v of cl.videos) {
+        if (v.hookType) hooks.add(String(v.hookType).split("·")[0].trim());
+        (v.transitions || []).forEach((t) => trans.add(t));
+        (v.cameraDistances || []).forEach((d) => dists.add(d));
+      }
+      cl.commonHookMechanics = Array.from(hooks).slice(0, 5);
+      cl.commonTransitions = Array.from(trans).slice(0, 5);
+      cl.cameraDistanceBands = Array.from(dists).slice(0, 5);
+      return cl;
+    });
+
+  return {
+    source: "ai_organic_snapshot_fallback",
+    summary: {
+      totalVideosWatchedEndToEnd: fmts.filter((f) => Array.isArray(f.shotByShotBeats) && f.shotByShotBeats.length > 0).length,
+      totalCatalogedFormats: fmts.length,
+      totalFormatClusters: clusters.length,
+      tempMp4sRemainingOnDisk: 0
+    },
+    watcherModel: "Gemini 4 Hydrogen (Full-Video Watcher Queueing)",
+    tempDiskPolicy: "Zero stored MP4s required — text & beat blueprints only",
+    updatedAt: org.updatedAt || "",
+    clusters
+  };
+}
+
 function renderTrendsAiOrganic() {
   const org = state.aiOrganic || {};
-  const st = org.scrollerStatus || {};
   const burners = org.trackedBurnerAccounts || [];
   const fmts = org.formats || [];
+  const resolved = getResolvedOrganicClusters();
+  const allClusters = resolved.clusters || [];
   const q = state.searchQuery.trim().toLowerCase();
-  const filtered = q ? fmts.filter((x) => `${x.creator_handle} ${x.caption} ${x.hook_pill_ocr} ${x.niche}`.toLowerCase().includes(q)) : fmts;
+  const platFilter = state.orgPlatformFilter || "all";
+  const clusterFilter = state.orgClusterFilter || "all";
+
+  const filteredClusters = allClusters
+    .filter((cl) => clusterFilter === "all" || cl.clusterId === clusterFilter)
+    .map((cl) => {
+      const vids = (cl.videos || []).filter((v) => {
+        const vp = String(v.platform || "").toLowerCase();
+        if (platFilter === "tiktok" && !vp.includes("tiktok")) return false;
+        if (platFilter === "instagram" && !(vp.includes("ig") || vp.includes("insta"))) return false;
+        if (!q) return true;
+        const beatTxt = (v.beats || []).map((b) => `${b.time} ${b.action} ${b.camera} ${b.transition}`).join(" ");
+        return `${cl.clusterName} ${cl.archetype} ${v.creatorHandle} ${v.hookText} ${v.slotFormula} ${v.ctaMechanic || ""} ${beatTxt}`.toLowerCase().includes(q);
+      });
+      return { ...cl, videos: vids };
+    })
+    .filter((cl) => cl.videos.length > 0);
+
+  const totalVisibleVideos = filteredClusters.reduce((acc, c) => acc + c.videos.length, 0);
+  const filteredFlat = fmts.filter((x) => {
+    const xp = String(x.platform || "").toLowerCase();
+    if (platFilter === "tiktok" && !xp.includes("tiktok")) return false;
+    if (platFilter === "instagram" && !(xp.includes("ig") || xp.includes("insta"))) return false;
+    if (!q) return true;
+    return `${x.creator_handle} ${x.caption} ${x.hook_pill_ocr} ${x.niche} ${x.slot_formula}`.toLowerCase().includes(q);
+  });
 
   return `
     ${renderTrendTrackTopHeader()}
-    ${renderCenteredSearchRow("Search AI-organic burner accounts, hook pills, comment triggers...")}
+    ${renderCenteredSearchRow("Search format clusters, shot-by-shot beats, hooks, or creators...")}
 
-    <!-- Live 24/7 Scroller Telemetry + Shortimize / Virlo Feature Strip -->
-    <div class="ttx-filter-card two-col" style="align-items:center;">
-      <div class="ttx-filter-col">
-        <div class="ttx-filter-col-head">
-          <span>🟢 24/7 Automated TikTok &amp; IG AI-Organic Scroller (Shortimize + Virlo Engine Built-In)</span>
-          <span class="badge badge-green">Routine Active · Every 15m</span>
+    <!-- Clean Stripe Organic Format Library Summary Bar -->
+    <section class="ttx-harvest-bar" aria-label="Organic Format Library Summary">
+      <div class="ttx-harvest-top">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:15px;color:var(--ink);">Organic Format Library — Grouped Format Clusters</strong>
+            <span class="badge badge-accent">${allClusters.length} Clusters</span>
+            <span class="badge badge-green">${resolved.source === "organic_format_clusters_json" ? `${resolved.summary.totalVideosWatchedEndToEnd || totalVisibleVideos} Full-Video Watched` : `${fmts.length} Formats Grouped (Full-Video Sync Ready)`}</span>
+            <span class="badge">0 Stored MP4s Needed · Beat Blueprints</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+            Grouped by repeatable hook, pacing, and transition structure with exact shot-by-shot beats — works without storing bulky MP4s on disk.
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;">
-          <span class="ttx-fpill">♪ TikTok: <strong>${esc(st.tiktokAccount?.handle || "@factoryfornailsco")}</strong> (Signed In)</span>
-          <span class="ttx-fpill">📸 IG Reels: <strong>${esc(st.instagramAccount?.handle || "@jesussavedpheeloa")}</strong> (Signed In)</span>
-          <span class="ttx-fpill">👀 Watched Today: <strong>${st.totalVideosWatchedToday || 31}</strong></span>
-          <span class="ttx-fpill blue-eu">🔥 Avg Outlier: ${st.avgOutlierMultiplier || 8.6}× Account Median</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="ttx-fpill ${state.orgViewMode === "clusters" ? "blue-eu" : ""}" data-org-view="clusters">Grouped Clusters (${allClusters.length})</button>
+          <button type="button" class="ttx-fpill ${state.orgViewMode === "flat" ? "blue-eu" : ""}" data-org-view="flat">All Formats (${fmts.length})</button>
+          <button type="button" class="ttx-fpill ${state.orgViewMode === "burners" ? "blue-eu" : ""}" data-org-view="burners">Burner Accounts (${burners.length})</button>
+          <button type="button" class="btn" id="btnRefreshOrganicClusters" style="min-height:32px;padding:4px 10px;">↻ Refresh Clusters</button>
         </div>
       </div>
-      <div class="ttx-filter-col">
-        <div class="ttx-filter-col-head"><span>Copied Shortimize &amp; Virlo Signals Tracked Free</span></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="badge badge-green">✓ Outlier Multiplier (Views ÷ Creator Median)</span>
-          <span class="badge badge-green">✓ Share-to-Like Virality %</span>
-          <span class="badge badge-accent">✓ Hook Pill OCR &amp; Comment-DM Keyword</span>
-          <span class="badge badge-amber">✓ Platform AI-Badge Detector</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Shortimize-Style Burner Account Farm Grid -->
-    <div class="table-wrap" style="margin-bottom:16px;">
-      <table class="tt-table">
-        <thead>
-          <tr>
-            <th>Burner / Creator Account</th>
-            <th>Platform</th>
-            <th>Account Role / Niche</th>
-            <th>Creator Median Views</th>
-            <th>Top Outlier Multiplier (Virlo)</th>
-            <th>Share-to-Like %</th>
-            <th>CTA / Funnel Mechanic</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${burners.map((b) => `
+      ${state.orgViewMode !== "burners" ? `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line);">
+          <div class="ttx-pill-wrap">
+            <button type="button" class="ttx-fpill ${clusterFilter === "all" ? "blue-eu" : ""}" data-org-cluster="all">All Clusters (${allClusters.length})</button>
+            ${allClusters.map((cl) => `
+              <button type="button" class="ttx-fpill ${clusterFilter === cl.clusterId ? "blue-eu" : ""}" data-org-cluster="${esc(cl.clusterId)}">${esc(cl.clusterName.split(/\s*(?:->|→)\s*/)[0].trim())} (${cl.videoCount})</button>
+            `).join("")}
+          </div>
+          <div class="ttx-pill-wrap">
+            ${[["all", "All Platforms"], ["tiktok", "TikTok"], ["instagram", "IG Reels"]].map(([k, lbl]) => `
+              <button type="button" class="ttx-fpill ${platFilter === k ? "blue-eu" : ""}" data-org-platform="${k}">${lbl}</button>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+    </section>
+
+    ${state.orgViewMode === "burners" ? `
+      <!-- Tracked Burner Accounts Table -->
+      <div class="table-wrap">
+        <table class="tt-table">
+          <thead>
             <tr>
-              <td><strong>${esc(b.handle)}</strong></td>
-              <td><span class="badge">${esc(b.platform)}</span></td>
-              <td>${esc(b.role)}</td>
-              <td>${esc(b.medianViews)}</td>
-              <td><span class="badge badge-green">${esc(b.topOutlier)}</span></td>
-              <td><strong>${esc(b.shareRatio)}</strong></td>
-              <td>${esc(b.cta || b.status || "Active")}</td>
+              <th>Burner / Creator Account</th>
+              <th>Platform</th>
+              <th>Account Role / Niche</th>
+              <th>Creator Median Views</th>
+              <th>Top Outlier Multiplier</th>
+              <th>Share-to-Like %</th>
+              <th>CTA / Funnel Mechanic</th>
             </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 5-Column AI-Organic Format Cards with 5-Niche Instant Replication -->
-    <div class="tt-ads-grid-5">
-      ${filtered.map((o) => {
-        const aiFlagged = String(o.ai_label_status || "").includes("WARNING");
-        return `
-          <article class="ttx-ad-card">
-            <div class="ttx-ad-days">
-              <span class="active-dot">• ${esc(o.outlier_multiplier)}× Outlier</span>
-              <span>${esc(o.platform)} · ${o.duration_sec}s</span>
-            </div>
-            <div class="ttx-country-row">
-              <div class="ttx-eu-spend-pill" style="background:${aiFlagged ? "#B91C1C" : "#15803D"};">
-                <span>${aiFlagged ? "⚠ TikTok AI-Labeled!" : "✓ 0 AI Badge · Clean"}</span>
-                <span>${o.share_to_like_pct}% Share/Like</span>
+          </thead>
+          <tbody>
+            ${burners.map((b) => `
+              <tr>
+                <td><strong>${esc(b.handle)}</strong></td>
+                <td><span class="badge">${esc(b.platform)}</span></td>
+                <td>${esc(b.role)}</td>
+                <td>${esc(b.medianViews)}</td>
+                <td><span class="badge badge-green">${esc(b.topOutlier)}</span></td>
+                <td><strong>${esc(b.shareRatio)}</strong></td>
+                <td>${esc(b.cta || b.status || "Active")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    ` : state.orgViewMode === "flat" ? `
+      <!-- Flat Format Blueprints (No Stored MP4 Required) -->
+      <div class="org-videos-grid">
+        ${filteredFlat.map((o) => {
+          const beats = normalizeShotBeats(o.shotByShotBeats, o.opening_0_3s, o.slot_formula, o.duration_sec);
+          const aiFlagged = String(o.ai_label_status || "").includes("WARNING");
+          const meta = inferOrganicClusterMeta(o);
+          return `
+            <article class="org-video-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-accent">${esc(meta.clusterId.replace(/^CLUSTER-\d+-/, "").replace(/-/g, " "))}</span>
+                <span class="badge ${aiFlagged ? "badge-red" : "badge-green"}">${esc(o.outlier_multiplier)}× · ${o.duration_sec}s</span>
               </div>
-            </div>
-            <div class="ttx-rank-row">
-              <span>👁 ${fmtNum(o.views_est)} (${fmtNum(o.account_median_views)} med)</span>
-              <span style="color:#374151;">♥ ${fmtNum(o.likes)} · ↗ ${fmtNum(o.shares)}</span>
-            </div>
-            <div class="ttx-brand-row">
-              <span class="ttx-brand-ava">${esc(o.creator_handle.replace("@", "").slice(0, 2).toUpperCase())}</span>
-              <div style="min-width:0;">
-                <div style="font-weight:700;font-size:12.5px;">${esc(o.creator_handle)}</div>
-                <div style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(o.cta_mechanic)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong style="font-size:13.5px;color:var(--ink);">${esc(o.creator_handle)} <span style="font-weight:500;color:var(--muted);">· ${esc(o.platform)}</span></strong>
+                <span style="font-size:11.5px;color:var(--muted);">${o.share_to_like_pct}% S/L</span>
               </div>
-            </div>
-            <div style="padding:6px 8px;border-radius:7px;background:#F3F4F6;font-size:11.5px;font-weight:600;color:#111827;">
-              “${esc(o.hook_pill_ocr)}”
-            </div>
-            <div class="ttx-media-box" style="aspect-ratio:9/12.5;">
-              <span class="ttx-dur-badge">00:${String(o.duration_sec || 14).padStart(2, "0")}</span>
-              ${o.local_video_url ? `
-                <video src="${esc(o.local_video_url)}" controls preload="metadata" playsinline></video>
-              ` : `
-                <div style="width:100%;height:100%;padding:12px;display:flex;flex-direction:column;justify-content:space-between;color:#F9FAFB;font-size:11.5px;">
-                  <div>
-                    <div style="color:#9FE800;font-weight:700;margin-bottom:4px;">0.0s–3.0s Hook Action:</div>
-                    <div>${esc(o.opening_0_3s)}</div>
-                  </div>
-                  <div style="font-size:11px;color:#D1D5DB;">${esc(o.slot_formula)}</div>
-                  <a class="btn" style="font-size:11px;" href="${esc(o.video_url)}" target="_blank" rel="noopener">Open Source Video ↗</a>
+              <div style="padding:8px 10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);">
+                “${esc(o.hook_pill_ocr || o.caption)}”
+              </div>
+              <ol class="org-beat-list">
+                ${beats.map((bt) => `
+                  <li class="org-beat-row">
+                    <span class="org-beat-time">${esc(bt.time)}</span>
+                    <div>
+                      <div style="color:var(--ink);font-weight:500;">${esc(bt.action)}</div>
+                      ${bt.camera || bt.transition ? `<div class="org-beat-meta">${bt.camera ? `<span class="org-beat-chip">${esc(bt.camera)}</span>` : ""}${bt.transition ? `<span class="org-beat-chip">${esc(bt.transition)}</span>` : ""}</div>` : ""}
+                    </div>
+                  </li>
+                `).join("")}
+              </ol>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;">
+                <span style="font-size:11px;color:var(--muted);">👁 ${fmtNum(o.views_est)} · ↗ ${fmtNum(o.shares)}</span>
+                ${o.video_url ? `<a class="btn" style="min-height:32px;padding:4px 10px;" href="${esc(o.video_url)}" target="_blank" rel="noopener">Source Video ↗</a>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    ` : `
+      <!-- Grouped Organic Format Clusters with Exact Shot-by-Shot Beats -->
+      <div class="org-cluster-stack">
+        ${filteredClusters.length === 0 ? `
+          <div class="card" style="text-align:center;padding:28px;color:var(--muted);">No format clusters match the current search or platform filter.</div>
+        ` : filteredClusters.map((cl) => `
+          <section class="org-cluster-card">
+            <div class="org-cluster-head">
+              <div>
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
+                  <span class="badge badge-accent">${esc(cl.clusterId)}</span>
+                  <span class="badge badge-green">${cl.videos.length} ${cl.videos.length === 1 ? "Video" : "Videos"}</span>
+                  ${cl.avgOutlierMultiplier ? `<span class="badge">Avg ${cl.avgOutlierMultiplier}× Outlier</span>` : ""}
+                  ${cl.avgDurationSec ? `<span class="badge">Avg ${cl.avgDurationSec}s</span>` : ""}
                 </div>
-              `}
-            </div>
-            <details style="font-size:11px;background:#F8FAFC;padding:6px 8px;border-radius:7px;border:1px solid #E5E7EB;">
-              <summary style="cursor:pointer;font-weight:600;">5-Niche Replication Plan</summary>
-              <div style="display:flex;flex-direction:column;gap:4px;margin-top:5px;">
-                ${Object.entries(o.replications || {}).map(([k, v]) => `<div><strong>${esc(k)}:</strong> ${esc(v)}</div>`).join("")}
+                <h2 style="margin:0;font-size:16px;color:var(--ink);">${esc(cl.clusterName)}</h2>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">Archetype: ${esc(cl.archetype || cl.clusterName)}</div>
               </div>
-            </details>
-          </article>
-        `;
-      }).join("")}
-    </div>
+
+              <div style="display:flex;gap:5px;flex-wrap:wrap;max-width:440px;justify-content:flex-end;">
+                ${(cl.commonHookMechanics || []).slice(0, 3).map((h) => `<span class="badge">Hook: ${esc(h)}</span>`).join("")}
+                ${(cl.commonTransitions || []).slice(0, 3).map((t) => `<span class="badge badge-accent">Cut: ${esc(String(t).replace(/_/g, " "))}</span>`).join("")}
+                ${(cl.cameraDistanceBands || []).slice(0, 3).map((d) => `<span class="badge">Lens: ${esc(d)}</span>`).join("")}
+              </div>
+            </div>
+
+            ${cl.repeatableSlotFormula || cl.pheeloaReplicationBlueprint ? `
+              <div class="org-formula-box">
+                ${cl.repeatableSlotFormula ? `<div><strong>Repeatable Slot Formula:</strong> ${esc(cl.repeatableSlotFormula)}</div>` : ""}
+                ${cl.pheeloaReplicationBlueprint ? `<div style="margin-top:5px;color:var(--text);"><strong>Pheeloa 1:1 Adaptation:</strong> ${esc(cl.pheeloaReplicationBlueprint)}</div>` : ""}
+              </div>
+            ` : ""}
+
+            <div class="org-videos-grid">
+              ${cl.videos.map((v) => {
+                const isNativeWatched = v.watchedMode === "native_full_video_end_to_end";
+                const beats = v.beats || [];
+                return `
+                  <article class="org-video-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <strong style="font-size:13px;color:var(--ink);">${esc(v.creatorHandle || "@creator")} <span style="font-weight:500;color:var(--muted);">· ${esc(v.platform || "TikTok")}</span></strong>
+                      <div style="display:flex;gap:5px;align-items:center;">
+                        ${v.outlierMultiplier ? `<span class="badge badge-green">${v.outlierMultiplier}×</span>` : ""}
+                        ${v.durationSec ? `<span class="badge">${v.durationSec}s</span>` : ""}
+                      </div>
+                    </div>
+
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                      <span class="badge ${isNativeWatched ? "badge-green" : "badge-accent"}" style="font-size:10.5px;">
+                        ${isNativeWatched ? "✓ Watched End-to-End · Temp MP4 Deleted" : "Formula Preview · Full Watch Queued"}
+                      </span>
+                      <span class="badge" style="font-size:10.5px;">${beats.length} Beats</span>
+                      ${v.shareToLikePct ? `<span class="badge" style="font-size:10.5px;">${v.shareToLikePct}% S/L</span>` : ""}
+                    </div>
+
+                    ${v.hookText ? `
+                      <div style="padding:7px 9px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);">
+                        Hook: “${esc(v.hookText)}”
+                      </div>
+                    ` : ""}
+
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);">Exact Shot-by-Shot Beats</div>
+                    <ol class="org-beat-list">
+                      ${beats.map((bt) => `
+                        <li class="org-beat-row">
+                          <span class="org-beat-time">${esc(bt.time)}</span>
+                          <div>
+                            <div style="color:var(--ink);font-weight:500;line-height:1.38;">${esc(bt.action)}</div>
+                            ${bt.overlay ? `<div style="font-size:11px;color:#635BFF;margin-top:2px;">Text: “${esc(bt.overlay)}”</div>` : ""}
+                            ${bt.camera || bt.angle || bt.transition || bt.audio ? `
+                              <div class="org-beat-meta">
+                                ${bt.camera ? `<span class="org-beat-chip">${esc(bt.camera)}</span>` : ""}
+                                ${bt.angle ? `<span class="org-beat-chip">${esc(bt.angle)}</span>` : ""}
+                                ${bt.transition ? `<span class="org-beat-chip">${esc(bt.transition)}</span>` : ""}
+                                ${bt.audio ? `<span class="org-beat-chip">♪ ${esc(bt.audio)}</span>` : ""}
+                              </div>
+                            ` : ""}
+                          </div>
+                        </li>
+                      `).join("")}
+                    </ol>
+
+                    ${v.replications ? `
+                      <details style="font-size:11.5px;background:var(--bg-subtle);padding:7px 9px;border-radius:8px;border:1px solid var(--line);">
+                        <summary style="cursor:pointer;font-weight:600;color:var(--ink);">Multi-Niche Replication Notes</summary>
+                        <div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;color:var(--text);">
+                          ${Object.entries(v.replications).map(([k, val]) => `<div><strong>${esc(k)}:</strong> ${esc(val)}</div>`).join("")}
+                        </div>
+                      </details>
+                    ` : ""}
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:4px;">
+                      <span style="font-size:11px;color:var(--muted);">
+                        ${v.viewsEst ? `👁 ${fmtNum(v.viewsEst)}` : `ID: ${esc(v.id)}`}
+                        ${v.shares ? ` · ↗ ${fmtNum(v.shares)}` : ""}
+                      </span>
+                      ${v.videoUrl ? `<a class="btn" style="min-height:32px;padding:4px 10px;" href="${esc(v.videoUrl)}" target="_blank" rel="noopener">Source Video ↗</a>` : ""}
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `).join("")}
+      </div>
+    `}
   `;
 }
 
@@ -1082,259 +1663,514 @@ function renderExplorer() {
     return renderTrendTrackTopHeader() + renderCenteredSearchRow(`Search ${state.expEntity}...`) + renderExplorerSecondaryEntity();
   }
 
-  const fallbackImgs = [
-    "/media/pheeloa/01_Hero_Primary_1x1.jpg",
-    "/media/pheeloa/03_InRoom_Lifestyle_1x1.jpg",
-    "/media/pheeloa/06_Whats_Included_Flatlay_1x1.jpg"
-  ];
+  const allShops = state.intel.shops || [];
+  const vSummary = state.intel.visualHarvestSummary || {};
+  const totalCount = vSummary.totalStores || allShops.length || 1161;
+  const ssCount = vSummary.storesWithHomepageScreenshot ?? allShops.filter((s) => Boolean(getShopScreenshotUrl(s))).length;
+  const logoCount = vSummary.storesWithLogo ?? allShops.filter((s) => Boolean(getShopLogoUrl(s))).length;
+  const prodCount = vSummary.storesWithProductVisuals ?? allShops.filter((s) => getShopProducts(s).some((p) => p.primaryImg)).length;
+  const wafCount = vSummary.statusCounts?.waf_blocked_skipped ?? allShops.filter((s) => s.visualHarvestStatus === "waf_blocked_skipped").length;
+  const queuedCount = vSummary.statusCounts?.pending ?? Math.max(0, totalCount - ssCount - wafCount);
+  const harvestPct = Math.min(100, Math.round((ssCount / Math.max(1, totalCount)) * 100));
+  const visibleShops = shops.slice(0, state.shopsLimit || 60);
 
   return `
     ${renderTrendTrackTopHeader()}
-    ${renderCenteredSearchRow("Search shops...")}
+    ${renderCenteredSearchRow(`Search ${fmtInt(totalCount)} stores by brand, domain, or niche...`)}
+
+    <!-- Live TrendTrack Visual Harvester Coverage Bar -->
+    <section class="ttx-harvest-bar" aria-label="Visual Harvester Coverage">
+      <div class="ttx-harvest-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:13px;color:var(--ink);">Store Visual Coverage (${fmtInt(totalCount)} Stores)</strong>
+          <span class="badge badge-green">${fmtInt(ssCount)} Homepage Shots</span>
+          <span class="badge badge-accent">${fmtInt(logoCount)} Brand Logos</span>
+          <span class="badge">${fmtInt(prodCount)} Product Thumbs</span>
+          <span class="badge">${fmtInt(queuedCount)} Queued</span>
+          ${wafCount > 0 ? `<span class="badge badge-amber">${fmtInt(wafCount)} WAF Skipped</span>` : ""}
+        </div>
+        <div class="ttx-harvest-stats">
+          ${[
+            ["all", "All"],
+            ["has_screenshot", `Screenshots (${ssCount})`],
+            ["complete", "Complete"],
+            ["queued", "Queued"],
+            ["waf", "WAF"]
+          ].map(([k, lbl]) => `
+            <button type="button" class="ttx-fpill ${f.visualStatus === k ? "blue-eu" : ""}" data-visual-filter="${k}">${lbl}</button>
+          `).join("")}
+          <button type="button" class="btn" id="btnRefreshVisuals" style="min-height:32px;padding:4px 10px;">↻ Refresh Visuals</button>
+        </div>
+      </div>
+      <div class="ttx-progress-track" title="${harvestPct}% homepage screenshots captured">
+        <div class="ttx-progress-fill" style="width:${Math.max(harvestPct, ssCount > 0 ? 3 : 0)}%;"></div>
+      </div>
+    </section>
 
     <!-- Exact 1:1 TrendTrack Centered Smart Preset Strip -->
     <div class="ttx-presets-row">
       ${[
-        ["all", "🛍 All Shops •••"],
+        ["all", "🛍 All Shops"],
         ["gems", "💎 Weekly Gems"],
         ["scaling", "📈 Top Scaling"],
-        ["leaders", "🛡 Market Leader and DTC"],
-        ["ad_peak", "🔥 Shops' Ad Peak"],
-        ["traffic_peak", "🚀 Shops' Traffic Peak"]
+        ["leaders", "🛡 Market Leaders"],
+        ["ad_peak", "🔥 Ad Peak"],
+        ["traffic_peak", "🚀 Traffic Peak"]
       ].map(([k, lbl]) => `<button type="button" class="ttx-preset-btn ${state.expPreset === k ? "active" : ""}" data-exp-preset="${k}">${lbl}</button>`).join("")}
-      <button type="button" class="ttx-fpill" id="btnClearExpFilters" title="Reset Filters">↺</button>
+      <button type="button" class="ttx-fpill" id="btnClearExpFilters" title="Reset Filters">↺ Reset</button>
     </div>
 
-    <!-- Exact 1:1 TrendTrack 2-Box Split Shops Filter Container -->
+    <!-- Clean 2-Box Stripe Filter Container -->
     <div class="ttx-filter-card two-col">
       <div class="ttx-filter-col">
-        <div class="ttx-filter-col-head"><span>🛍 Shops</span></div>
+        <div class="ttx-filter-col-head"><span>🛍 Store Filters</span></div>
         <div class="ttx-pill-wrap">
           <select class="ttx-fpill-sel" data-filter-key="visitsMin">
-            <option value="0">✨ Visits/mo ▾</option>
+            <option value="0">Visits/mo ▾</option>
             <option value="100000" ${f.visitsMin === 100000 ? "selected" : ""}>100K+/mo</option>
             <option value="500000" ${f.visitsMin === 500000 ? "selected" : ""}>500K+/mo</option>
             <option value="1000000" ${f.visitsMin === 1000000 ? "selected" : ""}>1M+/mo</option>
           </select>
           <select class="ttx-fpill-sel" data-filter-key="growthMin">
-            <option value="0">📈 Growth (Traffic) ▾</option>
+            <option value="0">Growth (30d) ▾</option>
             <option value="20" ${f.growthMin === 20 ? "selected" : ""}>+20% (30d)</option>
             <option value="50" ${f.growthMin === 50 ? "selected" : ""}>+50% (30d)</option>
           </select>
-          <button type="button" class="ttx-fpill">📈 Growth (Ads) ▾</button>
           <select class="ttx-fpill-sel" data-filter-key="revenueMin">
-            <option value="0">💰 Est. Revenue ▾</option>
+            <option value="0">Est. Revenue ▾</option>
             <option value="100000" ${f.revenueMin === 100000 ? "selected" : ""}>$100K+/mo</option>
             <option value="500000" ${f.revenueMin === 500000 ? "selected" : ""}>$500K+/mo</option>
             <option value="1000000" ${f.revenueMin === 1000000 ? "selected" : ""}>$1M+/mo</option>
           </select>
-          <button type="button" class="ttx-fpill">🏷 Products Count ▾</button>
-          <button type="button" class="ttx-fpill">↻ Subscription ▾</button>
           <select class="ttx-fpill-sel" data-filter-key="origin">
-            <option value="">🌐 Origin ▾</option>
+            <option value="">Origin ▾</option>
             <option value="Big 4" ${f.origin === "Big 4" ? "selected" : ""}>Big 4 (US/UK/CA/AU)</option>
             <option value="Europe" ${f.origin === "Europe" ? "selected" : ""}>Europe</option>
           </select>
           <select class="ttx-fpill-sel" data-filter-key="niche">
-            <option value="">🧩 Niche ▾</option>
-            ${["Beauty", "Health", "Home", "Fashion", "Tech", "Accessories", "Gifts", "Sports", "Food"].map((n) => `<option value="${n}" ${f.niche === n ? "selected" : ""}>${n}</option>`).join("")}
+            <option value="">Niche ▾</option>
+            ${["Beauty", "Health", "Home", "Fashion", "Tech", "Fitness", "Accessories", "Gifts", "Sports", "Food"].map((n) => `<option value="${n}" ${f.niche === n ? "selected" : ""}>${n}</option>`).join("")}
           </select>
-          <button type="button" class="ttx-fpill">📅 Creation Date ▾</button>
-          <button type="button" class="ttx-fpill">文A Language ▾</button>
           <select class="ttx-fpill-sel" data-filter-key="appInclude">
-            <option value="">⬡ Shopify App ▾</option>
+            <option value="">Shopify App ▾</option>
             ${["Klaviyo", "Judge.me", "Rebuy", "Recharge", "Triple Whale", "Gorgias", "AfterSell"].map((a) => `<option value="${a}" ${f.appInclude === a ? "selected" : ""}>${a}</option>`).join("")}
           </select>
           <select class="ttx-fpill-sel" data-filter-key="pixelInclude">
-            <option value="">&lt;&gt; Pixels ▾</option>
+            <option value="">Pixels ▾</option>
             ${["Meta", "TikTok", "Google", "Pinterest", "Snapchat"].map((p) => `<option value="${p}" ${f.pixelInclude === p ? "selected" : ""}>${p}</option>`).join("")}
           </select>
-          <span style="font-size:11px;color:var(--muted);">8 more</span>
         </div>
       </div>
 
       <div class="ttx-filter-col">
-        <div class="ttx-filter-col-head"><span>∞ Pages / Advertisers</span></div>
+        <div class="ttx-filter-col-head"><span>Ads &amp; Visual Readiness</span></div>
         <div class="ttx-pill-wrap">
-          <button type="button" class="ttx-fpill blue-eu">$ Spend ▾</button>
-          <button type="button" class="ttx-fpill blue-eu">📈 Growth (Spend) ▾</button>
           <select class="ttx-fpill-sel" data-filter-key="activeAdsMin">
-            <option value="0">📢 Active ads ▾</option>
-            <option value="25" ${f.activeAdsMin === 25 ? "selected" : ""}>25+</option>
-            <option value="100" ${f.activeAdsMin === 100 ? "selected" : ""}>100+</option>
-            <option value="500" ${f.activeAdsMin === 500 ? "selected" : ""}>500+</option>
+            <option value="0">Active ads ▾</option>
+            <option value="25" ${f.activeAdsMin === 25 ? "selected" : ""}>25+ active</option>
+            <option value="100" ${f.activeAdsMin === 100 ? "selected" : ""}>100+ active</option>
+            <option value="500" ${f.activeAdsMin === 500 ? "selected" : ""}>500+ active</option>
           </select>
-          <button type="button" class="ttx-fpill">📣 Advertisers ▾</button>
+          <select class="ttx-fpill-sel" data-filter-key="visualStatus">
+            <option value="all" ${f.visualStatus === "all" ? "selected" : ""}>Visuals: All</option>
+            <option value="complete" ${f.visualStatus === "complete" ? "selected" : ""}>Complete (Shot + Logo + SKU)</option>
+            <option value="has_screenshot" ${f.visualStatus === "has_screenshot" ? "selected" : ""}>Has Homepage Screenshot</option>
+            <option value="has_products" ${f.visualStatus === "has_products" ? "selected" : ""}>Has Product Thumbnails</option>
+            <option value="queued" ${f.visualStatus === "queued" ? "selected" : ""}>Queued / Pending</option>
+            <option value="waf" ${f.visualStatus === "waf" ? "selected" : ""}>WAF Protected</option>
+          </select>
+          <button type="button" class="ttx-fpill ${f.shopifyPlusOnly ? "blue-eu" : ""}" id="btnTogglePlusOnly">Shopify Plus</button>
         </div>
       </div>
     </div>
 
     <div class="ttx-sort-bar">
-      <div>
-        Sort by:
-        <select class="ttx-fpill-sel" style="border:none;font-weight:700;background:transparent;box-shadow:none;" data-filter-key="sortBy">
-          <option value="estMonthlySales" ${f.sortBy === "estMonthlySales" ? "selected" : ""}>Relevance ↓</option>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span>Sort by:</span>
+        <select class="ttx-fpill-sel" style="font-weight:600;" data-filter-key="sortBy">
+          <option value="visualsFirst" ${f.sortBy === "visualsFirst" ? "selected" : ""}>Harvested Visuals First ↓</option>
+          <option value="estMonthlySales" ${f.sortBy === "estMonthlySales" ? "selected" : ""}>Est. Revenue/mo ↓</option>
           <option value="monthlyVisits" ${f.sortBy === "monthlyVisits" ? "selected" : ""}>Visits/mo ↓</option>
           <option value="activeAds" ${f.sortBy === "activeAds" ? "selected" : ""}>Active Ads ↓</option>
           <option value="growth30d" ${f.sortBy === "growth30d" ? "selected" : ""}>Growth % ↓</option>
         </select>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span>Showing <strong style="color:var(--ink);">${fmtNum(shops.length)}</strong> shops</span>
-        <span style="width:24px;height:24px;border-radius:999px;background:#0F62FE;color:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">🇪🇺</span>
-        <button type="button" class="ttx-fpill ${state.expViewMode === "list" ? "blue-eu" : ""}" data-exp-view="list">▦</button>
-        <button type="button" class="ttx-fpill ${state.expViewMode === "cards" ? "blue-eu" : ""}" data-exp-view="cards">⊞</button>
+        <span>Showing <strong style="color:var(--ink);">${fmtInt(visibleShops.length)}</strong> of <strong style="color:var(--ink);">${fmtInt(shops.length)}</strong> stores</span>
+        <button type="button" class="ttx-fpill ${state.expViewMode === "cards" ? "blue-eu" : ""}" data-exp-view="cards" title="Visual Store Grid">⊞ Grid</button>
+        <button type="button" class="ttx-fpill ${state.expViewMode === "list" ? "blue-eu" : ""}" data-exp-view="list" title="Compact Table">▦ Table</button>
       </div>
     </div>
 
-    <!-- Exact 8-Column Live TrendTrack Shops Table (Matching app.trendtrack.io 1:1) -->
-    <div class="table-wrap">
-      <table class="tt-table">
-        <thead>
-          <tr>
-            <th>🛍 Shop</th>
-            <th>🧩 Niche</th>
-            <th>🏷 Best sellers</th>
-            <th>💰 Revenue/mo ⇅</th>
-            <th>✨ Visits/mo ⇅</th>
-            <th>∞ Meta</th>
-            <th>🇪🇺 Spend ⇅</th>
-            <th>▶ Top Ranked Ads</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${shops.slice(0, 80).map((s, idx) => {
-            const rev = Number(s.estMonthlySales || Math.round((s.monthlyVisits || 35000) * 1.45));
-            const dailyRev = Math.round(rev / 30);
-            const units = Math.max(120, Math.round(rev / Math.max(28, Number(s.medianPriceAov || 58))));
-            const activeAds = Number(s.activeAds || 24);
-            const totalHistAds = Math.round(activeAds * 8.4);
-            const spend = Math.round(((s.monthlyVisits || 40000) * 0.28 / 1000) * 9 * 2.1);
-            const best = (s.bestSellers || []).slice(0, 3);
-            const sampleAds = formats.slice((idx * 2) % Math.max(1, formats.length - 3), ((idx * 2) % Math.max(1, formats.length - 3)) + 3);
-            return `
-              <tr>
-                <td>
-                  <div class="ttx-shop-cell">
-                    <div class="ttx-shop-preview" onclick="document.querySelector('[data-open-shop=&quot;${esc(s.domain)}&quot;]')?.click()" style="cursor:pointer;">
-                      ${best[0]?.imageUrl ? `<img src="${esc(best[0].imageUrl)}" alt="" loading="lazy">` : `<span style="font-weight:800;font-size:13px;color:#334155;">${esc((s.brandName || "S").slice(0, 2).toUpperCase())}</span>`}
-                      <span style="position:absolute;bottom:3px;right:3px;font-size:11px;">🇺🇸</span>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:2px;">
-                      <button type="button" style="background:none;border:none;padding:0;color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;text-align:left;" data-open-shop="${esc(s.domain)}">${esc(s.brandName)}</button>
-                      <span style="font-size:11.5px;color:var(--muted);">${esc(s.domain)} 🛍</span>
-                      <span style="font-size:10.5px;color:#9CA3AF;">1yr ${(idx % 11) + 1}mo · Shopify${s.isShopifyPlus ? " Plus" : ""}</span>
-                      <div style="display:flex;gap:6px;margin-top:2px;">
-                        <button type="button" style="border:none;background:none;padding:0;cursor:pointer;color:#9CA3AF;font-size:12px;" data-open-shop="${esc(s.domain)}" title="Brandback Deep-Dive">👁</button>
-                        <button type="button" style="border:none;background:none;padding:0;cursor:pointer;color:#9CA3AF;font-size:12px;" data-track-shop="${esc(s.domain)}" data-track-name="${esc(s.brandName)}" title="Follow in Brandtracker">🔖</button>
+    ${state.expViewMode === "cards" ? `
+      <!-- Clean Stripe Visual Store Grid (Homepage Screenshots + Logos + 3 Product Thumbs) -->
+      <div class="ttx-store-grid">
+        ${visibleShops.map((s) => {
+          const rev = Number(s.estMonthlySales || Math.round((s.monthlyVisits || 35000) * 1.45));
+          const activeAds = Number(s.activeAds || 0);
+          const ssUrl = getShopScreenshotUrl(s);
+          const vm = getShopVisualMeta(s);
+          const prods = getShopProducts(s).slice(0, 3);
+          return `
+            <article class="ttx-store-card">
+              <div class="ttx-store-shot" data-open-shop="${esc(s.domain)}">
+                ${ssUrl ? `
+                  <img src="${esc(ssUrl)}" alt="${esc(s.brandName)} homepage screenshot" loading="lazy" data-fallback-type="shot" data-brand="${esc(s.brandName)}" data-domain="${esc(s.domain)}">
+                ` : renderScreenshotPlaceholder(s, vm, false)}
+                <span class="ttx-shot-status-pill ${vm.pillClass}">${esc(vm.label)}</span>
+              </div>
+
+              <div class="ttx-store-body">
+                <div class="ttx-store-head">
+                  ${renderBrandLogoBadge(s, "card")}
+                  <div style="min-width:0;flex:1;">
+                    <button type="button" style="background:none;border:none;padding:0;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;text-align:left;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;" data-open-shop="${esc(s.domain)}">${esc(s.brandName)}</button>
+                    <div style="font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.domain)}</div>
+                  </div>
+                  <span class="badge" style="flex-shrink:0;">${esc(s.category || "DTC")}</span>
+                </div>
+
+                <div class="ttx-store-prods" aria-label="Product Thumbnails">
+                  ${[0, 1, 2].map((k) => {
+                    const p = prods[k];
+                    if (p && p.primaryImg) {
+                      return `
+                        <div class="ttx-sku-slot" title="${esc(p.title)}">
+                          <img src="${esc(p.primaryImg)}" ${p.fallbackImg ? `data-fallback-src="${esc(p.fallbackImg)}"` : ""} data-fallback-type="sku" alt="${esc(p.title)}" loading="lazy">
+                        </div>
+                      `;
+                    }
+                    return `
+                      <div class="ttx-sku-placeholder" title="${k === 0 && prods.length === 0 ? "Product visuals queued for harvest" : "No additional SKU preview"}">
+                        <span>${k === 0 && prods.length === 0 ? (vm.status === "waf_blocked_skipped" ? "WAF" : "Queued") : "—"}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+
+                <div class="ttx-store-kpis">
+                  <div class="ttx-kpi-cell">
+                    <span>Revenue/mo</span>
+                    <strong>${fmtUsd(rev)}</strong>
+                  </div>
+                  <div class="ttx-kpi-cell">
+                    <span>Visits/mo</span>
+                    <strong>${fmtNum(s.monthlyVisits || 0)}</strong>
+                  </div>
+                  <div class="ttx-kpi-cell">
+                    <span>Active Ads</span>
+                    <strong style="color:#0E9F6E;">${fmtNum(activeAds)}</strong>
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:auto;">
+                  <button type="button" class="btn btn-primary" style="flex:1;" data-open-shop="${esc(s.domain)}">Inspect Store</button>
+                  <button type="button" class="btn" data-track-shop="${esc(s.domain)}" data-track-name="${esc(s.brandName)}" title="Follow in Brandtracker">Track</button>
+                  <a class="btn" href="https://${esc(s.domain)}" target="_blank" rel="noopener" title="Open storefront">↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    ` : `
+      <!-- Upgraded 8-Column TrendTrack Shops Table (Real Screenshots + Brand Logos + Graceful Fallbacks) -->
+      <div class="table-wrap">
+        <table class="tt-table">
+          <thead>
+            <tr>
+              <th>🛍 Shop</th>
+              <th>🧩 Niche</th>
+              <th>🏷 Best sellers</th>
+              <th>💰 Revenue/mo ⇅</th>
+              <th>✨ Visits/mo ⇅</th>
+              <th>∞ Meta</th>
+              <th>🇪🇺 Spend ⇅</th>
+              <th>▶ Top Ranked Ads</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${visibleShops.map((s, idx) => {
+              const rev = Number(s.estMonthlySales || Math.round((s.monthlyVisits || 35000) * 1.45));
+              const dailyRev = Math.round(rev / 30);
+              const units = Math.max(120, Math.round(rev / Math.max(28, Number(s.medianPriceAov || 58))));
+              const activeAds = Number(s.activeAds || 24);
+              const totalHistAds = Math.round(activeAds * 8.4);
+              const spend = Math.round(((s.monthlyVisits || 40000) * 0.28 / 1000) * 9 * 2.1);
+              const ssUrl = getShopScreenshotUrl(s);
+              const vm = getShopVisualMeta(s);
+              const prods = getShopProducts(s).slice(0, 3);
+              const realAds = getShopTopAds(s);
+              const metaLibUrl = `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=${encodeURIComponent(s.domain || s.brandName || "")}`;
+              return `
+                <tr>
+                  <td>
+                    <div class="ttx-shop-cell">
+                      <div class="ttx-shop-preview" data-open-shop="${esc(s.domain)}" style="cursor:pointer;" title="Inspect ${esc(s.brandName)}">
+                        ${ssUrl ? `<img src="${esc(ssUrl)}" alt="${esc(s.brandName)} homepage" loading="lazy" data-fallback-type="shot-compact" data-initials="${esc(getBrandInitials(s.brandName, s.domain))}">` : renderScreenshotPlaceholder(s, vm, true)}
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                        <div style="display:flex;align-items:center;gap:6px;">
+                          ${renderBrandLogoBadge(s, "mini")}
+                          <button type="button" style="background:none;border:none;padding:0;color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;text-align:left;" data-open-shop="${esc(s.domain)}">${esc(s.brandName)}</button>
+                        </div>
+                        <span style="font-size:11.5px;color:var(--muted);">${esc(s.domain)}</span>
+                        <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+                          <span class="badge ${vm.status === "done" ? "badge-green" : vm.status === "waf_blocked_skipped" ? "badge-amber" : ""}" style="font-size:10px;padding:1px 6px;">${esc(vm.label)}</span>
+                          <button type="button" style="border:none;background:none;padding:0;cursor:pointer;color:var(--muted);font-size:12px;" data-track-shop="${esc(s.domain)}" data-track-name="${esc(s.brandName)}" title="Follow in Brandtracker">🔖</button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </td>
-                <td>
-                  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
-                    <span class="badge" style="background:#F3F4F6;border-color:transparent;">${esc(s.category || "DTC Brand")}</span>
-                    <span class="badge" style="background:#F3F4F6;border-color:transparent;font-weight:500;color:#6B7280;">Direct Response</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="ttx-bestseller-strip">
-                    ${[0, 1, 2].map((k) => {
-                      const img = best[k]?.imageUrl || fallbackImgs[k];
-                      const ttl = best[k]?.title || s.brandName;
-                      return `<img class="ttx-sku-thumb" src="${esc(img)}" alt="${esc(ttl)}" title="${esc(ttl)}" loading="lazy">`;
-                    }).join("")}
-                  </div>
-                  <div style="font-size:11px;color:var(--muted);margin-top:4px;"><strong style="color:var(--ink);">${fmtNum(s.productsCount || best.length || 18)}</strong> Products</div>
-                </td>
-                <td>
-                  <strong style="font-size:13.5px;">${fmtUsd(rev)}</strong>
-                  <div style="font-size:11px;color:var(--muted);">${fmtUsd(dailyRev)}/d</div>
-                  <div style="font-size:10.5px;color:#6B7280;margin-top:10px;"><strong style="color:var(--ink);">${fmtNum(units)}+</strong> Units/mo</div>
-                </td>
-                <td>
-                  <div style="display:flex;justify-content:space-between;align-items:center;max-width:110px;">
-                    <strong style="font-size:13.5px;">${fmtNum(s.monthlyVisits || 42000)}</strong>
-                    <span style="font-size:10px;">🇺🇸🇨🇦</span>
-                  </div>
-                  ${renderAreaSparkline((idx + 3) * 7, "#16A34A")}
-                </td>
-                <td>
-                  <div style="display:flex;justify-content:space-between;align-items:center;max-width:120px;">
-                    <span><strong style="color:#16A34A;">• ${fmtNum(activeAds)}</strong> <span style="color:#9CA3AF;">/ ${fmtNum(totalHistAds)}</span></span>
-                  </div>
-                  <div style="font-size:10.5px;color:#6B7280;">📢 ${Math.max(1, Math.round(activeAds / 18))}</div>
-                  ${renderAreaSparkline((idx + 5) * 11, "#8B5CF6")}
-                </td>
-                <td>
-                  <div style="display:flex;justify-content:space-between;align-items:center;max-width:115px;">
-                    <strong style="font-size:13.5px;">${fmtUsd(spend)}</strong>
-                    <span style="font-size:10px;">🇬🇧🇩🇪</span>
-                  </div>
-                  <div style="font-size:10.5px;color:#6B7280;">${fmtUsd(Math.round(spend / 30))}/d (14d)</div>
-                  ${renderAreaSparkline((idx + 2) * 13, "#2563EB")}
-                </td>
-                <td>
-                  <div class="ttx-topads-strip">
-                    ${sampleAds.map((ad) => `
-                      <div class="ttx-mini-ad" onclick="document.querySelector('[data-route=&quot;tv&quot;]')?.click()" style="cursor:pointer;" title="${esc(ad.title || ad.sourceBrand)}">
-                        ${ad.previewVideoUrl ? `<video src="${esc(ad.previewVideoUrl)}" muted preload="metadata" playsinline></video>` : ""}
-                        <span style="position:absolute;bottom:3px;right:3px;width:14px;height:14px;border-radius:999px;background:rgba(0,0,0,0.7);color:#FFF;font-size:8px;display:inline-flex;align-items:center;justify-content:center;">▶</span>
-                      </div>
-                    `).join("")}
-                  </div>
-                  <div style="font-size:11px;color:var(--muted);margin-top:4px;"><strong style="color:var(--ink);">${fmtNum(Math.round(activeAds * 2.3))}</strong> Meta ads launched (30d)</div>
-                </td>
-              </tr>
-            `;
-          }).join("")}
-        </tbody>
-      </table>
-    </div>
+                  </td>
+                  <td>
+                    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+                      <span class="badge">${esc(s.category || "DTC Brand")}</span>
+                      <span style="font-size:11px;color:var(--muted);">${s.isShopifyPlus ? "Shopify Plus" : s.isShopify ? "Shopify" : "DTC Storefront"}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="ttx-bestseller-strip">
+                      ${[0, 1, 2].map((k) => {
+                        const p = prods[k];
+                        if (p && p.primaryImg) {
+                          return `<img class="ttx-sku-thumb" src="${esc(p.primaryImg)}" ${p.fallbackImg ? `data-fallback-src="${esc(p.fallbackImg)}"` : ""} data-fallback-type="sku" alt="${esc(p.title)}" title="${esc(p.title)}" loading="lazy">`;
+                        }
+                        return `<span class="ttx-sku-thumb-empty">${k === 0 && prods.length === 0 ? (vm.status === "waf_blocked_skipped" ? "WAF" : "Queued") : "—"}</span>`;
+                      }).join("")}
+                    </div>
+                    <div style="font-size:11px;color:var(--muted);margin-top:4px;"><strong style="color:var(--ink);">${fmtNum(s.productsCount || prods.length)}</strong> Products</div>
+                  </td>
+                  <td>
+                    <strong style="font-size:13.5px;">${fmtUsd(rev)}</strong>
+                    <div style="font-size:11px;color:var(--muted);">${fmtUsd(dailyRev)}/d</div>
+                    <div style="font-size:10.5px;color:var(--muted);margin-top:6px;"><strong style="color:var(--ink);">${fmtNum(units)}+</strong> Units/mo</div>
+                  </td>
+                  <td>
+                    <div style="display:flex;justify-content:space-between;align-items:center;max-width:110px;">
+                      <strong style="font-size:13.5px;">${fmtNum(s.monthlyVisits || 42000)}</strong>
+                    </div>
+                    ${renderAreaSparkline((idx + 3) * 7, "#0E9F6E")}
+                  </td>
+                  <td>
+                    <div style="display:flex;justify-content:space-between;align-items:center;max-width:120px;">
+                      <span><strong style="color:#0E9F6E;">• ${fmtNum(activeAds)}</strong> <span style="color:var(--muted);">/ ${fmtNum(totalHistAds)}</span></span>
+                    </div>
+                    ${renderAreaSparkline((idx + 5) * 11, "#635BFF")}
+                  </td>
+                  <td>
+                    <div style="display:flex;justify-content:space-between;align-items:center;max-width:115px;">
+                      <strong style="font-size:13.5px;">${fmtUsd(spend)}</strong>
+                    </div>
+                    <div style="font-size:10.5px;color:var(--muted);">${fmtUsd(Math.round(spend / 30))}/d (14d)</div>
+                    ${renderAreaSparkline((idx + 2) * 13, "#635BFF")}
+                  </td>
+                  <td>
+                    <div class="ttx-topads-strip">
+                      ${realAds.length > 0 ? realAds.map((ad) => `
+                        <a class="ttx-mini-ad" href="${esc(ad.externalUrl)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;background:#F6F9FC;" title="${esc(ad.hookHeadline || (s.brandName + ' Meta Ad'))}${ad.daysRunning ? ` · ${ad.daysRunning}d active` : ""}">
+                          ${ad.thumbUrl ? `
+                            <img src="${esc(ad.thumbUrl)}" alt="${esc(s.brandName)} ad" loading="lazy" data-fallback-type="sku">
+                          ` : `
+                            <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;color:#0A2540;font-size:9px;font-weight:700;gap:2px;">
+                              <span style="color:#635BFF;">${esc(ad.platform || "Meta")}</span>
+                              <span>${ad.daysRunning ? `${ad.daysRunning}d` : "Live"}</span>
+                            </div>
+                          `}
+                          <span style="position:absolute;bottom:3px;right:3px;padding:1px 4px;border-radius:4px;background:rgba(10,37,64,0.78);color:#FFF;font-size:8px;font-weight:700;">↗</span>
+                        </a>
+                      `).join("") : `
+                        <a class="btn" href="${esc(metaLibUrl)}" target="_blank" rel="noopener" style="min-height:32px;padding:4px 10px;font-size:11px;white-space:nowrap;">Meta Ad Library ↗</a>
+                      `}
+                    </div>
+                    <div style="font-size:11px;color:var(--muted);margin-top:4px;">
+                      ${s.indexedAdsCount ? `<strong style="color:var(--ink);">${fmtInt(s.indexedAdsCount)}</strong> indexed · ` : ""}
+                      <strong style="color:var(--ink);">${fmtNum(activeAds)}</strong> est. active
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `}
+
+    ${shops.length > visibleShops.length ? `
+      <div style="display:flex;justify-content:center;margin-top:16px;">
+        <button type="button" class="btn btn-primary" id="btnLoadMoreShops">Load 60 More Stores (${fmtInt(shops.length - visibleShops.length)} remaining)</button>
+      </div>
+    ` : ""}
   `;
 }
 
-function renderExplorerSecondaryEntity() {
-  const items = state.expServerItems || [];
-  if (!state.expServerItems) {
-    tryFetchJson([
-      state.apiBase ? `${state.apiBase}/api/v1/intel/explorer?entity=${state.expEntity}&q=${encodeURIComponent(state.searchQuery)}&limit=60` : "",
-      `/api/v1/intel/explorer?entity=${state.expEntity}&q=${encodeURIComponent(state.searchQuery)}&limit=60`
-    ]).then((res) => {
-      state.expServerItems = res?.items || [];
-      renderRoute();
-    });
-    return `<div class="card">Querying live SQLite index for <strong>${esc(state.expEntity)}</strong>…</div>`;
+function getFallbackProductsFromShops() {
+  const out = [];
+  for (const s of (state.intel.shops || [])) {
+    const prods = getShopProducts(s);
+    for (const p of prods.slice(0, 4)) {
+      out.push({
+        id: `${s.domain}::${p.rank}`,
+        domain: s.domain,
+        brandName: s.brandName || s.domain,
+        category: s.category || "DTC Brand",
+        title: p.title,
+        price: p.price || 0,
+        compareAtPrice: null,
+        bestsellerRank: p.rank || 1,
+        imageUrl: p.primaryImg,
+        productUrl: p.productUrl,
+        estUnitsMonthly: Math.max(15, Math.round((s.monthlyVisits || 25000) * 0.005)),
+        estRevenueMonthlyUsd: Math.round(Math.max(15, Math.round((s.monthlyVisits || 25000) * 0.005)) * (p.price || s.medianPriceAov || 48)),
+        activeAdsEst: Math.max(1, Math.round((s.activeAds || 10) * 0.25)),
+        winningScore: Number(s.winningScore || 0)
+      });
+    }
   }
+  return out;
+}
+
+function renderExplorerSecondaryEntity() {
+  const q = state.searchQuery.trim().toLowerCase();
 
   if (state.expEntity === "products") {
+    const catObj = state.productsCatalog;
+    const baseProducts = (catObj && Array.isArray(catObj.products) && catObj.products.length)
+      ? catObj.products
+      : ((state.intel?.v3?.productsSample && state.intel.v3.productsSample.length)
+        ? state.intel.v3.productsSample
+        : getFallbackProductsFromShops());
+
+    const pf = state.productsFilters || { category: "", priceRange: "", domain: "", sortBy: "score" };
+    const categories = (catObj?.categories && catObj.categories.length)
+      ? catObj.categories
+      : Array.from(new Set(baseProducts.map((p) => p.category).filter(Boolean))).sort();
+
+    let filtered = baseProducts.filter((p) => {
+      if (isPheeloaFallbackForOtherShop(p.imageUrl, p.domain)) return false;
+      if (q && !`${p.title || ""} ${p.brandName || ""} ${p.domain || ""} ${p.category || ""}`.toLowerCase().includes(q)) return false;
+      if (pf.category && String(p.category || "").toLowerCase() !== pf.category.toLowerCase()) return false;
+      if (pf.domain && String(p.domain || "").toLowerCase() !== pf.domain.toLowerCase()) return false;
+      const pr = Number(p.price || 0);
+      if (pf.priceRange === "0-30" && !(pr > 0 && pr <= 30)) return false;
+      if (pf.priceRange === "30-100" && !(pr > 30 && pr <= 100)) return false;
+      if (pf.priceRange === "100-200" && !(pr > 100 && pr <= 200)) return false;
+      if (pf.priceRange === "200+" && !(pr > 200)) return false;
+      return true;
+    });
+
+    if (pf.sortBy === "revenue") filtered = filtered.slice().sort((a, b) => Number(b.estRevenueMonthlyUsd || 0) - Number(a.estRevenueMonthlyUsd || 0));
+    else if (pf.sortBy === "price_asc") filtered = filtered.slice().sort((a, b) => (Number(a.price || 999999) || 999999) - (Number(b.price || 999999) || 999999));
+    else if (pf.sortBy === "price_desc") filtered = filtered.slice().sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+    else if (pf.sortBy === "rank") filtered = filtered.slice().sort((a, b) => Number(a.bestsellerRank || 999) - Number(b.bestsellerRank || 999) || Number(b.estRevenueMonthlyUsd || 0) - Number(a.estRevenueMonthlyUsd || 0));
+
+    const totalIndexed = catObj?.totalIndexedProducts || state.intel?.summary?.totalProductsIndexed || baseProducts.length;
+    const storesWithProds = catObj?.storesWithProducts || state.intel?.summary?.storesWithProducts || new Set(baseProducts.map((p) => p.domain)).size;
+    const visible = filtered.slice(0, state.productsLimit || 48);
+
     return `
-      <div class="grid-4">
-        ${items.slice(0, 40).map((p) => `
-          <article class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="badge badge-accent">Rank #${esc(p.bestsellerRank || 1)}</span>
-              <strong>$${Number(p.price || 49).toFixed(2)}</strong>
-            </div>
-            ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid var(--line);" loading="lazy">` : ""}
-            <strong style="font-size:13px;">${esc(p.title)}</strong>
-            <div style="font-size:11.5px;color:var(--muted);">${esc(p.brandName)} (${esc(p.domain)}) · Est. ${fmtUsd(p.estRevenueMonthlyUsd)}/mo</div>
-            <a class="btn" href="${esc(p.productUrl || "https://" + p.domain)}" target="_blank" rel="noopener">Open SKU ↗</a>
-          </article>
-        `).join("")}
-      </div>
+      <section class="ttx-harvest-bar" aria-label="Products Explorer Filters">
+        <div class="ttx-harvest-top">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14px;color:var(--ink);">Products Explorer</strong>
+            <span class="badge badge-accent">${fmtInt(totalIndexed)} Indexed Products</span>
+            <span class="badge badge-green">${fmtInt(storesWithProds)} Stores with Live Catalogs</span>
+            <span class="badge">${fmtInt(filtered.length)} Matching in Catalog</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select class="ttx-fpill-sel" data-prod-filter="category">
+              <option value="">All Categories (${categories.length})</option>
+              ${categories.map((c) => `<option value="${esc(c)}" ${pf.category === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+            </select>
+            <select class="ttx-fpill-sel" data-prod-filter="sortBy">
+              <option value="score" ${pf.sortBy === "score" ? "selected" : ""}>Sort: Store Score &amp; Rank ↓</option>
+              <option value="revenue" ${pf.sortBy === "revenue" ? "selected" : ""}>Sort: Est. Monthly Rev ↓</option>
+              <option value="rank" ${pf.sortBy === "rank" ? "selected" : ""}>Sort: Best Seller Rank #1</option>
+              <option value="price_asc" ${pf.sortBy === "price_asc" ? "selected" : ""}>Sort: Price Low → High</option>
+              <option value="price_desc" ${pf.sortBy === "price_desc" ? "selected" : ""}>Sort: Price High → Low</option>
+            </select>
+            <button type="button" class="ttx-fpill" id="btnResetProdFilters">↺ Reset</button>
+          </div>
+        </div>
+        <div class="ttx-pill-wrap" style="padding-top:6px;border-top:1px solid var(--line);">
+          ${[
+            ["", "All Prices"],
+            ["0-30", "$0 – $30"],
+            ["30-100", "$30 – $100"],
+            ["100-200", "$100 – $200"],
+            ["200+", "$200+"]
+          ].map(([k, lbl]) => `
+            <button type="button" class="ttx-fpill ${pf.priceRange === k ? "blue-eu" : ""}" data-prod-price="${k}">${lbl}</button>
+          `).join("")}
+          ${pf.domain ? `<button type="button" class="ttx-fpill blue-eu" data-prod-clear-domain="1">Store: ${esc(pf.domain)} ✕</button>` : ""}
+        </div>
+      </section>
+
+      ${visible.length === 0 ? `
+        <div class="card" style="text-align:center;padding:32px;color:var(--muted);">No products match the current search or price filter. Click <strong>Reset</strong> to browse all ${fmtInt(baseProducts.length)} cataloged SKUs.</div>
+      ` : `
+        <div class="grid-4">
+          ${visible.map((p) => {
+            const pr = Number(p.price || 0);
+            const cmp = Number(p.compareAtPrice || 0);
+            return `
+              <article class="card" style="display:flex;flex-direction:column;gap:8px;padding:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="badge badge-accent">Rank #${esc(p.bestsellerRank || 1)}</span>
+                  <div style="display:flex;align-items:center;gap:5px;">
+                    ${cmp > pr && pr > 0 ? `<span style="font-size:11px;color:var(--muted);text-decoration:line-through;">$${cmp.toFixed(0)}</span>` : ""}
+                    <strong style="font-size:13.5px;color:var(--ink);">${pr > 0 ? `$${pr.toFixed(2)}` : "See Store"}</strong>
+                  </div>
+                </div>
+                <div class="ttx-sku-slot" style="border-radius:9px;">
+                  ${p.imageUrl ? `<img src="${esc(resolveVisualUrl(p.imageUrl))}" alt="${esc(p.title)}" data-fallback-type="sku" loading="lazy">` : `<div class="ttx-sku-placeholder">No Image</div>`}
+                </div>
+                <strong style="font-size:13px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;">${esc(p.title)}</strong>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;">
+                  <button type="button" style="background:none;border:none;padding:0;color:#635BFF;font-weight:600;cursor:pointer;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-open-shop="${esc(p.domain)}">${esc(p.brandName || p.domain)}</button>
+                  <span class="badge" style="font-size:10px;flex-shrink:0;">${esc(p.category || "DTC")}</span>
+                </div>
+                <div style="font-size:11px;color:var(--muted);">
+                  Est. <strong style="color:var(--ink);">${fmtUsd(p.estRevenueMonthlyUsd)}</strong>/mo · ${fmtNum(p.estUnitsMonthly || 0)} units/mo
+                </div>
+                <div style="display:flex;gap:6px;margin-top:auto;padding-top:4px;">
+                  <a class="btn btn-primary" style="flex:1;min-height:34px;" href="${esc(p.productUrl || ("https://" + p.domain))}" target="_blank" rel="noopener">Open Product ↗</a>
+                  <button type="button" class="btn" style="min-height:34px;" data-open-shop="${esc(p.domain)}" title="Inspect Store">Store</button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+        ${filtered.length > visible.length ? `
+          <div style="display:flex;justify-content:center;margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="btnLoadMoreProducts">Load 48 More Products (${fmtInt(filtered.length - visible.length)} remaining)</button>
+          </div>
+        ` : ""}
+      `}
     `;
   }
 
+  // Static-first fallback for Advertisers, Landing Pages, and Emails (never empty on stinkatron.com!)
+  const ent = state.explorerEntities || {};
+  const v3 = state.intel?.v3 || {};
+
   if (state.expEntity === "lps") {
+    const rawLps = (state.expServerItems && state.expServerItems.length)
+      ? state.expServerItems
+      : ((ent.landingPages && ent.landingPages.length) ? ent.landingPages : (v3.landingPagesSample || []));
+    const items = q
+      ? rawLps.filter((lp) => `${lp.brandName || ""} ${lp.domain || ""} ${lp.funnelType || ""} ${lp.pageTitle || ""} ${lp.urlPath || ""}`.toLowerCase().includes(q))
+      : rawLps;
     return `
+      <div class="ttx-sort-bar">
+        <span>Showing <strong style="color:var(--ink);">${fmtInt(Math.min(80, items.length))}</strong> of <strong style="color:var(--ink);">${fmtInt(ent.totals?.landingPages || v3.landingPagesTotal || items.length)}</strong> indexed landing pages</span>
+      </div>
       <div class="table-wrap">
         <table class="tt-table">
           <thead><tr><th>Brand</th><th>Funnel Type</th><th>Landing Page Title &amp; Path</th><th>Action</th></tr></thead>
           <tbody>
-            ${items.slice(0, 60).map((lp) => `
+            ${items.slice(0, 80).map((lp) => `
               <tr>
-                <td><strong>${esc(lp.brandName)}</strong><div style="font-size:11px;color:var(--muted);">${esc(lp.domain)}</div></td>
+                <td><button type="button" style="background:none;border:none;padding:0;color:var(--ink);font-weight:700;cursor:pointer;" data-open-shop="${esc(lp.domain)}">${esc(lp.brandName)}</button><div style="font-size:11px;color:var(--muted);">${esc(lp.domain)}</div></td>
                 <td><span class="badge badge-accent">${esc(lp.funnelType)}</span></td>
                 <td><strong>${esc(lp.pageTitle || lp.urlPath)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(lp.urlPath)}</div></td>
                 <td><a class="btn" href="${esc(lp.url)}" target="_blank" rel="noopener">Inspect Funnel ↗</a></td>
@@ -1347,61 +2183,52 @@ function renderExplorerSecondaryEntity() {
   }
 
   if (state.expEntity === "emails") {
-    const popups = [
-      { brand: "Dote Beauty", domain: "dotebeauty.com", type: "Spin-To-Win Wheel", hook: "Black Friday · Spin To Win Up To 75% Off + Free Gift", trigger: "Exit-Intent / 6s Mobile Scroll", captureRateEst: "11.4%" },
-      { brand: "Herbies", domain: "herbies.com", type: "Scratch Card Popup", hook: "TRY YOUR LUCK — Scratch Here to Reveal Secret Mystery Code", trigger: "4s Landing Delay", captureRateEst: "9.8%" },
-      { brand: "Ridge Wallet", domain: "ridge.com", type: "2-Step SMS + Email Unlock", hook: "UNLOCK YOUR HOLIDAY MYSTERY OFFER (Step 1: Email -> Step 2: SMS)", trigger: "Immediate Welcome Modal", captureRateEst: "13.2%" },
-      { brand: "Govee Home", domain: "us.govee.com", type: "Room Setup Quiz Popup", hook: "Which RGBIC Lighting Kit Fits Your Room? (30-Sec Quiz + $15 Off)", trigger: "Collection Page 35% Scroll", captureRateEst: "14.6%" }
-    ];
+    const rawEmails = (state.expServerItems && state.expServerItems.length)
+      ? state.expServerItems
+      : ((ent.emails && ent.emails.length) ? ent.emails : (v3.emailsSample || []));
+    const items = q
+      ? rawEmails.filter((em) => `${em.brandName || ""} ${em.domain || ""} ${em.subjectLine || ""} ${em.previewText || ""} ${em.campaignType || ""}`.toLowerCase().includes(q))
+      : rawEmails;
     return `
-      <div class="ttx-presets-row">
-        <button type="button" class="ttx-preset-btn ${state.expEmailSubtab !== "popups" ? "active" : ""}" data-email-subtab="inbox">✉ Inbox (${items.length || 30})</button>
-        <button type="button" class="ttx-preset-btn ${state.expEmailSubtab === "popups" ? "active" : ""}" data-email-subtab="popups">🪟 Popups <span class="badge badge-green" style="background:#9FE800;color:#111;margin-left:4px;">NEW</span></button>
+      <div class="ttx-sort-bar">
+        <span>Showing <strong style="color:var(--ink);">${fmtInt(items.length)}</strong> indexed brand email campaigns</span>
       </div>
-      ${state.expEmailSubtab === "popups" ? `
-        <div class="grid-4">
-          ${popups.map((p) => `
-            <article class="card" style="display:flex;flex-direction:column;gap:8px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong>${esc(p.brand)}</strong>
-                <span class="badge badge-green">${esc(p.type)}</span>
-              </div>
-              <div style="padding:14px;border-radius:10px;background:#111827;color:#FFF;font-weight:700;font-size:13px;min-height:84px;display:flex;align-items:center;">
-                ${esc(p.hook)}
-              </div>
-              <div style="font-size:11.5px;color:var(--muted);">Trigger: <strong>${esc(p.trigger)}</strong> · Est. Opt-In: <strong>${esc(p.captureRateEst)}</strong></div>
-            </article>
-          `).join("")}
-        </div>
-      ` : `
-        <div class="grid-3">
-          ${items.slice(0, 36).map((em) => `
-            <article class="card" style="display:flex;flex-direction:column;gap:8px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong>${esc(em.brandName)}</strong>
-                <span class="badge badge-green">${esc(em.campaignType)}</span>
-              </div>
-              <div style="padding:10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--line);">
-                <div style="font-size:11px;color:var(--muted);">Subject Line:</div>
-                <strong>${esc(em.subjectLine)}</strong>
-                <div style="font-size:12px;color:var(--text);margin-top:4px;">${esc(em.previewText)}</div>
-              </div>
-              ${em.discountOffer ? `<span class="badge badge-accent">Offer: ${esc(em.discountOffer)}</span>` : ""}
-            </article>
-          `).join("")}
-        </div>
-      `}
+      <div class="grid-3">
+        ${items.slice(0, 48).map((em) => `
+          <article class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${esc(em.brandName)}</strong>
+              <span class="badge badge-green">${esc(em.campaignType)}</span>
+            </div>
+            <div style="padding:10px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--line);">
+              <div style="font-size:11px;color:var(--muted);">Subject Line:</div>
+              <strong>${esc(em.subjectLine)}</strong>
+              <div style="font-size:12px;color:var(--text);margin-top:4px;">${esc(em.previewText)}</div>
+            </div>
+            ${em.discountOffer ? `<span class="badge badge-accent">Offer: ${esc(em.discountOffer)}</span>` : ""}
+          </article>
+        `).join("")}
+      </div>
     `;
   }
 
+  const rawAdv = (state.expServerItems && state.expServerItems.length)
+    ? state.expServerItems
+    : ((ent.advertisers && ent.advertisers.length) ? ent.advertisers : (v3.advertisersSample || []));
+  const advItems = q
+    ? rawAdv.filter((a) => `${a.brandName || ""} ${a.domain || ""} ${a.niche || ""}`.toLowerCase().includes(q))
+    : rawAdv;
   return `
+    <div class="ttx-sort-bar">
+      <span>Showing <strong style="color:var(--ink);">${fmtInt(advItems.length)}</strong> indexed advertisers</span>
+    </div>
     <div class="table-wrap">
       <table class="tt-table">
         <thead><tr><th>Advertiser</th><th>Domain</th><th>Active Meta Ads</th><th>30d Ads Launched</th><th>Official / Partner Pages</th><th>Est. Spend/mo</th></tr></thead>
         <tbody>
-          ${items.slice(0, 50).map((adv) => `
+          ${advItems.slice(0, 80).map((adv) => `
             <tr>
-              <td><strong>${esc(adv.brandName)}</strong></td>
+              <td><button type="button" style="background:none;border:none;padding:0;color:var(--ink);font-weight:700;cursor:pointer;" data-open-shop="${esc(adv.domain)}">${esc(adv.brandName)}</button></td>
               <td>${esc(adv.domain)}</td>
               <td><strong>${fmtNum(adv.activeMetaAds)}</strong></td>
               <td>${fmtNum(adv.launchedMetaAds30d)}</td>
@@ -1416,12 +2243,22 @@ function renderExplorerSecondaryEntity() {
 }
 
 function renderShopDeepDive(d) {
+  const ssUrl = getShopScreenshotUrl(d);
+  const vm = getShopVisualMeta(d);
+  const prods = (d.products && d.products.length ? d.products : getShopProducts(d)).slice(0, 6);
   return `
     <div class="card" style="display:flex;flex-direction:column;gap:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div>
-          <button class="btn" type="button" id="btnCloseDeepDive">← Back to Explorer</button>
-          <h2 style="margin:8px 0 2px;font-size:20px;">${esc(d.brandName)} <span style="font-weight:400;color:var(--muted);font-size:14px;">(${esc(d.domain)} · ${esc(d.storeAgeLabel || "Verified Shopify")})</span></h2>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn" type="button" id="btnCloseDeepDive">← Back to Stores</button>
+          ${renderBrandLogoBadge(d, "card")}
+          <div>
+            <h2 style="margin:0;font-size:20px;">${esc(d.brandName)} <span style="font-weight:400;color:var(--muted);font-size:14px;">(${esc(d.domain)})</span></h2>
+            <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+              <span class="badge ${vm.status === "done" ? "badge-green" : vm.status === "waf_blocked_skipped" ? "badge-amber" : ""}">${esc(vm.label)}</span>
+              <span class="badge">${esc(d.storeAgeLabel || (d.isShopifyPlus ? "Shopify Plus" : "DTC Storefront"))}</span>
+            </div>
+          </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="btn" href="https://${esc(d.domain)}" target="_blank" rel="noopener">Visit Store ↗</a>
@@ -1430,28 +2267,86 @@ function renderShopDeepDive(d) {
         </div>
       </div>
 
-      <div class="grid-4">
-        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Visits / mo</div><strong style="font-size:18px;">${fmtNum(d.monthlyVisits)}</strong> <span class="badge badge-green">+${Number(d.growth30dPct || 12).toFixed(1)}%</span></div>
-        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Est. Revenue / mo</div><strong style="font-size:18px;">${fmtUsd(d.estMonthlySalesUsd)}</strong></div>
-        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Active Ads (Meta / Google / TT)</div><strong style="font-size:18px;">${fmtNum(d.activeMetaAds)} / ${fmtNum(d.activeGoogleAds)} / ${fmtNum(d.activeTikTokAds)}</strong></div>
-        <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Est. Monthly Ad Spend</div><strong style="font-size:18px;">${fmtUsd(d.estMonthlyAdSpendUsd)}</strong></div>
+      <div class="grid-2" style="align-items:start;">
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="ttx-store-shot" style="cursor:default;">
+            ${ssUrl ? `<img src="${esc(ssUrl)}" alt="${esc(d.brandName)} homepage screenshot" data-fallback-type="shot" data-brand="${esc(d.brandName)}" data-domain="${esc(d.domain)}">` : renderScreenshotPlaceholder(d, vm, false)}
+          </div>
+          <div style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+            <span>Homepage Capture</span>
+            <span>${d.visualHarvestedAt ? `Updated ${esc(String(d.visualHarvestedAt).slice(0, 10))}` : "Live visual queue"}</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="grid-2">
+            <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Visits / mo</div><strong style="font-size:18px;">${fmtNum(d.monthlyVisits)}</strong> <span class="badge badge-green">+${Number(d.growth30dPct || 12).toFixed(1)}%</span></div>
+            <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Est. Revenue / mo</div><strong style="font-size:18px;">${fmtUsd(d.estMonthlySalesUsd)}</strong></div>
+            <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Active Ads (Meta / Google / TT)</div><strong style="font-size:18px;">${fmtNum(d.activeMetaAds)} / ${fmtNum(d.activeGoogleAds)} / ${fmtNum(d.activeTikTokAds)}</strong></div>
+            <div class="card" style="background:var(--bg-subtle);"><div style="font-size:11.5px;color:var(--muted);">Est. Monthly Ad Spend</div><strong style="font-size:18px;">${fmtUsd(d.estMonthlyAdSpendUsd)}</strong></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;font-size:14px;">Detected Tech Stack &amp; Pixels</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${(d.categorizedApps || []).map((a) => `<span class="badge badge-accent">${esc(a.name)}</span>`).join("") || `<span class="badge">Standard Stack</span>`}
+              ${(d.pixels || []).map((p) => `<span class="badge badge-green">${esc(p)} Pixel</span>`).join("")}
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="margin:0 0 8px;font-size:14px;">Detected Tech Stack &amp; Pixels</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${(d.categorizedApps || []).map((a) => `<span class="badge badge-accent">${esc(a.name)}</span>`).join("") || `<span class="badge">Klaviyo</span><span class="badge">Judge.me</span>`}
-            ${(d.pixels || []).map((p) => `<span class="badge badge-green">${esc(p)} Pixel</span>`).join("")}
-          </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:14px;">Product Thumbnails &amp; Best-Selling SKUs (${prods.length})</h3>
+          <button type="button" class="btn" data-filter-products-domain="${esc(d.domain)}" style="min-height:32px;padding:4px 10px;">Browse Store in Products Tab →</button>
         </div>
-        <div class="card">
-          <h3 style="margin:0 0 8px;font-size:14px;">Top Best-Selling SKUs (${(d.products || []).length})</h3>
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            ${(d.products || []).slice(0, 5).map((p) => `<div style="display:flex;justify-content:space-between;font-size:12.5px;"><span>#${p.bestsellerRank} ${esc(p.title).slice(0, 48)}</span><strong>$${Number(p.price || 0).toFixed(2)}</strong></div>`).join("")}
+        ${prods.length ? `
+          <div class="grid-3">
+            ${prods.map((p, idx) => {
+              const rawLocal = resolveVisualUrl(p.localImage || "");
+              const rawRemote = resolveVisualUrl(p.primaryImg || p.imageUrl || p.image || "");
+              const img = IS_LOCAL_HOST ? (rawLocal || rawRemote) : (rawRemote || rawLocal);
+              const fb = IS_LOCAL_HOST ? (rawLocal && rawRemote && rawLocal !== rawRemote ? rawRemote : "") : (rawRemote && rawLocal && rawRemote !== rawLocal ? rawLocal : "");
+              return `
+                <a href="${esc(p.productUrl || ("https://" + d.domain))}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg-subtle);">
+                  ${img && !isPheeloaFallbackForOtherShop(img, d.domain) ? `<img class="ttx-sku-thumb" src="${esc(img)}" ${fb ? `data-fallback-src="${esc(fb)}"` : ""} data-fallback-type="sku" alt="${esc(p.title)}" loading="lazy">` : `<span class="ttx-sku-thumb-empty">Queued</span>`}
+                  <div style="min-width:0;flex:1;">
+                    <div style="font-weight:600;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${p.bestsellerRank || p.rank || idx + 1} ${esc(p.title)}</div>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${Number(p.price || 0) > 0 ? `$${Number(p.price).toFixed(2)}` : "Featured SKU"}</div>
+                  </div>
+                </a>
+              `;
+            }).join("")}
           </div>
-        </div>
+        ` : `<div style="font-size:12.5px;color:var(--muted);">No product thumbnails captured yet — store is queued in the visual harvester.</div>`}
       </div>
+
+      ${(() => {
+        const matchedAds = getShopTopAds(d);
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <h3 style="margin:0;font-size:14px;">Matched Live Paid Ads (${matchedAds.length} indexed)</h3>
+              <a class="btn" href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=${encodeURIComponent(d.domain)}" target="_blank" rel="noopener" style="min-height:32px;padding:4px 10px;">Open Meta Ad Library ↗</a>
+            </div>
+            ${matchedAds.length ? `
+              <div class="grid-3">
+                ${matchedAds.map((ad) => `
+                  <a href="${esc(ad.externalUrl)}" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg-subtle);display:flex;flex-direction:column;gap:8px;">
+                    ${ad.thumbUrl ? `<img src="${esc(ad.thumbUrl)}" alt="${esc(d.brandName)} ad preview" style="width:100%;height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--line);" data-fallback-type="sku" loading="lazy">` : ""}
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <span class="badge badge-accent">${esc(ad.platform || "Meta")}</span>
+                      <span class="badge badge-green">${ad.daysRunning ? `${ad.daysRunning}d active` : "Active"}</span>
+                    </div>
+                    <div style="font-size:12px;font-weight:600;color:var(--ink);">${esc(ad.hookHeadline || ad.adCopy || `${d.brandName} Active Creative`)}</div>
+                  </a>
+                `).join("")}
+              </div>
+            ` : `<div style="font-size:12.5px;color:var(--muted);">No locally archived creatives yet for ${esc(d.domain)}. Click <strong>Open Meta Ad Library ↗</strong> above to inspect live ads.</div>`}
+          </div>
+        `;
+      })()}
     </div>
   `;
 }
@@ -2044,7 +2939,10 @@ function renderSkills() {
           <div class="card" style="padding:12px;cursor:pointer;border-color:${cur?.slug === s.slug ? "var(--accent)" : "var(--line)"};background:${cur?.slug === s.slug ? "var(--accent-soft)" : "var(--surface)"};" data-select-skill="${esc(s.slug)}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <strong>${esc(s.name)}</strong>
-              <span class="badge ${s.enabled ? "badge-green" : ""}">${s.enabled ? "Enabled in CLI" : "Disabled"}</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${s.referenceVideoUrl ? `<span class="badge badge-accent">Video Ref</span>` : ""}
+                <span class="badge ${s.enabled ? "badge-green" : ""}">${s.enabled ? "Enabled in CLI" : "Disabled"}</span>
+              </div>
             </div>
             <div style="font-size:11.5px;color:var(--muted);margin-top:2px;"><code>${esc(s.slug)}</code> · ${esc(s.category)}</div>
             <div style="font-size:12px;color:var(--text);margin-top:4px;">${esc(s.description).slice(0, 150)}</div>
@@ -2055,11 +2953,32 @@ function renderSkills() {
       ${cur ? `
         <div class="card" style="display:flex;flex-direction:column;gap:10px;position:sticky;top:70px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <strong>Editing: <code>${esc(cur.slug)}</code></strong>
+            <div>
+              <strong style="font-size:15px;">${esc(cur.name)}</strong>
+              <span style="margin-left:6px;font-size:12px;color:var(--muted);"><code>${esc(cur.slug)}</code></span>
+            </div>
             <label style="font-size:12.5px;display:inline-flex;align-items:center;gap:6px;">
               <input type="checkbox" id="chkSkillEnabled" ${cur.enabled ? "checked" : ""}> Enabled in Gemini &amp; Claude CLI
             </label>
           </div>
+          ${(cur.referenceVideoUrl || cur.templateSheetUrl) ? `
+            <div style="display:grid;grid-template-columns:${cur.referenceVideoUrl && cur.templateSheetUrl ? "160px 1fr" : "1fr"};gap:12px;padding:12px;background:#F6F9FC;border:1px solid #E3E8EE;border-radius:8px;align-items:start;">
+              ${cur.referenceVideoUrl ? `
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:4px;">Video Reference</div>
+                  <video controls loop playsinline preload="metadata" src="${esc(resolveMedia14Url(cur.referenceVideoUrl))}" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid #E3E8EE;background:#0A2540;display:block;"></video>
+                </div>
+              ` : ""}
+              ${cur.templateSheetUrl ? `
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:4px;">Bundled v2.5 Template Sheet (T01–T09)</div>
+                  <a href="${esc(resolveMedia14Url(cur.templateSheetUrl))}" target="_blank" rel="noopener" style="display:block;">
+                    <img src="${esc(resolveMedia14Url(cur.templateSheetUrl))}" alt="${esc(cur.name)} templates" loading="lazy" style="width:100%;border-radius:6px;border:1px solid #E3E8EE;display:block;">
+                  </a>
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
           <div style="font-size:11.5px;color:var(--muted);">Obsidian Mirror: <code>04-Skills-Registry/${esc(cur.slug)}.md</code></div>
           <textarea class="input" id="txtSkillContent" style="min-height:420px;font-family:var(--mono);font-size:12px;">${esc(cur.content || "")}</textarea>
           <button class="btn btn-primary" type="button" id="btnSaveSkillChanges">Save Skill &amp; Sync to Gemini CLI + Claude CLI + Obsidian</button>
@@ -2560,13 +3479,13 @@ function renderPheeloa14AndSheetsHub() {
       <section style="background:#FFFFFF;border:1px solid #E3E8EE;border-radius:10px;padding:18px 20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
-            <h3 style="margin:0;font-size:16px;color:#0A2540;">Format 01 (Rev 9) — All 4 Products in Locked Juice WRLD V2 90° Outward Bedroom + Clean Raw <code>@video1</code></h3>
-            <div style="font-size:12.5px;color:#425466;">16/16 checked V2 clip frames across Signed LeBron, Signed Jordan 1, PlushyFlow Drake, and PlushyFlow Kobe #24 (3 clips per ad from 4 keyframes: <code>KF01 → KF04</code> 12s + <code>KF06</code> 2.8s + <code>KF07</code> 2.8s; 0 Dreamina credits spent).</div>
+            <h3 style="margin:0;font-size:16px;color:#0A2540;">Format 01 — Lightswitch Full (<code>v2.6</code> · <code>the-holdy-ad-format</code>)</h3>
+            <div style="font-size:12.5px;color:#425466;">Walk-In Daylight Float → Brush-Flick → Pixel-Locked Hallway Switch (<code>T04 → T05</code>) → Dark LED Reveal with playable reference video &amp; <code>v2.5</code> templates.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            ${p.format1Focus?.masterMatrixUrl ? `<a class="btn btn-primary" href="${esc(resolveMedia14Url(p.format1Focus.masterMatrixUrl))}" target="_blank" rel="noopener">Open Format 01 Master Matrix</a>` : ""}
+            ${p.format1Focus?.masterMatrixUrl ? `<a class="btn btn-primary" href="${esc(resolveMedia14Url(p.format1Focus.masterMatrixUrl))}" target="_blank" rel="noopener">Open Lightswitch Full Matrix</a>` : ""}
             <a class="btn" href="${esc(resolveMedia14Url("/media/pheeloa-14/formats-14-pack/ALL_13_OUTWARD_FORMATS_EVERY_CLIP_MASTER_MOSAIC.jpg"))}" target="_blank" rel="noopener">Open All 13 Formats Mosaic</a>
-            <button class="btn" type="button" data-jump-skill="the-holdy-ad-format">Open Format 01 Skill (Rev 9)</button>
+            <button class="btn" type="button" data-jump-skill="the-holdy-ad-format">Open Lightswitch Full Skill + Ref Video</button>
           </div>
         </div>
 
@@ -2936,15 +3855,119 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
+  const visFilterBtn = e.target.closest("[data-visual-filter]");
+  if (visFilterBtn) {
+    state.expFilters.visualStatus = visFilterBtn.getAttribute("data-visual-filter") || "all";
+    state.shopsLimit = 60;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnLoadMoreShops")) {
+    state.shopsLimit = (state.shopsLimit || 60) + 60;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnRefreshVisuals")) {
+    showToast("Refreshing store screenshots, logos & product visuals…");
+    const freshIntel = await tryFetchJson([`./intel-hub-snapshot.json?v=${Date.now()}`]);
+    if (freshIntel?.shops) {
+      state.intel = freshIntel;
+      renderRoute();
+      const s = freshIntel.visualHarvestSummary || {};
+      showToast(`Visuals synced: ${s.storesWithHomepageScreenshot || 0} screenshots · ${s.storesWithLogo || 0} logos · ${s.storesWithProductVisuals || 0} product sets.`);
+    } else {
+      showToast("Could not refresh snapshot right now.");
+    }
+    return;
+  }
+
+  if (e.target.closest("#btnRefreshOrganicClusters")) {
+    showToast("Refreshing Organic Format Clusters…");
+    const [freshCl, freshOrg] = await Promise.all([
+      tryFetchJson([`./organic-format-clusters.json?v=${Date.now()}`]),
+      tryFetchJson([`./ai-organic-snapshot.json?v=${Date.now()}`])
+    ]);
+    if (freshCl?.clusters) state.organicClusters = freshCl;
+    if (freshOrg?.formats) state.aiOrganic = freshOrg;
+    renderRoute();
+    showToast(freshCl?.clusters ? `Loaded ${freshCl.clusters.length} grouped clusters (${freshCl.summary?.totalVideosWatchedEndToEnd || 0} watched videos).` : "Organic format snapshot refreshed.");
+    return;
+  }
+
+  const orgViewBtn = e.target.closest("[data-org-view]");
+  if (orgViewBtn) {
+    state.orgViewMode = orgViewBtn.getAttribute("data-org-view") || "clusters";
+    renderRoute();
+    return;
+  }
+
+  const orgClusterBtn = e.target.closest("[data-org-cluster]");
+  if (orgClusterBtn) {
+    state.orgClusterFilter = orgClusterBtn.getAttribute("data-org-cluster") || "all";
+    renderRoute();
+    return;
+  }
+
+  const orgPlatformBtn = e.target.closest("[data-org-platform]");
+  if (orgPlatformBtn) {
+    state.orgPlatformFilter = orgPlatformBtn.getAttribute("data-org-platform") || "all";
+    renderRoute();
+    return;
+  }
+
   if (e.target.closest("#btnTogglePlusOnly")) {
     state.expFilters.shopifyPlusOnly = !state.expFilters.shopifyPlusOnly;
+    state.shopsLimit = 60;
     renderRoute();
     return;
   }
 
   if (e.target.closest("#btnClearExpFilters")) {
     state.expPreset = "all";
-    state.expFilters = { ...state.expFilters, origin: "", niche: "", visitsMin: 0, revenueMin: 0, activeAdsMin: 0, growthMin: 0, appInclude: "", appExclude: "", pixelInclude: "", shopifyPlusOnly: false };
+    state.shopsLimit = 60;
+    state.expFilters = { ...state.expFilters, origin: "", niche: "", visualStatus: "all", visitsMin: 0, revenueMin: 0, activeAdsMin: 0, growthMin: 0, appInclude: "", appExclude: "", pixelInclude: "", shopifyPlusOnly: false };
+    renderRoute();
+    return;
+  }
+
+  const prodPriceBtn = e.target.closest("[data-prod-price]");
+  if (prodPriceBtn) {
+    state.productsFilters.priceRange = prodPriceBtn.getAttribute("data-prod-price") || "";
+    state.productsLimit = 48;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("[data-prod-clear-domain]")) {
+    state.productsFilters.domain = "";
+    state.productsLimit = 48;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnResetProdFilters")) {
+    state.productsFilters = { category: "", priceRange: "", domain: "", sortBy: "score" };
+    state.searchQuery = "";
+    state.productsLimit = 48;
+    renderRoute();
+    return;
+  }
+
+  if (e.target.closest("#btnLoadMoreProducts")) {
+    state.productsLimit = (state.productsLimit || 48) + 48;
+    renderRoute();
+    return;
+  }
+
+  const filterProdDomBtn = e.target.closest("[data-filter-products-domain]");
+  if (filterProdDomBtn) {
+    state.productsFilters.domain = filterProdDomBtn.getAttribute("data-filter-products-domain") || "";
+    state.productsLimit = 48;
+    state.deepDiveShop = null;
+    state.expEntity = "products";
+    state.route = "explorer";
     renderRoute();
     return;
   }
@@ -2952,28 +3975,47 @@ document.addEventListener("click", async (e) => {
   const openShopBtn = e.target.closest("[data-open-shop]");
   if (openShopBtn) {
     const domain = openShopBtn.getAttribute("data-open-shop");
-    showToast(`Loading Brandback Machine for ${domain}…`);
+    showToast(`Loading store visuals & analytics for ${domain}…`);
+    const snapShop = (state.intel.shops || []).find((x) => x.domain === domain) || { domain, brandName: domain };
+    const catProds = (state.productsCatalog?.products || []).filter((p) => p.domain === domain);
     const res = await tryFetchJson([
       state.apiBase ? `${state.apiBase}/api/v1/intel/shops/${encodeURIComponent(domain)}` : "",
       `/api/v1/intel/shops/${encodeURIComponent(domain)}`
     ]);
     if (res?.shop) {
-      state.deepDiveShop = res.shop;
-    } else {
-      const s = (state.intel.shops || []).find((x) => x.domain === domain) || { domain, brandName: domain };
       state.deepDiveShop = {
-        domain: s.domain,
-        brandName: s.brandName,
-        monthlyVisits: s.monthlyVisits || 85000,
-        growth30dPct: s.growth30d || 18,
-        estMonthlySalesUsd: s.estMonthlySales || 110000,
-        activeMetaAds: s.activeAds || 28,
+        ...res.shop,
+        homepageScreenshot: res.shop.homepageScreenshot || snapShop.homepageScreenshot || snapShop.screenshotUrl || "",
+        logoUrl: res.shop.logoUrl || snapShop.logoUrl || snapShop.logo || "",
+        visualHarvestStatus: res.shop.visualHarvestStatus || snapShop.visualHarvestStatus || "",
+        visualHarvestedAt: res.shop.visualHarvestedAt || snapShop.visualHarvestedAt || "",
+        topAds: (snapShop.topAds && snapShop.topAds.length) ? snapShop.topAds : (res.shop.topAds || []),
+        bestSellers: (snapShop.bestSellers && snapShop.bestSellers.length) ? snapShop.bestSellers : (res.shop.bestSellers || []),
+        products: (res.shop.products && res.shop.products.length)
+          ? res.shop.products
+          : (catProds.length ? catProds : getShopProducts(snapShop).map((b, i) => ({ ...b, bestsellerRank: i + 1 })))
+      };
+    } else {
+      state.deepDiveShop = {
+        domain: snapShop.domain,
+        brandName: snapShop.brandName,
+        homepageScreenshot: snapShop.homepageScreenshot || snapShop.screenshotUrl || "",
+        logoUrl: snapShop.logoUrl || snapShop.logo || "",
+        visualHarvestStatus: snapShop.visualHarvestStatus || "",
+        visualHarvestedAt: snapShop.visualHarvestedAt || "",
+        isShopifyPlus: snapShop.isShopifyPlus,
+        monthlyVisits: snapShop.monthlyVisits || 85000,
+        growth30dPct: snapShop.growth30d || 18,
+        estMonthlySalesUsd: snapShop.estMonthlySales || 110000,
+        activeMetaAds: snapShop.activeAds || 28,
         activeGoogleAds: 12,
         activeTikTokAds: 9,
         estMonthlyAdSpendUsd: 24000,
-        categorizedApps: (s.apps || []).map((n) => ({ name: n })),
-        pixels: s.pixels || ["Meta", "TikTok"],
-        products: (s.bestSellers || []).map((b, i) => ({ bestsellerRank: i + 1, title: b.title, price: b.price || 59 }))
+        categorizedApps: (snapShop.apps || []).map((n) => ({ name: n })),
+        pixels: snapShop.pixels || ["Meta", "TikTok"],
+        topAds: snapShop.topAds || [],
+        bestSellers: snapShop.bestSellers || [],
+        products: catProds.length ? catProds : getShopProducts(snapShop).map((b, i) => ({ ...b, bestsellerRank: i + 1 }))
       };
     }
     state.route = "explorer";
@@ -3578,6 +4620,15 @@ document.addEventListener("click", async (e) => {
 });
 
 document.addEventListener("change", (e) => {
+  const prodSel = e.target.closest("[data-prod-filter]");
+  if (prodSel) {
+    const pk = prodSel.getAttribute("data-prod-filter");
+    state.productsFilters[pk] = prodSel.value;
+    state.productsLimit = 48;
+    renderRoute();
+    return;
+  }
+
   const filterSel = e.target.closest("[data-filter-key]");
   if (filterSel) {
     const k = filterSel.getAttribute("data-filter-key");
@@ -3643,5 +4694,43 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp") { e.preventDefault(); state.tvIdx = Math.max(0, state.tvIdx - 1); renderRoute(); }
   }
 });
+
+// Graceful image fallback handler (localImage -> remote fallback -> Stripe placeholder; zero broken images)
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (!img || img.tagName !== "IMG") return;
+  const fallbackSrc = img.getAttribute("data-fallback-src");
+  if (fallbackSrc && img.getAttribute("data-tried-fallback") !== "1") {
+    img.setAttribute("data-tried-fallback", "1");
+    img.src = fallbackSrc;
+    return;
+  }
+  const fbType = img.getAttribute("data-fallback-type");
+  if (!fbType) return;
+  const parent = img.parentElement;
+  if (!parent) return;
+  if (fbType === "logo" || fbType === "logo-mini") {
+    const initials = img.getAttribute("data-initials") || "ST";
+    parent.className = fbType === "logo-mini" ? "ttx-store-logo-mini" : "ttx-store-logo-fallback";
+    if (fbType === "logo-mini") {
+      parent.style.cssText = "background:#EEF2FF;border-color:#C7D2FE;color:#635BFF;font-weight:700;font-size:9px;";
+    }
+    parent.textContent = initials;
+  } else if (fbType === "sku") {
+    const placeholder = document.createElement("div");
+    placeholder.className = img.classList.contains("ttx-sku-thumb") ? "ttx-sku-thumb-empty" : "ttx-sku-placeholder";
+    placeholder.textContent = "Queued";
+    img.replaceWith(placeholder);
+  } else if (fbType === "shot" || fbType === "shot-compact") {
+    const brand = img.getAttribute("data-brand") || img.getAttribute("data-initials") || "Store";
+    const domain = img.getAttribute("data-domain") || "";
+    const wrap = document.createElement("div");
+    wrap.className = "ttx-store-shot-placeholder";
+    wrap.innerHTML = fbType === "shot-compact"
+      ? `<div class="ttx-shot-body-empty" style="padding:4px;"><span style="font-weight:700;font-size:11px;color:#0A2540;">${esc(brand.slice(0, 2).toUpperCase())}</span><span style="font-size:8.5px;color:#697386;">Queued</span></div>`
+      : `<div class="ttx-browser-chrome"><span class="ttx-browser-dot"></span><span class="ttx-browser-dot"></span><span class="ttx-browser-dot"></span><span class="ttx-browser-url">${esc(domain)}</span></div><div class="ttx-shot-body-empty"><div style="font-size:11.5px;font-weight:600;color:#0A2540;">${esc(brand)}</div><div style="font-size:10.5px;color:#697386;">Screenshot queued</div></div>`;
+    img.replaceWith(wrap);
+  }
+}, true);
 
 bootApp();

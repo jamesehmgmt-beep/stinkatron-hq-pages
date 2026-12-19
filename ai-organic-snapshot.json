@@ -1,0 +1,1698 @@
+{
+  "updatedAt": "2026-12-15T20:59:53.537463+00:00",
+  "scrollerStatus": {
+    "active": true,
+    "mode": "24/7 Automated OpenBot Routine + Live Persistent Browser Feed",
+    "intervalMinutes": 15,
+    "tiktokAccount": {
+      "handle": "@factoryfornailsco",
+      "tabId": "1862cfc8-3080-4647-8035-6f4c0b70b049",
+      "status": "SIGNED IN · SCROLLING"
+    },
+    "instagramAccount": {
+      "handle": "@jesussavedpheeloa",
+      "tabId": "13224348-bdf5-46ff-815b-20204b877f84",
+      "status": "SIGNED IN · SCROLLING"
+    },
+    "totalVideosWatchedToday": 83,
+    "verifiedOrganicFormatsExtracted": 24,
+    "avgOutlierMultiplier": 129.0
+  },
+  "trackedBurnerAccounts": [
+    {
+      "handle": "@factoryfornailsco",
+      "platform": "TikTok (Your Seeded FYP)",
+      "role": "Active Discovery Radar",
+      "medianViews": "Trained FYP",
+      "topOutlier": "1,896.6× (437.4× DM)",
+      "shareRatio": "91.0%",
+      "status": "LIVE 24/7"
+    },
+    {
+      "handle": "@jesussavedpheeloa",
+      "platform": "IG Reels (Your Seeded Feed)",
+      "role": "Active Discovery Radar",
+      "medianViews": "Trained Reels",
+      "topOutlier": "8.1×",
+      "shareRatio": "45.0%",
+      "status": "LIVE 24/7"
+    },
+    {
+      "handle": "@puff.doodle",
+      "platform": "TikTok",
+      "role": "Competitor AI-Organic Burner",
+      "medianViews": "96K",
+      "topOutlier": "14.8× (1.42M)",
+      "shareRatio": "36.4%",
+      "cta": "Comment \"Draw\""
+    },
+    {
+      "handle": "@crownglow.us",
+      "platform": "TikTok",
+      "role": "Competitor .us Room LED Burner",
+      "medianViews": "11.2K",
+      "topOutlier": "8.4× (94K)",
+      "shareRatio": "57.1%",
+      "cta": "Send to a book girly"
+    },
+    {
+      "handle": "@kinetiqmagic",
+      "platform": "IG Reels",
+      "role": "Competitor Levitation Burner",
+      "medianViews": "14.5K",
+      "topOutlier": "8.1× (118K)",
+      "shareRatio": "41.3%",
+      "cta": "Comment \"Telekinesis\""
+    },
+    {
+      "handle": "@musicpunch",
+      "platform": "TikTok",
+      "role": "Competitor 3M Wall-LED Burner",
+      "medianViews": "42K",
+      "topOutlier": "9.3× (390K)",
+      "shareRatio": "15.5%",
+      "cta": "Link in Bio"
+    },
+    {
+      "handle": "@byveeloraa",
+      "platform": "TikTok (ES)",
+      "role": "Spanish Multilingual Clone",
+      "medianViews": "21K",
+      "topOutlier": "8.8× (185K)",
+      "shareRatio": "26.4%",
+      "cta": "Spanish Story Funnel"
+    },
+    {
+      "handle": "@_gridmist_",
+      "platform": "IG Reels",
+      "role": "Dark-Room LED Mist Burner",
+      "medianViews": "22K",
+      "topOutlier": "7.5× (165K)",
+      "shareRatio": "27.5%",
+      "cta": "Lights-Off Reveal"
+    },
+    {
+      "handle": "@thefanvault_us",
+      "platform": "IG Reels",
+      "role": ".us Sports Grail Display Burner",
+      "medianViews": "19.5K",
+      "topOutlier": "6.9× (134K)",
+      "shareRatio": "29.9%",
+      "cta": "Sports Collector Hook"
+    },
+    {
+      "handle": "@anifinds",
+      "platform": "TikTok",
+      "role": "11s CapCut Loop Burner",
+      "medianViews": "15.4K",
+      "topOutlier": "7.3× (112K)",
+      "shareRatio": "14.6% (41% Save)",
+      "cta": "Comment \"BABY\""
+    },
+    {
+      "handle": "@freedombeam",
+      "platform": "TikTok",
+      "role": "AI-Flagged Cautionary Burner",
+      "medianViews": "9.8K",
+      "topOutlier": "6.5× (64K)",
+      "shareRatio": "12.4%",
+      "cta": "Comment \"Frost\" (AI-Labeled!)"
+    },
+    {
+      "handle": "@thecatwash7",
+      "platform": "TikTok (Numbered Burner #7)",
+      "role": "Cloth-Pull Box Reveal Outlier",
+      "medianViews": "2.36K",
+      "topOutlier": "124.4× (293.3K)",
+      "shareRatio": "91.0%",
+      "cta": "Reverse-Envy Cloth-Pull"
+    },
+    {
+      "handle": "@cultureglow.us",
+      "platform": "TikTok (.us Burner)",
+      "role": "Identity Gatekeep LED Decor",
+      "medianViews": "4.04K",
+      "topOutlier": "91.4× (369.4K)",
+      "shareRatio": "45.4%",
+      "cta": "Comment \"CULTURE\""
+    },
+    {
+      "handle": "@the.pawgo",
+      "platform": "TikTok (ES Multilingual)",
+      "role": "8s Autonomous Hardware Loop",
+      "medianViews": "10.3K",
+      "topOutlier": "203.9× (2.1M)",
+      "shareRatio": "49.7%",
+      "cta": "Consíguelo en mi perfil"
+    },
+    {
+      "handle": "@myroyalshelf",
+      "platform": "TikTok",
+      "role": "Box-to-Inner-Tray Kit Unbox",
+      "medianViews": "1.75K",
+      "topOutlier": "26.8× (46.8K)",
+      "shareRatio": "40.7%",
+      "cta": "Tag a parent Share-Bait"
+    },
+    {
+      "handle": "@merrymist2",
+      "platform": "TikTok (Numbered Burner #2)",
+      "role": "Chimney Mist House Diffuser",
+      "medianViews": "3.88K",
+      "topOutlier": "89.6× (347.4K)",
+      "shareRatio": "19.1% Save/Like",
+      "cta": "5s Lights-Dim Mist Loop"
+    },
+    {
+      "handle": "@herostack.co",
+      "platform": "IG Reels",
+      "role": "4-Stage Modular Stack Funnel",
+      "medianViews": "3.9K",
+      "topOutlier": "7.6× (29.5K · 2 SKUs)",
+      "shareRatio": "38.1%",
+      "cta": "Comment \"SPIDER\""
+    },
+    {
+      "handle": "@bloomswing.co",
+      "platform": "IG Reels",
+      "role": "Blanket-Pull Box Reveal",
+      "medianViews": "4.4K",
+      "topOutlier": "7.0× (31K)",
+      "shareRatio": "45.0%",
+      "cta": "Comment \"SWING\""
+    },
+    {
+      "handle": "@grumpypress",
+      "platform": "IG Reels",
+      "role": "Office Desk Mechanical Gag",
+      "medianViews": "6.1K",
+      "topOutlier": "6.9× (42K)",
+      "shareRatio": "27.3%",
+      "cta": "Comment \"GRUMPY\""
+    },
+    {
+      "handle": "@brrlatte",
+      "platform": "TikTok",
+      "role": "Partner-Skeptic Comment-to-DM Outlier",
+      "medianViews": "342",
+      "topOutlier": "437.4× (149.6K)",
+      "shareRatio": "50.8%",
+      "cta": "Comment \"Latte\""
+    },
+    {
+      "handle": "@thecozydoodle",
+      "platform": "TikTok",
+      "role": "Partner-Toss Cozy Blanket Funnel",
+      "medianViews": "4.84K",
+      "topOutlier": "107.0× (518.3K)",
+      "shareRatio": "26.0%",
+      "cta": "Link in profile"
+    },
+    {
+      "handle": "@albertmichael01",
+      "platform": "TikTok",
+      "role": "Zero-Text Problem->Clip Hardware Demo",
+      "medianViews": "2.69K",
+      "topOutlier": "1,896.6× (5.1M)",
+      "shareRatio": "20.1% (27% Save)",
+      "cta": "TikTok Shop / Bio"
+    },
+    {
+      "handle": "@pawglow.usa",
+      "platform": "TikTok (.usa Burner)",
+      "role": "Sister .usa LED Keepsake Pod",
+      "medianViews": "476",
+      "topOutlier": "7.0× (3.3K)",
+      "shareRatio": "22.4% Save/Like",
+      "cta": "Comment \"Paw\""
+    },
+    {
+      "handle": "@grinchklingco",
+      "platform": "TikTok",
+      "role": "Subculture Plush Mount Burner",
+      "medianViews": "38.8K",
+      "topOutlier": "1.2× (48.1K)",
+      "shareRatio": "32.0%",
+      "cta": "Comment \"GRINCH\""
+    },
+    {
+      "handle": "@pawch",
+      "platform": "IG Reels",
+      "role": "Vacuum-Seal Plushie Packing POV",
+      "medianViews": "950",
+      "topOutlier": "4.4× (4.2K)",
+      "shareRatio": "38.9%",
+      "cta": "Comment \"ALANI\""
+    }
+  ],
+  "formats": [
+    {
+      "id": "ORG-TT-BRRLATTE-18",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@brrlatte",
+      "video_url": "https://www.tiktok.com/@brrlatte/video/7718046337467501854",
+      "caption": "Comment “Latte” if you need one!☕️ #coffee",
+      "hook_pill_ocr": "“Babe you don't need that...” 🙄  Me: 🥺☕",
+      "sound_title": "original sound - BrrLate",
+      "duration_sec": 13,
+      "views_est": 149600,
+      "account_median_views": 342,
+      "outlier_multiplier": 437.4,
+      "likes": 6546,
+      "comments": 463,
+      "shares": 3324,
+      "saves": 1614,
+      "share_to_like_pct": 50.8,
+      "cta_mechanic": "Partner-Skeptic Dialogue Hook + Comment-to-DM (\"Latte\") · 50.8% Share/Like",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Partner-Objection Dialogue Hook -> Shelf Lineup Reveal (437.4x Peak Comment-to-DM Outlier)",
+      "opening_0_3s": "Creator smirks hand-over-mouth at counter ('Babe you don't need that...') -> hard cut at 1.8s to 4-unit shelf display.",
+      "slot_formula": "0.0s Partner Objection Quote (\"Babe you don't need that...\") + Smirk -> 1.8s Full Shelf Collection Reveal -> Comment Keyword",
+      "replications": {
+        "pheeloa_holdy": "0.0s “Babe you don't need another shoe display...” 🙄 Me: 🥺👟 -> hard cut to 3-Bar Outward Trio Wall floating Signed LeBron 23 straight-down under purple LED + Comment \"FLOAT\".",
+        "brick_advent": "0.0s “Babe you're too old for an advent calendar...” 🙄 Me: 🥺🧱 -> flip open 30-door M1_OPEN_TRAY_30 + completed genuine LDraw stadium lineup + Comment \"BUILD\".",
+        "plushyflow": "0.0s “Babe you don't need another artist plushie...” 🙄 -> reveal floating rapper plushie wall.",
+        "brick_humidifier": "0.0s “Babe we already have a humidifier...” 🙄 -> lights-off twin-chimney brick house mist reveal."
+      },
+      "local_video_url": "/media/ai-organic/7718046337467501854.mp4"
+    },
+    {
+      "id": "ORG-TT-THECOZYDOODLE-19",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@thecozydoodle",
+      "video_url": "https://www.tiktok.com/@thecozydoodle/video/7700239953812311318",
+      "caption": "Link in my profile 😍🎅🏼 #viral #christmas #blanket #cozy #coloring",
+      "hook_pill_ocr": "“Babe, we DON'T need that” 😒  Me: 🤩",
+      "sound_title": "original sound - TheCozyDoodle",
+      "duration_sec": 11,
+      "views_est": 518300,
+      "account_median_views": 4842,
+      "outlier_multiplier": 107.0,
+      "likes": 9196,
+      "comments": 56,
+      "shares": 2395,
+      "saves": 1840,
+      "share_to_like_pct": 26.0,
+      "cta_mechanic": "Partner-Skeptic Toss-In Opening + 11s Vanity Loop (107.0x Outlier · Sister to @puff.doodle)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Colorable Cozy Blanket Gift Funnel (2nd Independent 100x+ 'Babe We Don't Need That' Winner)",
+      "opening_0_3s": "Boyfriend tosses rolled product into girlfriend's hands at lit vanity mirror at 0.4s; she gasps and unrolls it.",
+      "slot_formula": "0.0s Partner Toss-In at Mirror (\"Babe, we DON'T need that\") -> 2.5s Unroll Gasp -> 6.0s Hands-On Coloring Proof",
+      "replications": {
+        "brick_advent": "0.0s Partner hands/tosses M0_CLOSED_BOX onto desk (\"Babe, we DON'T need that\" 😒 / Me: 🤩) -> 2.0s open 30-door tray -> punch Door #1 & snap genuine LDraw build.",
+        "pheeloa_holdy": "0.0s Partner tosses matte-black EVA Holdy box onto bed -> cut to mounted 90° bar floating straight-down grail sneaker while partner stares.",
+        "plushyflow": "0.0s Toss PlushyFlow gift bag at vanity -> unbag artist plushie -> hover reveal.",
+        "faith_nightlight": "Warm vanity/nightstand toss-in gift -> 3000K floating crystal prism glow."
+      },
+      "local_video_url": "/media/ai-organic/7700239953812311318.mp4",
+      "clusterId": "FMT-PARTNER-SKEPTIC-TOSS",
+      "clusterName": "\"Babe, We DON'T Need That 😒\" Partner-Skeptic Objection",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.9,
+          "shotType": "Medium vanity 3/4 (95cm, 0° eye-level)",
+          "transition": "Opening hook",
+          "action": "Partner tosses rolled monochrome blanket into girlfriend's lap while she does makeup; she gasps dramatically and unrolls it."
+        },
+        {
+          "startSec": 3.9,
+          "endSec": 5.43,
+          "shotType": "Wide bedroom bed shot (170cm, 0°)",
+          "transition": "Blanket toss cut",
+          "action": "Blanket unfurls across red bed onto girl reclining."
+        },
+        {
+          "startSec": 5.43,
+          "endSec": 6.85,
+          "shotType": "Overhead macro (42cm, -75°)",
+          "transition": "Hard cut",
+          "action": "Hand snaps open 24-marker case and lifts brown fabric marker."
+        },
+        {
+          "startSec": 6.85,
+          "endSec": 8.37,
+          "shotType": "Extreme macro (28cm, -60°)",
+          "transition": "Hard cut",
+          "action": "Marker tip colors Santa beard cleanly inside crisp black outlines."
+        },
+        {
+          "startSec": 8.37,
+          "endSec": 11.03,
+          "shotType": "Medium seated (110cm) -> Wide floor couple (180cm)",
+          "transition": "Cut to wide proof",
+          "action": "Girl colors on couch, then couple lies together on floor coloring blanket beside Christmas tree."
+        }
+      ],
+      "cameraDistances": [
+        "95cm vanity side-3/4",
+        "170cm bed wide",
+        "42cm overhead macro",
+        "180cm couple floor wide"
+      ],
+      "transitions": [
+        "whip_toss_cut",
+        "hard_cut_unbox",
+        "macro_to_wide_cut"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:25:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Dialogue & Social Proof"
+    },
+    {
+      "id": "ORG-TT-ALBERTVISOR-20",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@albertmichael01",
+      "video_url": "https://www.tiktok.com/@albertmichael01/video/7693740321036946701",
+      "caption": "Car Sun Visor Must-Have! #tiktokshop #tiktomademebuyit",
+      "hook_pill_ocr": "(Zero 0s Text — Raw Blinding Headlight Glare Problem Shot -> Clip-On Visor Flip)",
+      "sound_title": "original sound - Albert Micheal",
+      "duration_sec": 19,
+      "views_est": 5100000,
+      "account_median_views": 2689,
+      "outlier_multiplier": 1896.6,
+      "likes": 90200,
+      "comments": 644,
+      "shares": 18100,
+      "saves": 24308,
+      "share_to_like_pct": 20.1,
+      "cta_mechanic": "Zero-Text Visceral Problem Hook + Instant Clip-On Optical Proof (1,896.6x Outlier · 27.0% Save/Like)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Clip-On Hardware Problem/Solution Demo (5.1M Views off 2.69K Account Median)",
+      "opening_0_3s": "2.0s raw POV of blinding night-highway headlight glare -> hard cut to clipping amber anti-glare lens onto car visor.",
+      "slot_formula": "0.0s Raw Pain/Clutter Shot (Zero Text) -> 2.2s 1-Click Hardware Mount -> 7.0s Before/After Split Optical Proof",
+      "replications": {
+        "pheeloa_holdy": "0.0s Scuffed/cluttered floor pile of grail sneakers (zero text) -> 2.0s slide 90° Holdy onto 2-hole wall cleat -> straight-down 22mm floating grail under LED.",
+        "brick_advent": "0.0s Generic chocolate calendar mess -> 2.0s flip open collector 30-door M1_OPEN_TRAY_30 revealing 30 genuine LDraw builds.",
+        "brick_humidifier": "0.0s Dry static/parched winter nightstand -> 2.0s seat brick roof & plume warm-lit ultrasonic chimney mist."
+      },
+      "local_video_url": "/media/ai-organic/7693740321036946701.mp4",
+      "clusterId": "FMT-ZERO-TEXT-OPTICAL-PROOF",
+      "clusterName": "Zero-Text Immediate Physics / Optical Anomaly Proof",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 1.77,
+          "shotType": "Night windshield driver POV (120cm, 0°)",
+          "transition": "Opening visceral problem hook",
+          "action": "Oncoming car blasts blinding high-beams on dark highway with tire-screech SFX; zero text."
+        },
+        {
+          "startSec": 1.77,
+          "endSec": 3.93,
+          "shotType": "Car interior hands close-up (50cm, -10°)",
+          "transition": "Hard cut to daytime",
+          "action": "Hands peel protective film off amber/dark dual anti-glare car visor."
+        },
+        {
+          "startSec": 3.93,
+          "endSec": 7.5,
+          "shotType": "Upward visor mount close-up (48cm, +10°)",
+          "transition": "Hard cut",
+          "action": "Clips unit straight onto car sun visor and flips dark polarized lens down."
+        },
+        {
+          "startSec": 7.5,
+          "endSec": 13.2,
+          "shotType": "Driver windshield POV sun + night CVS lot (110cm, 0°)",
+          "transition": "Day/Night split optical proof",
+          "action": "Shows blinding low sun and night headlights cleanly dimmed behind polarized panel."
+        },
+        {
+          "startSec": 13.2,
+          "endSec": 19.72,
+          "shotType": "Interior fold-up + handheld demo (55cm)",
+          "transition": "Rapid feature/CTA cuts",
+          "action": "Folds flat when unused; 'Order today free shipping, tap the cart' voiceover CTA."
+        }
+      ],
+      "cameraDistances": [
+        "120cm windshield night POV",
+        "50cm interior visor clip",
+        "110cm bright-sun windshield POV",
+        "55cm visor fold-up"
+      ],
+      "transitions": [
+        "night_glare_to_day_install",
+        "clip_on_to_optical_filter_pov",
+        "day_to_night_cv_parking_pov",
+        "fold_and_cta_cuts"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:25:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Visual Hook (No Text)"
+    },
+    {
+      "id": "ORG-TT-PAWGLOWUSA-21",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@pawglow.usa",
+      "video_url": "https://www.tiktok.com/@pawglow.usa/video/7711900172908891406",
+      "caption": "Comment “Paw” if you want it!🎄🐶 #christmas #dog #doglover #christmasdog",
+      "hook_pill_ocr": "Do NOT let a DOG MOM See this... 😍🎄🐶",
+      "sound_title": "Underneath the Tree - Kelly Clarkson",
+      "duration_sec": 10,
+      "views_est": 3316,
+      "account_median_views": 476,
+      "outlier_multiplier": 7.0,
+      "likes": 107,
+      "comments": 2,
+      "shares": 4,
+      "saves": 24,
+      "share_to_like_pct": 22.4,
+      "cta_mechanic": ".usa Burner Handle + Persona Gatekeep + Comment-to-DM (\"Paw\") · 22.4% Save/Like",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Fresh .usa LED Keepsake Burner Pod (3rd Sister in @crownglow.us / @cultureglow.us Network!)",
+      "opening_0_3s": "Creator in holiday pajamas presses hand onto red-glowing LED keepsake box on wooden tray in living room.",
+      "slot_formula": "0.0s \"Do NOT let a [Persona] See this...\" + Glowing LED Box Press -> 4.0s Pet/Keepsake Stamp -> 8.5s Comment Keyword",
+      "replications": {
+        "pheeloa_holdy": "Confirms the `*glow.us` / `*glow.usa` multi-burner naming blueprint — spin dedicated persona burners (`Do NOT let a SNEAKERHEAD / FAITH MOM See this...`) with 10s Comment-to-DM loops.",
+        "faith_nightlight": "1:1 Fit for Faith Floating Crystal Nightlights & Sentimental Baby-Shoe Format 10 keepsakes.",
+        "brick_advent": "Dedicated niche burners per calendar edition (`Do NOT let a [Niche] Mom/BF See this...` + Comment \"DOOR\")."
+      },
+      "local_video_url": "/media/ai-organic/7711900172908891406.mp4",
+      "clusterId": "FMT-PET-OWNER-LIVE-REACTION",
+      "clusterName": "Pet Owner Setup -> Live Autonomous Pet Reaction Proof",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 1.73,
+          "shotType": "High-angle standing POV (65cm, -55°)",
+          "transition": "Opening hook + spin",
+          "action": "Woman in holiday pajamas presses hand on white box over wooden tray (red LED shines through), spins tray 180°."
+        },
+        {
+          "startSec": 1.73,
+          "endSec": 4.65,
+          "shotType": "High-angle POV (60cm, -50°)",
+          "transition": "Continuous spin -> lid lift",
+          "action": "Box front shows golden retriever 'JinglePaw' glowing collar; hand lifts lid open."
+        },
+        {
+          "startSec": 4.65,
+          "endSec": 10.2,
+          "shotType": "3x first-person leash POVs (140-160cm, -15°)",
+          "transition": "3x ~1.8s outdoor cuts",
+          "action": "White dog walks snowy twilight paths wearing glowing red LED collar with animated sleigh trail while families stop and smile."
+        }
+      ],
+      "cameraDistances": [
+        "65cm high-angle tray",
+        "140cm snowy walkway POV",
+        "160cm street crowd reaction"
+      ],
+      "transitions": [
+        "tray_spin_unveil",
+        "indoor_to_snowy_walk_cut",
+        "3x_passerby_reaction_cuts"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:26:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Niche Environment Demo"
+    },
+    {
+      "id": "ORG-TT-GRINCHKLING-22",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@grinchklingco",
+      "video_url": "https://www.tiktok.com/@grinchklingco/video/7709248559656291597",
+      "caption": "Comment “GRINCH” if you need one!🫣💚#grinch",
+      "hook_pill_ocr": "Every Biker NEEDS this 😂💚",
+      "sound_title": "original sound - GrinchKling",
+      "duration_sec": 16,
+      "views_est": 48100,
+      "account_median_views": 38750,
+      "outlier_multiplier": 1.2,
+      "likes": 1475,
+      "comments": 87,
+      "shares": 472,
+      "saves": 156,
+      "share_to_like_pct": 32.0,
+      "cta_mechanic": "Subculture Must-Have Hook (\"Every [Subculture] NEEDS this\") + Comment-to-DM (\"GRINCH\") · 32.0% Share/Like",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Consistent High-Baseline Subculture Plush Accessory Burner (38.8K Median Views!)",
+      "opening_0_3s": "First-person hands buckle oversized plush rider onto sportbike passenger seat in snowy driveway.",
+      "slot_formula": "0.0s \"Every [Hobbyist] NEEDS this\" + Immediate Mount Action -> 5.0s Street Double-Take Reaction -> Comment Keyword",
+      "replications": {
+        "pheeloa_holdy": "\"Every Sneakerhead NEEDS this 😂👟\" — 0.0s mount sneaker straight-down into 22mm magnetic air lock.",
+        "brick_advent": "\"Every Car Guy / Biker NEEDS this 😂🏎️\" — Motorsports & Superbike 30-Door Brick Calendar.",
+        "plushyflow": "Plush character mounted in car/room with subculture callout + Comment trigger."
+      },
+      "local_video_url": "/media/ai-organic/7709248559656291597.mp4",
+      "clusterId": "FMT-EMERGING-SINGLE-DEMO",
+      "clusterName": "Emerging Single-Watch Product Demos (Awaiting 2nd Match)",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 5.0,
+          "shotType": "Close-up bike seat (75cm, -15°)",
+          "transition": "Opening mount hook",
+          "action": "Hands buckle oversized Grinch plush passenger securely onto sportbike tail."
+        },
+        {
+          "startSec": 5.0,
+          "endSec": 16.0,
+          "shotType": "Wide tracking road POV (220cm, 0°)",
+          "transition": "Hard cut to street",
+          "action": "Rides through snowy neighborhood drawing smiles and double-takes + Comment 'GRINCH' CTA."
+        }
+      ],
+      "cameraDistances": [
+        "75cm motorcycle passenger seat",
+        "220cm snowy driveway/road"
+      ],
+      "transitions": [
+        "mount_to_ride_cut",
+        "onlooker_double_take_cuts"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:22:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Direct Product Demo"
+    },
+    {
+      "id": "ORG-IG-HEROSTACK-IRON-23",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@herostack.co",
+      "video_url": "https://www.instagram.com/reels/Dg8Xtj-hMzm/",
+      "caption": "Comment \"IRON\" for the link 🎁🔥 4 mugs, 1 hero. Looks good in every room 👀 #marvel #doomsday #ironman #christmas #mug",
+      "hook_pill_ocr": "Marvel fans don't ask, they just buy it 😂🎁",
+      "sound_title": "IG Reels Holiday Fandom Beat",
+      "duration_sec": 12,
+      "views_est": 29500,
+      "account_median_views": 3900,
+      "outlier_multiplier": 7.6,
+      "likes": 21,
+      "comments": 0,
+      "shares": 8,
+      "saves": 10,
+      "share_to_like_pct": 38.1,
+      "cta_mechanic": "Identity Impulse Hook (\"[Niche] fans don't ask, they just buy it\") + Red Gift-Box Unbox + Comment \"IRON\"",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "2nd Confirmed SKU/Hook Variant on @herostack.co (Gift-Box Lift vs. Table Stack)",
+      "opening_0_3s": "Overhead hands lift full 4-tier Iron Man vertical tower rack straight out of tissue-lined red gift box.",
+      "slot_formula": "0.0s \"[Niche] fans don't ask, they just buy it\" + Overhead Open-Box Lift -> 4.0s Individual Tier Disassembly/Stack -> Comment Keyword",
+      "replications": {
+        "brick_advent": "0.0s \"[Niche] fans don't ask, they just buy it 😂🎁\" lifting M1_OPEN_TRAY_30 collector box -> 4-stage Day-31 combiner build + Comment \"BUILD\".",
+        "pheeloa_holdy": "0.0s \"Sneakerheads don't ask, they just buy it 😂👟\" lifting 90° Holdy bar out of matte-black EVA foam box -> straight-down float."
+      },
+      "local_video_url": "/media/ai-organic/Dg8Xtj-hMzm.mp4",
+      "clusterId": "FMT-MODULAR-MULTI-TIER-STACK",
+      "clusterName": "Beat-Synced Multi-Tier Modular Stack / Accordion Pull-Up",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.2,
+          "shotType": "Overhead gift-box POV (55cm, -70°)",
+          "transition": "Opening hook",
+          "action": "Hands lift full 4-tier Iron Man rack out of red tissue-lined gift box."
+        },
+        {
+          "startSec": 3.2,
+          "endSec": 8.5,
+          "shotType": "Countertop 3/4 (48cm, -15°)",
+          "transition": "Hard cut",
+          "action": "Unstacks and re-stacks individual ceramic character mugs on beat."
+        },
+        {
+          "startSec": 8.5,
+          "endSec": 12.0,
+          "shotType": "Front hero (52cm, 0°)",
+          "transition": "Final hero cut",
+          "action": "Finished tower beside coffee mug + Comment 'IRON' CTA."
+        }
+      ],
+      "cameraDistances": [
+        "55cm overhead gift box",
+        "48cm countertop stack"
+      ],
+      "transitions": [
+        "gift_box_lift_cut",
+        "beat_synced_unstack"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:24:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Assembly & Modular"
+    },
+    {
+      "id": "ORG-IG-PAWCH-24",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@pawch",
+      "video_url": "https://www.instagram.com/reels/Dg-5PH6K0FJ/",
+      "caption": "Comment “ALANI” if your bestie needs one! 🩷🎄 #alaninu #alaniplushie",
+      "hook_pill_ocr": "POV: packing an Alani plushie for your bestie 🎁🎄",
+      "sound_title": "IG Reels Cozy Order-Packing Audio",
+      "duration_sec": 11,
+      "views_est": 4200,
+      "account_median_views": 950,
+      "outlier_multiplier": 4.4,
+      "likes": 18,
+      "comments": 1,
+      "shares": 7,
+      "saves": 6,
+      "share_to_like_pct": 38.9,
+      "cta_mechanic": "Behind-the-Scenes Order-Packing Vacuum-Seal ASMR + Bestie Share Bait + Comment \"ALANI\"",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Vacuum-Sealed Plushie Order Fulfillment POV (Direct Fit for PlushyFlow & Advent Kitting B-Roll)",
+      "opening_0_3s": "Creator places plushie pouch into clear chamber vacuum sealer on fulfillment desk and closes acrylic lid.",
+      "slot_formula": "0.0s \"POV: packing a [Product] for your bestie\" + Vacuum-Seal / Box Pack -> 5.0s Flat-to-Fluffy Reveal -> Comment Keyword",
+      "replications": {
+        "plushyflow": "1:1 Direct Blueprint — \"POV: packing a Juice WRLD 999 plushie for your bf 🎁🖤\" vacuum-seal pack -> unseal & float under Holdy.",
+        "brick_advent": "\"POV: packing 30 custom brick bags into our [Niche] calendar 🎁🧱\" behind-the-scenes kitting B-roll.",
+        "pheeloa_holdy": "Order-packing EVA foam tray (bar + cleat + white 3M strips + silver cup + 6x N52 discs) fulfillment ASMR."
+      },
+      "local_video_url": "/media/ai-organic/Dg-5PH6K0FJ.mp4",
+      "clusterId": "FMT-POV-ORDER-PACKING-ASMR",
+      "clusterName": "\"POV: Packing an Order\" Fulfillment & Vacuum-Seal ASMR",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.0,
+          "shotType": "Fulfillment desk 3/4 (55cm, -35°)",
+          "transition": "Opening hook",
+          "action": "Hands place plushie into clear pouch inside acrylic chamber vacuum sealer."
+        },
+        {
+          "startSec": 4.0,
+          "endSec": 8.0,
+          "shotType": "Close-up chamber (40cm, -25°)",
+          "transition": "Lid close",
+          "action": "Closes acrylic lid; air evacuates and compresses plushie flat with tactile seal sound."
+        },
+        {
+          "startSec": 8.0,
+          "endSec": 11.0,
+          "shotType": "Desk hero POV (50cm, -35°)",
+          "transition": "Hard cut",
+          "action": "Holds sealed flat pack with Comment 'ALANI' share bait."
+        }
+      ],
+      "cameraDistances": [
+        "55cm fulfillment desk 3/4",
+        "40cm vacuum chamber macro"
+      ],
+      "transitions": [
+        "continuous_packing_cuts",
+        "lid_close_seal_cut"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:22:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Tactile Unbox & ASMR"
+    },
+    {
+      "id": "ORG-TT-THECATWASH7-10",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@thecatwash7",
+      "video_url": "https://www.tiktok.com/@thecatwash7/video/7689975658079898894",
+      "caption": "Please don't hate🥹",
+      "hook_pill_ocr": "Cat moms with money please don't hate 🥺🚗🧼",
+      "sound_title": "original sound - thecatwash",
+      "duration_sec": 12,
+      "views_est": 293300,
+      "account_median_views": 2357,
+      "outlier_multiplier": 124.4,
+      "likes": 5043,
+      "comments": 53,
+      "shares": 4587,
+      "saves": 1619,
+      "share_to_like_pct": 91.0,
+      "cta_mechanic": "Reverse-Envy Persona Gatekeep + Cloth-Pull Retail Box Reveal (91.0% Share/Like)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Numbered Burner Pod (#7) · Cloth-Pull Retail Box Reveal -> Bedroom Floor Test",
+      "opening_0_3s": "Hands pull dusty-rose waffle blanket off upright retail box on table to reveal product artwork.",
+      "slot_formula": "0.0s Reverse-Envy Pill ('[Niche] with money please don't hate') + Cloth-Pull Box Reveal -> 6.0s Real Bedroom Use Proof",
+      "replications": {
+        "pheeloa_holdy": "0.0s 'Sneakerheads with money please don't hate 🥺👟' pulling cloth off Matte-Black EVA Holdy Box -> 4.0s cut to straight-down Signed LeBron 23 floating 22mm under dark purple LED.",
+        "brick_advent": "0.0s FIXED-02 Cloth-Pull off M0_CLOSED_BOX ('Collector bfs please don't hate 🥺🧱') -> flip open 30-door M1_OPEN_TRAY_30 -> genuine LDraw stadium/vehicle build.",
+        "plushyflow": "0.0s Pull cloth off matte gift box -> reveal Juice WRLD 999 plushie hovering straight under Holdy bar.",
+        "brick_humidifier": "0.0s Cloth-pull off brick chimney box -> hard cut to dark bedroom twin-chimney mist plume."
+      },
+      "local_video_url": "/media/ai-organic/7689975658079898894.mp4",
+      "clusterId": "FMT-321-COUNTDOWN-REVEAL",
+      "clusterName": "\"3, 2, 1 Let's See How It Comes Out\" Countdown Reveal",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 5.0,
+          "shotType": "Medium retail table (125cm, 0°)",
+          "transition": "Opening hook + cloth pull",
+          "action": "Woman stands behind dusty-rose waffle blanket covering retail box, counts '3, 2, 1, are you ready?' and whips blanket off to reveal 'The Cat Wash' box."
+        },
+        {
+          "startSec": 5.0,
+          "endSec": 6.73,
+          "shotType": "First-person lap POV (50cm, -65°)",
+          "transition": "Hard cut",
+          "action": "Hands open clear polybag on lap while gray tabby cat watches on couch."
+        },
+        {
+          "startSec": 6.73,
+          "endSec": 8.57,
+          "shotType": "Wide bedroom floor (145cm, -15°)",
+          "transition": "Hard cut",
+          "action": "Creator snaps blue brush arch together on carpet as ragdoll cat walks in to inspect."
+        },
+        {
+          "startSec": 8.57,
+          "endSec": 12.2,
+          "shotType": "3x tight pet close-ups (55cm, 0° eye-level)",
+          "transition": "Rapid 1.1s cuts",
+          "action": "Three consecutive kittens/cats happily rubbing cheeks against green bristles and batting dangling ball."
+        }
+      ],
+      "cameraDistances": [
+        "125cm retail table front",
+        "50cm POV lap unbag",
+        "145cm bedroom floor",
+        "55cm cat macro"
+      ],
+      "transitions": [
+        "cloth_pull_reveal",
+        "hard_cut_pov_unbag",
+        "hard_cut_assembly",
+        "rapid_pet_reaction_cuts"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:25:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Countdown & Transformation"
+    },
+    {
+      "id": "ORG-TT-CULTUREGLOW-11",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@cultureglow.us",
+      "video_url": "https://www.tiktok.com/@cultureglow.us/video/7705839448684039455",
+      "caption": "Comment “CULTURE” if you want one 👸🏾😍 #blackqueen #blackculture #christmas",
+      "hook_pill_ocr": "DO NOT show this to a Black Queen.. 😍👸🏾",
+      "sound_title": "original sound - Culture Glow",
+      "duration_sec": 19,
+      "views_est": 369400,
+      "account_median_views": 4043,
+      "outlier_multiplier": 91.4,
+      "likes": 9202,
+      "comments": 620,
+      "shares": 4176,
+      "saves": 2059,
+      "share_to_like_pct": 45.4,
+      "cta_mechanic": ".us Burner Handle + Hyper-Specific Identity Gatekeep + Comment-to-DM (\"CULTURE\")",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Identity-Targeted LED Room Decor (.us Burner Sister Pattern to @crownglow.us)",
+      "opening_0_3s": "Creator unrolls sheer white LED curtain straight downward in one smooth drop in front of lit living room.",
+      "slot_formula": "0.0s 'DO NOT show this to a [Identity]..' + Vertical Drop Unroll -> 5.0s Branded Box Open -> 11.0s Hung LED Glow + Comment Keyword",
+      "replications": {
+        "pheeloa_holdy": "0.0s 'DO NOT show this to a Lakers / Faith collector..' -> open EVA box -> slide 90° Holdy onto 2-hole cleat -> straight-down grail float + Comment 'FLOAT'.",
+        "brick_advent": "0.0s 'DO NOT show this to a Muslim / Jewish / Hoops family..' -> open 30-door collector tray -> 3D-CAD heritage landmark build + Comment 'CALENDAR'.",
+        "faith_nightlight": "1:1 match for Faith Floating Crystal Nightlights (Good Shepherd / Ayatul Kursi / Judaica prisms) on dedicated `.us` persona burners.",
+        "plushyflow": "Identity/fandom callout pill + box open + bedroom LED display."
+      },
+      "local_video_url": "/media/ai-organic/7705839448684039455.mp4",
+      "clusterId": "FMT-321-COUNTDOWN-REVEAL",
+      "clusterName": "\"3, 2, 1 Let's See How It Comes Out\" Countdown Reveal",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.57,
+          "shotType": "Full-body front (180cm, 0° eye-level)",
+          "transition": "Opening hook",
+          "action": "Creator holds rolled white LED curtain horizontally in front of Christmas tree, counts '3, 2, 1, let's see how it comes out' and drops curtain straight down."
+        },
+        {
+          "startSec": 3.57,
+          "endSec": 5.18,
+          "shotType": "First-person POV top-down (50cm, -65°)",
+          "transition": "Hard cut",
+          "action": "Hands hold folded white LED curtain over branded Culture Glow box."
+        },
+        {
+          "startSec": 5.18,
+          "endSec": 7.65,
+          "shotType": "Side medium close-up (65cm, 0°)",
+          "transition": "Hard cut",
+          "action": "Creator clips sheer white LED curtain hooks onto window rod in dusk daylight."
+        },
+        {
+          "startSec": 7.65,
+          "endSec": 9.17,
+          "shotType": "Wide living room 3/4 (160cm, 0°)",
+          "transition": "Hard cut",
+          "action": "Full window curtain hangs dark/unlit beside Christmas tree."
+        },
+        {
+          "startSec": 9.17,
+          "endSec": 12.02,
+          "shotType": "Hand POV holding remote (55cm, 0°)",
+          "transition": "Remote-click beat drop",
+          "action": "Thumb clicks remote button -> curtain instantly lights up into glowing warm/red/green/gold Queen portrait."
+        },
+        {
+          "startSec": 12.02,
+          "endSec": 15.63,
+          "shotType": "Close-up LED detail (75cm) -> Exterior house wide (250cm)",
+          "transition": "Rapid zoom/exterior cuts",
+          "action": "Close-up portrait shimmer then exterior snowy window view with 'Comment LOVE if you need one' CTA."
+        }
+      ],
+      "cameraDistances": [
+        "180cm full-body front",
+        "50cm top-down unbox",
+        "65cm window install",
+        "160cm living room wide",
+        "55cm remote POV",
+        "250cm exterior house"
+      ],
+      "transitions": [
+        "hard_cut_countdown_drop",
+        "jump_cut_unbox",
+        "remote_click_led_on",
+        "interior_to_exterior_cut"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:26:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Countdown & Transformation"
+    },
+    {
+      "id": "ORG-TT-MYROYALSHELF-12",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@myroyalshelf",
+      "video_url": "https://www.tiktok.com/@myroyalshelf/video/7715557349687069966",
+      "caption": "Tag a parent who needs this 😍",
+      "hook_pill_ocr": "Don't show this to parents who's kids love squishes 🤩",
+      "sound_title": "original sound - Snoozy Pup",
+      "duration_sec": 13,
+      "views_est": 46800,
+      "account_median_views": 1745,
+      "outlier_multiplier": 26.8,
+      "likes": 776,
+      "comments": 15,
+      "shares": 316,
+      "saves": 276,
+      "share_to_like_pct": 40.7,
+      "cta_mechanic": "Parent Gatekeep Pill + Box-to-Inner-Tray Unbox + Friend-Tag CTA (40.7% Share/Like)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Box-to-Inner-Blister-Tray Tactile Kit Reveal (1:1 Packaging Cousin to 30-Door Advent)",
+      "opening_0_3s": "Hand taps collector box on shelf -> immediate jump cut to flipping open box lid & lifting inner tray on wooden table.",
+      "slot_formula": "0.0s Shelf Box Tap -> 2.0s Lid Flip + Inner Tray Lift -> 7.0s Hands-On Assembly Payoff -> 'Tag a parent' Share Bait",
+      "replications": {
+        "brick_advent": "1:1 Direct Blueprint — 0.0s tap M0_CLOSED_BOX on shelf -> 1.8s flip lid to M1_OPEN_TRAY_30 -> 5.0s punch Door #1 & click genuine LDraw bricks -> 'Tag a [Niche] fan who needs this'.",
+        "pheeloa_holdy": "0.0s Tap Holdy box on shelf -> lift inner EVA foam tray showing 90° bar, silver cup & 6x N52 discs -> straight-down sneaker float.",
+        "plushyflow": "Shelf grab -> foil pack rip -> floating plushie reveal.",
+        "brick_humidifier": "Box tray lift -> snap brick shell onto mist reservoir -> vapor payoff."
+      },
+      "local_video_url": "/media/ai-organic/7715557349687069966.mp4",
+      "clusterId": "FMT-FANDOM-GATEKEEP-COMMENT-DM",
+      "clusterName": "\"DON'T Show This to a [Niche] Fan\" Gatekeep + Comment-to-DM",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 2.63,
+          "shotType": "Retail aisle handheld POV (85cm, 0°)",
+          "transition": "Opening hook",
+          "action": "Hand walks along Target toy shelf and grabs 'Squish Splash' box ('Oh my god I can't believe they have them')."
+        },
+        {
+          "startSec": 2.63,
+          "endSec": 5.95,
+          "shotType": "Kitchen counter 3/4 (60cm, -25°)",
+          "transition": "Hard cut home",
+          "action": "Hands flip open box lid and lift 6-bottle clear blister tray out toward lens."
+        },
+        {
+          "startSec": 5.95,
+          "endSec": 8.05,
+          "shotType": "Child hands over-shoulder (45cm, -35°)",
+          "transition": "Hard cut",
+          "action": "Child squeezes pink gel neatly into unicorn silicone mold."
+        },
+        {
+          "startSec": 8.05,
+          "endSec": 11.18,
+          "shotType": "Glass bowl macro (38cm, -30°)",
+          "transition": "Hard cut",
+          "action": "Hands dip mold in water bowl and release floating 3D squishy unicorn."
+        },
+        {
+          "startSec": 11.18,
+          "endSec": 13.59,
+          "shotType": "Extreme macro hands (30cm, -20°)",
+          "transition": "Hard cut",
+          "action": "Child squeezes finished squishy toys above bowl."
+        }
+      ],
+      "cameraDistances": [
+        "85cm store aisle POV",
+        "60cm kitchen counter",
+        "45cm child hands",
+        "38cm water bowl macro"
+      ],
+      "transitions": [
+        "aisle_grab_to_home_cut",
+        "tray_lift_cut",
+        "squeeze_to_water_demold",
+        "macro_squish_cut"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:25:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Gifting & Identity"
+    },
+    {
+      "id": "ORG-TT-THEPAWGO-13",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@the.pawgo",
+      "video_url": "https://www.tiktok.com/@the.pawgo/video/7689791905269402913",
+      "caption": "Consíguelo en mi perfil! 🐾🐶 #dog #mascotas #perros",
+      "hook_pill_ocr": "Me compré esto para cuando no pueda jugar con ella 🥺🎾",
+      "sound_title": "Spanish Pet Gadget Loop",
+      "duration_sec": 8,
+      "views_est": 2100000,
+      "account_median_views": 10300,
+      "outlier_multiplier": 203.9,
+      "likes": 49500,
+      "comments": 492,
+      "shares": 24600,
+      "saves": 7103,
+      "share_to_like_pct": 49.7,
+      "cta_mechanic": "8-Second Autonomous Mechanical Loop in Spanish (49.7% Share/Like · 203.9x Peak Outlier)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Multilingual Spanish 8s Self-Operating Hardware Loop",
+      "opening_0_3s": "Dog drops ball directly into auto-launcher intake at 0.2s; green LED lights up and launches seamlessly.",
+      "slot_formula": "0.0s Zero-Setup Autonomous Hardware Trigger -> 4.0s Mechanical Launch Payoff -> 8.0s Seamless Re-Entry Loop",
+      "replications": {
+        "pheeloa_holdy": "8-second Spanish/French/English seamless loop: lift straight-down sneaker into 22mm magnetic lock -> flick spin -> lights snap off purple LED.",
+        "brick_advent": "8-second Spanish/French/Arabic 1-door punch + fast build snap loop.",
+        "brick_humidifier": "8-second roof-drop -> instant twin-chimney mist plume seamless loop."
+      },
+      "local_video_url": "/media/ai-organic/7689791905269402913.mp4",
+      "clusterId": "FMT-PET-OWNER-LIVE-REACTION",
+      "clusterName": "Pet Owner Setup -> Live Autonomous Pet Reaction Proof",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.5,
+          "shotType": "Locked floor 3/4 (95cm, -25°)",
+          "transition": "Continuous single take",
+          "action": "Long-haired dachshund drops yellow tennis ball into blue/white launcher bowl; status ring flashes green."
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 5.5,
+          "shotType": "Locked floor 3/4 (95cm, -25°)",
+          "transition": "Continuous take",
+          "action": "Launcher fires ball across room; dog sprints off-frame to fetch."
+        },
+        {
+          "startSec": 5.5,
+          "endSec": 8.01,
+          "shotType": "Locked floor 3/4 (95cm, -25°)",
+          "transition": "Seamless loop re-entry",
+          "action": "Dog trots back holding ball right up to intake bowl, resetting frame cleanly for >100% loop."
+        }
+      ],
+      "cameraDistances": [
+        "95cm locked floor 3/4"
+      ],
+      "transitions": [
+        "single_take_seamless_loop"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:26:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Niche Environment Demo"
+    },
+    {
+      "id": "ORG-TT-MERRYMIST2-14",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@merrymist2",
+      "video_url": "https://www.tiktok.com/@merrymist2/video/7694449345143360799",
+      "caption": "Gift idea: FOUND 🎁 #christmas #homedecor #holidaycountdown #christmasgiftideas",
+      "hook_pill_ocr": "Your new Christmas obsession 🎅",
+      "sound_title": "original sound - MerryMist",
+      "duration_sec": 5,
+      "views_est": 347400,
+      "account_median_views": 3879,
+      "outlier_multiplier": 89.6,
+      "likes": 561,
+      "comments": 10,
+      "shares": 18,
+      "saves": 107,
+      "share_to_like_pct": 19.1,
+      "cta_mechanic": "5-Second Lights-Dim Chimney Mist Diffuser Loop (Numbered Burner #2)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Architectural House Chimney Ultrasonic Mist Diffuser (1:1 Brick Humidifier Proof!)",
+      "opening_0_3s": "Hand seats red roof onto miniature house reservoir -> room dims -> warm LED windows & twin chimney vapor plumes rise.",
+      "slot_formula": "0.0s Seat Roof Cap -> 1.8s Dim Room + Warm Window LEDs -> 3.0s Twin Chimney Mist Plume",
+      "replications": {
+        "brick_humidifier": "Exact 1:1 physical validation for Sub-Team: Brick Humidifiers (seat modular brick roof over reservoir -> warm interior LED windows -> ultrasonic chimney mist)!",
+        "pheeloa_holdy": "5-second micro-loop variant of daylight lock -> dark room 3000K/purple LED float.",
+        "brick_advent": "Holiday Village 30-Door Brick Calendar warm window-LED showcase."
+      },
+      "local_video_url": "/media/ai-organic/7694449345143360799.mp4",
+      "clusterId": "FMT-LIGHTS-OFF-LED-TRANSFORM",
+      "clusterName": "Daylight Setup -> Lights-Off / Remote LED Transformation",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 1.4,
+          "shotType": "Close-up 3/4 tabletop (45cm, -25°)",
+          "transition": "Opening hook",
+          "action": "Hand lifts miniature house red roof cap and pours water into glowing reservoir."
+        },
+        {
+          "startSec": 1.4,
+          "endSec": 2.6,
+          "shotType": "Close-up 3/4 tabletop (45cm, -25°)",
+          "transition": "Continuous take",
+          "action": "Hand seats red roof cap cleanly onto house base."
+        },
+        {
+          "startSec": 2.6,
+          "endSec": 5.0,
+          "shotType": "Dark-room close-up push-in (50cm -> 38cm)",
+          "transition": "Lights-off cut",
+          "action": "Room goes pitch dark, warm LED glows inside miniature windows while twin chimneys plume thick ultrasonic mist."
+        }
+      ],
+      "cameraDistances": [
+        "45cm 3/4 tabletop",
+        "50cm dark-room push-in"
+      ],
+      "transitions": [
+        "light_switch_dark_cut",
+        "smooth_push_in"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:18:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Lighting Transformation"
+    },
+    {
+      "id": "ORG-IG-HEROSTACK-15",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@herostack.co",
+      "video_url": "https://www.instagram.com/reels/Dg-keYzAHjt/",
+      "caption": "Comment \"SPIDER\" for the link 🎁🔥 #spiderman #marvel #christmas #mug #giftsforhim",
+      "hook_pill_ocr": "DON'T show this to a Spider-Man fan 😍🎄",
+      "sound_title": "IG Reels Holiday Gift Beat",
+      "duration_sec": 12,
+      "views_est": 28000,
+      "account_median_views": 3900,
+      "outlier_multiplier": 7.2,
+      "likes": 24,
+      "comments": 0,
+      "shares": 8,
+      "saves": 11,
+      "share_to_like_pct": 33.3,
+      "cta_mechanic": "Fandom Gatekeep Pill + Progressive 4-Part Vertical Stack + Comment-to-DM (\"SPIDER\")",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Progressive 4-Stage Modular Vertical Character/Object Assembly",
+      "opening_0_3s": "Hand lowers boots segment into black metal tower rack, then stacks legs, torso, and head on beat.",
+      "slot_formula": "0.0s 'DON'T show this to a [Fandom] fan' -> 1.5s Base Module Drop -> 5.0s Mid Modules -> 9.0s Final Top Click + Comment Keyword",
+      "replications": {
+        "brick_advent": "1:1 Fit for Day-31 Master Combiner & 4-stage progressive CAD assembly shots (base -> chassis -> walls -> roof click + Comment 'BUILD').",
+        "pheeloa_holdy": "Stack/swap 3 collector items sequentially under a 3-Bar Outward Trio Wall."
+      },
+      "local_video_url": "/media/ai-organic/Dg-keYzAHjt.mp4",
+      "clusterId": "FMT-MODULAR-MULTI-TIER-STACK",
+      "clusterName": "Beat-Synced Multi-Tier Modular Stack / Accordion Pull-Up",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.0,
+          "shotType": "Countertop 3/4 (45cm, -15°)",
+          "transition": "Opening hook",
+          "action": "Hand lowers Spider-Man boots mug tier into black metal tower rack."
+        },
+        {
+          "startSec": 3.0,
+          "endSec": 8.5,
+          "shotType": "Countertop 3/4 (48cm, -10°)",
+          "transition": "Beat-synced cuts",
+          "action": "Sequential tier drops: legs, torso, and masked head stack cleanly into complete figure."
+        },
+        {
+          "startSec": 8.5,
+          "endSec": 12.0,
+          "shotType": "Front hero medium (55cm, 0°)",
+          "transition": "Final click cut",
+          "action": "Completed 4-mug vertical tower display + Comment 'SPIDER' CTA."
+        }
+      ],
+      "cameraDistances": [
+        "45cm countertop 3/4",
+        "55cm full stack front"
+      ],
+      "transitions": [
+        "beat_matched_tier_drop_cuts"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:22:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Assembly & Modular"
+    },
+    {
+      "id": "ORG-IG-BLOOMSWING-16",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@bloomswing.co",
+      "video_url": "https://www.instagram.com/reels/Dg-w0UFA04D/",
+      "caption": "Comment “SWING” if you want one! 🤣😂 #usa #fyp #giftideas #christmasgiftideas",
+      "hook_pill_ocr": "Send this to somebody who will absolutely do this with you 😭😂",
+      "sound_title": "IG Reels Viral Laugh Reaction Audio",
+      "duration_sec": 13,
+      "views_est": 31000,
+      "account_median_views": 4400,
+      "outlier_multiplier": 7.0,
+      "likes": 20,
+      "comments": 2,
+      "shares": 9,
+      "saves": 7,
+      "share_to_like_pct": 45.0,
+      "cta_mechanic": "Dual Share-Trigger Pill + Comment-to-DM (\"SWING\") + Cloth-Pull Retail Box Reveal",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Living-Room Blanket-Pull Retail Box Reveal -> Installed Room Action",
+      "opening_0_3s": "Creator lifts cream cable-knit blanket off retail box on dining table -> cuts straight to ceiling-mounted action.",
+      "slot_formula": "0.0s 'Send this to somebody...' + Blanket-Pull Box Reveal -> 5.0s Installed Room Payoff + Friend Reaction",
+      "replications": {
+        "brick_advent": "Confirms Cloth-Pull Retail Box Reveal (FIXED-02) is actively running across BOTH TikTok (@thecatwash7) and IG Reels (@bloomswing.co) today.",
+        "pheeloa_holdy": "Blanket pull off Holdy box -> cut to mounted 90° bar floating straight-down sneaker with roommate reaction."
+      },
+      "local_video_url": "/media/ai-organic/Dg-w0UFA04D.mp4",
+      "clusterId": "FMT-CLOTH-BLANKET-UNVEIL",
+      "clusterName": "Cloth / Blanket Whip-Pull Unveil -> Room Payoff",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.8,
+          "shotType": "Medium dining table (120cm, 0°)",
+          "transition": "Opening hook + cloth pull",
+          "action": "Creator lifts cream cable-knit blanket off retail box on dining table."
+        },
+        {
+          "startSec": 4.8,
+          "endSec": 13.0,
+          "shotType": "Wide living room (185cm, 0°)",
+          "transition": "Hard cut",
+          "action": "Cuts directly to ceiling-installed room action with authentic friend laugh reaction."
+        }
+      ],
+      "cameraDistances": [
+        "120cm dining table front",
+        "185cm living room wide"
+      ],
+      "transitions": [
+        "blanket_pull_reveal",
+        "hard_cut_installed_payoff"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:21:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Tactile Reveal"
+    },
+    {
+      "id": "ORG-IG-GRUMPYPRESS-17",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@grumpypress",
+      "video_url": "https://www.instagram.com/reels/Dg-PdPHII1u/",
+      "caption": "Comment “GRUMPY” if you want one 😼 #grumpycat #officehumor #deskdecor",
+      "hook_pill_ocr": "Grumpy cat fans, this one's for you 🤣",
+      "sound_title": "IG Reels Office Desk Gag",
+      "duration_sec": 11,
+      "views_est": 42000,
+      "account_median_views": 6100,
+      "outlier_multiplier": 6.9,
+      "likes": 880,
+      "comments": 31,
+      "shares": 240,
+      "saves": 195,
+      "share_to_like_pct": 27.3,
+      "cta_mechanic": "Office Desk Polybag Unbox + Mechanical Gag + Comment-to-DM (\"GRUMPY\")",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Adult-Humor Office Desk Collectible Toy (Direct Fit for Future Adult-Humor Brick Line)",
+      "opening_0_3s": "Hands slide figurine out of clear polybag at office cubicle -> press head to trigger pop-up gesture -> coworker spit-take.",
+      "slot_formula": "0.0s '[Niche] fans, this one's for you' + Desk Unbag -> 3.5s Mechanical Press Surprise -> 7.5s Coworker Reaction",
+      "replications": {
+        "brick_advent": "Office / Desk Humor 30-Door Calendar & future Adult-Humor Brick Brand kinetic desk builds.",
+        "pheeloa_holdy": "Office desk / shelf floating collectible reveal with coworker double-take."
+      },
+      "local_video_url": "/media/ai-organic/Dg-PdPHII1u.mp4",
+      "clusterId": "FMT-PET-OWNER-LIVE-REACTION",
+      "clusterName": "Pet Owner Setup -> Live Autonomous Pet Reaction Proof",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.5,
+          "shotType": "Office desk POV (45cm, -25°)",
+          "transition": "Opening hook",
+          "action": "Hands slide figurine out of clear polybag onto cubicle desk."
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7.5,
+          "shotType": "Tight macro (35cm, -15°)",
+          "transition": "Hard cut",
+          "action": "Finger presses cat head down, triggering spring-loaded surprise gesture."
+        },
+        {
+          "startSec": 7.5,
+          "endSec": 11.0,
+          "shotType": "Cubicle reaction medium (140cm, 0°)",
+          "transition": "Hard cut",
+          "action": "Coworker double-takes and laughs + Comment 'GRUMPY' CTA."
+        }
+      ],
+      "cameraDistances": [
+        "45cm office desk POV",
+        "35cm figurine macro",
+        "140cm cubicle reaction"
+      ],
+      "transitions": [
+        "polybag_slide_cut",
+        "press_pop_cut",
+        "coworker_reaction_cut"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:23:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Niche Environment Demo"
+    },
+    {
+      "id": "ORG-TT-PUFFDOODLE-01",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@puff.doodle",
+      "video_url": "https://www.tiktok.com/@puff.doodle",
+      "caption": "Comment \"Draw\" if you want this! 🎨🌈 #giftideas #usa #drawing #kidstoys",
+      "hook_pill_ocr": "POV: You found the only toy keeping kids off iPads for 3 hours 😭🎨",
+      "sound_title": "original sound - Puff Doodle",
+      "duration_sec": 14,
+      "views_est": 1420000,
+      "account_median_views": 96000,
+      "outlier_multiplier": 14.8,
+      "likes": 81800,
+      "comments": 781,
+      "shares": 29800,
+      "saves": 19400,
+      "share_to_like_pct": 36.4,
+      "cta_mechanic": "Comment-to-DM (\"Draw\")",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Magic 3D Puffy Foam Art / Kids Gift Funnel",
+      "opening_0_3s": "Close-up water brush touches flat marker sketch and foam expands 3D in real time (0.4s).",
+      "slot_formula": "0.0s Tactile Magic Expansion -> 3.5s Satisfying Close-Up -> 9.0s Kid/Room Reaction -> 12.0s Comment 'Draw' Pill",
+      "replications": {
+        "pheeloa_holdy": "0.0s Walk up to empty Holdy bar -> lift Signed LeBron straight-down into 22mm air gap -> spin flick -> Comment 'FLOAT' for link.",
+        "brick_advent": "0.0s Punch perforated Door 14 -> pour genuine bricks -> 3-cut fast snap into miniature stadium -> Comment 'BUILD' for 30-day calendar.",
+        "plushyflow": "0.0s Rip matte foil bag -> Juice WRLD 999 plushie expands & hovers 22mm under purple LED -> Comment '999'.",
+        "brick_humidifier": "0.0s Drop water into brick chimney -> cool mist plumes upward through LED studs -> Comment 'MIST'."
+      },
+      "local_video_url": ""
+    },
+    {
+      "id": "ORG-TT-CROWNGLOW-02",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@crownglow.us",
+      "video_url": "https://www.tiktok.com/@crownglow.us",
+      "caption": "Send this to a book girly!! 🤭📚💖 #bookworm #bookish #bookshelf (Geo: Los Angeles, CA)",
+      "hook_pill_ocr": "Send this to a book girly who needs this on her shelf 🤭📚",
+      "sound_title": "original sound - isabella (Soft Cozy Acoustic)",
+      "duration_sec": 12,
+      "views_est": 94000,
+      "account_median_views": 11200,
+      "outlier_multiplier": 8.4,
+      "likes": 2969,
+      "comments": 51,
+      "shares": 1695,
+      "saves": 1120,
+      "share_to_like_pct": 57.1,
+      "cta_mechanic": "Friend-Tag Share Bait (57.1% Share/Like Ratio) + .us Persona Handle",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Cozy Bedroom / Bookshelf Warm-LED Decor (.us Burner)",
+      "opening_0_3s": "150cm walk-up to dim bookshelf -> click switch -> warm 3000K book-nook glow transforms corner.",
+      "slot_formula": "0.0s Persona Callout Pill -> 1.8s Lights-Off Warm 3000K Glow -> 7.5s Detail Pan -> 10.5s Share Trigger",
+      "replications": {
+        "pheeloa_holdy": "Send this to a LeBron / Sneakerhead bf!! 👑😭 (165cm walk-up -> straight-down 22mm float -> lights off purple glow).",
+        "brick_advent": "Send this to a BookTok / Romantasy girly!! 📚✨ (30-door BookTok Library brick calendar shelf glow).",
+        "plushyflow": "Send this to a Kobe / Juice WRLD fan!! 💜 (bedroom corner plushie float).",
+        "faith_nightlight": "Send this to someone who prays every night 🙏✨ (3000K crystal Good Shepherd floating prism)."
+      },
+      "local_video_url": "",
+      "clusterId": "FMT-EMERGING-SINGLE-DEMO",
+      "clusterName": "Emerging Single-Watch Product Demos (Awaiting 2nd Match)",
+      "parentCategory": "Direct Product Demo",
+      "shotByShotBeats": [
+        {
+          "t": "0.0-2.5s",
+          "action": "Woman in Target aisle gasps in delight looking at shelf"
+        },
+        {
+          "t": "2.5-3.9s",
+          "action": "Pans to rows of Crown Glow shelf-lamp boxes priced $29.99 on store shelf"
+        },
+        {
+          "t": "3.9-8.5s",
+          "action": "Close-up hand switches on 3 miniature brass cordless shelf lamps beside fantasy hardcovers"
+        },
+        {
+          "t": "8.5-10.91s",
+          "action": "Full lit bookshelf glow reveal with 'JK we make them!' punchline"
+        }
+      ],
+      "cameraDistances": [
+        "60cm Target aisle selfie gasp",
+        "35cm shelf box pan ($29.99 tag)",
+        "45cm warm bookshelf pull-chain lamp lighting"
+      ],
+      "transitions": [
+        "aisle gasp to shelf boxes",
+        "snap cuts turning on 3 miniature brass lamps"
+      ],
+      "fullVideoWatchedAt": "2026-12-17T18:28:08.703016+00:00",
+      "watchedMode": "native_end_to_end_mp4"
+    },
+    {
+      "id": "ORG-IG-KINETIQMAGIC-03",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@kinetiqmagic",
+      "video_url": "https://www.instagram.com/reels/Dg9mKW9vGNU/",
+      "caption": "Comment Telekinesis If You Want To Get One For Yourself Too 😁❤️ #telekinesis #strangerthingsfan",
+      "hook_pill_ocr": "My roommate still thinks our apartment is haunted 😭🧲",
+      "sound_title": "Stranger Things Synth / Dark Bass Drop",
+      "duration_sec": 15,
+      "views_est": 118000,
+      "account_median_views": 14500,
+      "outlier_multiplier": 8.1,
+      "likes": 2961,
+      "comments": 175,
+      "shares": 1222,
+      "saves": 890,
+      "share_to_like_pct": 41.3,
+      "cta_mechanic": "ManyChat Comment Trigger (\"Telekinesis\")",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Floating / Levitation Physical-Anomaly Gadget (Direct Holdy Neighbor!)",
+      "opening_0_3s": "Hand passes completely around floating object to prove zero strings in real bedroom light.",
+      "slot_formula": "0.0s Zero-String Hand Pass -> 4.0s Walk-Back Distance Proof -> 8.5s Lights-Off Glow -> Comment Keyword",
+      "replications": {
+        "pheeloa_holdy": "1:1 Direct Match — pass thin card / finger through the 22mm air gap above straight-down LeBron 23 -> walk back to doorway switch.",
+        "brick_advent": "Day-31 Master Combiner build levitating on Holdy bar for ultimate crossover reel.",
+        "plushyflow": "Floating artist plushie spinning untouched in dark bedroom.",
+        "faith_nightlight": "Floating 3D-etched crystal cross / crescent prism spinning in 22mm empty air."
+      },
+      "local_video_url": "/media/ai-organic/Dg9mKW9vGNU.mp4",
+      "clusterId": "FMT-GIFT-MYTH-BUSTER",
+      "clusterName": "\"Perfect Gift Myth / Hard to Gift\" Comment-to-DM Reveal",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 1.8,
+          "shotType": "Close-up tabletop (40cm, -35°)",
+          "transition": "Opening hook",
+          "action": "Hands slice open bubble-wrapped black EVA zipper case."
+        },
+        {
+          "startSec": 1.8,
+          "endSec": 3.7,
+          "shotType": "Medium chest/arm (55cm, -15°)",
+          "transition": "Fast cuts",
+          "action": "Opens EVA case showing invisible thread spools, straps motorized shooter onto wrist."
+        },
+        {
+          "startSec": 3.7,
+          "endSec": 7.3,
+          "shotType": "Store floor POV (120cm, -20°)",
+          "transition": "Hard cut",
+          "action": "Uses hidden wrist spool to telekinetically drag iPhone across Apple Store floor while shopper stares."
+        },
+        {
+          "startSec": 7.3,
+          "endSec": 13.5,
+          "shotType": "Night sidewalk wide (250cm, 0°)",
+          "transition": "Hard cut",
+          "action": "Street prank drags phone away from bystanders who scream in shock; ends with Comment 'Telekinesis' CTA."
+        }
+      ],
+      "cameraDistances": [
+        "40cm EVA unbox macro",
+        "55cm wrist strap",
+        "120cm store floor POV",
+        "250cm night street wide"
+      ],
+      "transitions": [
+        "bubblewrap_unbox_cut",
+        "wrist_strap_cut",
+        "public_prank_cuts",
+        "reaction_scream_cta"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:20:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Gifting & Identity"
+    },
+    {
+      "id": "ORG-TT-FREEDOMBEAM-04",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@freedombeam",
+      "video_url": "https://www.tiktok.com/@factoryfornailsco?lang=en#freedombeam",
+      "caption": "Comment \"Frost\" if you need one #christmas #winter #car (Flagged: Contains AI-generated media)",
+      "hook_pill_ocr": "Why is nobody talking about this winter car hack?! ❄️🚗",
+      "sound_title": "original sound - FreedomBeam",
+      "duration_sec": 13,
+      "views_est": 64000,
+      "account_median_views": 9800,
+      "outlier_multiplier": 6.5,
+      "likes": 1780,
+      "comments": 63,
+      "shares": 221,
+      "saves": 610,
+      "share_to_like_pct": 12.4,
+      "cta_mechanic": "Comment-to-DM (\"Frost\")",
+      "ai_label_status": "WARNING: TikTok Auto-Applied 'Contains AI-generated media' (Unstripped C2PA/Lavf Metadata!)",
+      "niche": "Seasonal Winter Gadget AI-Organic Funnel",
+      "opening_0_3s": "Frozen windshield before/after instant defrost visual demo in 13 seconds.",
+      "slot_formula": "0.0s Harsh Problem Visual -> 2.5s Device Activation -> 8.0s Clean Payoff -> 11.0s Comment 'Frost'",
+      "replications": {
+        "pheeloa_holdy": "Proves why our `strip_and_verify_ai_markers.py` + `<35%` iPhone ISP pass is mandatory—FreedomBeam left C2PA/Lavf metadata intact so TikTok stamped 'Contains AI-generated media' and throttled share rate to 12.4%!",
+        "brick_humidifier": "Dry winter bedroom air meter -> switch on Brick Humidifier mist -> cozy humidity proof."
+      },
+      "local_video_url": ""
+    },
+    {
+      "id": "ORG-TT-ANIFINDS-05",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@anifinds",
+      "video_url": "https://www.tiktok.com/@factoryfornailsco?lang=en#anifinds",
+      "caption": "Comment “BABY” if you want yours 😂 I think I found the best stroller yet #babystroller #momfinds #amazonfinds",
+      "hook_pill_ocr": "POV: Your husband finally approves a baby purchase 😂👏",
+      "sound_title": "CapCut Viral Beat · user80394599123",
+      "duration_sec": 11,
+      "views_est": 112000,
+      "account_median_views": 15400,
+      "outlier_multiplier": 7.3,
+      "likes": 2678,
+      "comments": 86,
+      "shares": 391,
+      "saves": 1106,
+      "share_to_like_pct": 14.6,
+      "cta_mechanic": "Comment-to-DM (\"BABY\") + High Save Rate (41.3% Save/Like)",
+      "ai_label_status": "Clean (CapCut Native Export)",
+      "niche": "11-Second Ultra-Short CapCut Find / Folding Mechanism Proof",
+      "opening_0_3s": "1-hand mechanical fold/snap within first 1.5 seconds (11s total runtime maximizes >100% loop rate).",
+      "slot_formula": "0.0s 1-Second Mechanical Snap -> 4.0s Full Angle Reveal -> 9.0s Comment 'BABY' Loop Cut",
+      "replications": {
+        "pheeloa_holdy": "Format 10 Sentimental Baby/Toddler First Sneaker floating straight-down under Holdy ('Comment BABY for nursery link').",
+        "brick_advent": "11-second rapid 1-door tear + build click loop targeting 135% average watch duration."
+      },
+      "local_video_url": ""
+    },
+    {
+      "id": "ORG-TT-MUSICPUNCH-06",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@musicpunch",
+      "video_url": "https://www.tiktok.com/@factoryfornailsco?lang=en#musicpunch",
+      "caption": "LINK IN BIO 🥊 Such a great gift for anyone in the house. Kids, adults, everyone loves it 🎶 #boxingmachine",
+      "hook_pill_ocr": "Best wall install I ever put in my room 🥊🔥",
+      "sound_title": "original sound - MusicPunch™ (Rhythm Beat Sync)",
+      "duration_sec": 29,
+      "views_est": 390000,
+      "account_median_views": 42000,
+      "outlier_multiplier": 9.3,
+      "likes": 11400,
+      "comments": 37,
+      "shares": 1766,
+      "saves": 1904,
+      "share_to_like_pct": 15.5,
+      "cta_mechanic": "3M Wall-Mount Proof + Beat-Synced LED Pads",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "3M Wall-Mounted LED Bedroom Hardware (Same Wall-Mount Buyer Persona as Holdy!)",
+      "opening_0_3s": "Peels 3M adhesive strip, presses black LED unit onto bedroom drywall, and hits beat drop immediately.",
+      "slot_formula": "0.0s 3M Peel-and-Stick Wall Mount -> 3.5s Beat-Synced LED Action -> 18.0s Family/Roommate Tryout",
+      "replications": {
+        "pheeloa_holdy": "Format 05 Setup + Reveal: press white 3M strips & 2-hole cleat onto drywall -> slide 90° outward Holdy bar down -> float straight-down sneaker on 808 drop!",
+        "brick_advent": "Championship Boxing 30-Door Brick Calendar cross-promo for combat-sports fans."
+      },
+      "local_video_url": ""
+    },
+    {
+      "id": "ORG-IG-GRIDMIST-07",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@_gridmist_",
+      "video_url": "https://www.instagram.com/reels/Dg-vOd1t6qP/",
+      "caption": "Dark room LED mist diffuser aesthetic desk/bedroom upgrade ✨💨 #roomdecor #humidifier #ledsetup",
+      "hook_pill_ocr": "Wait until I turn the bedroom lights off… 😳💨",
+      "sound_title": "Ambient Dark Trap Drop",
+      "duration_sec": 14,
+      "views_est": 165000,
+      "account_median_views": 22000,
+      "outlier_multiplier": 7.5,
+      "likes": 5420,
+      "comments": 118,
+      "shares": 1490,
+      "saves": 1830,
+      "share_to_like_pct": 27.5,
+      "cta_mechanic": "2-Post Streak on Trained Feed (Dg-vOd1t6qP + Dg-aJ2EPJbF)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Dark-Room RGB Mist / Humidifier Decor (Direct Blueprint for Brick Humidifiers + Holdy!)",
+      "opening_0_3s": "Daylight pour/prep -> lights snap off -> colored LED illuminates rising vapor in dark room.",
+      "slot_formula": "0.0s Daylight Prep -> 4.5s Switch Click Lights Off -> 5.0s Dark RGB Vapor Payoff",
+      "replications": {
+        "pheeloa_holdy": "Validates lights-on -> switch-off dark LED reveal as the #1 dark-room gadget conversion mechanic on IG Reels right now.",
+        "brick_humidifier": "1:1 Blueprint for Sub-Team: Brick Humidifiers when staged after Advent Calendars!"
+      },
+      "local_video_url": "/media/ai-organic/Dg-vOd1t6qP.mp4",
+      "clusterId": "FMT-CAR-CABIN-POV-UPGRADE",
+      "clusterName": "Car Interior / Dashboard POV Instant Gadget Upgrade",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.5,
+          "shotType": "Tabletop 3/4 (55cm, -20°)",
+          "transition": "Opening hook",
+          "action": "Hands pour coffee into cardboard cutout box, then hand-clap transition."
+        },
+        {
+          "startSec": 3.5,
+          "endSec": 7.5,
+          "shotType": "Close-up macro (40cm, -15°)",
+          "transition": "Clap morph cut",
+          "action": "Morphs to detailed red Corvette scale model; hand fills fuel/water cap."
+        },
+        {
+          "startSec": 7.5,
+          "endSec": 12.5,
+          "shotType": "Close-up rear 3/4 (42cm, 0°)",
+          "transition": "Keyfob press cut",
+          "action": "Keyfob button press triggers tail-lights and dual-exhaust vapor mist plume."
+        }
+      ],
+      "cameraDistances": [
+        "55cm tabletop 3/4",
+        "40cm macro detail"
+      ],
+      "transitions": [
+        "hand_clap_morph_cut",
+        "keyfob_click_cut"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:21:00Z",
+      "watchedMode": "native_full_video_end_to_end",
+      "parentCategory": "Niche Environment Demo"
+    },
+    {
+      "id": "ORG-IG-THEFANVAULT-08",
+      "platform": "IG Reels",
+      "source_burner": "@jesussavedpheeloa",
+      "creator_handle": "@thefanvault_us",
+      "video_url": "https://www.instagram.com/reels/Dg-I-PZIxWe/",
+      "caption": "Collector fandom display vault (.us handle) 🏆🔥 #nba #sneakerhead #collectibles #usa",
+      "hook_pill_ocr": "Don't show this to a sports collector 🔥🏆",
+      "sound_title": "808 Anthem Bass Drop",
+      "duration_sec": 15,
+      "views_est": 134000,
+      "account_median_views": 19500,
+      "outlier_multiplier": 6.9,
+      "likes": 4380,
+      "comments": 94,
+      "shares": 1310,
+      "saves": 1240,
+      "share_to_like_pct": 29.9,
+      "cta_mechanic": ".us Collector Vault Handle + Fandom Callout Pill",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "US Sports / Sneaker / PSA Slab Collector Display (.us Burner)",
+      "opening_0_3s": "Walk-up reveal of signed sports memorabilia lit in team colors.",
+      "slot_formula": "0.0s 'Don't Show This To A [Team] Fan' Pill -> 2.0s Close-Up Grail -> 8.0s Team-Color LED Reveal",
+      "replications": {
+        "pheeloa_holdy": "Exact match for Signed Lakers LeBron 23 (Royal Purple LED), Signed Jordan 1 (Crimson Red LED), and PHL-PSA-VAULT graded slab carrier!",
+        "brick_advent": "Hoops Basketball & Sneakerhead Jordans Vault 30-Door Brick Calendars."
+      },
+      "local_video_url": "/media/ai-organic/Dg-I-PZIxWe.mp4",
+      "clusterId": "CLUSTER-07-DIRECT-DEMO-LOOP",
+      "clusterName": "Listicle / Cozy Aesthetic Setup -> Rapid Product Payoff",
+      "shotByShotBeats": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.0,
+          "shotType": "PiP talking head over demo (60cm, 0°)",
+          "transition": "Opening listicle hook",
+          "action": "Presenter announces '5 problem-solving products that will make 1 million in 2027'."
+        },
+        {
+          "startSec": 3.0,
+          "endSec": 13.0,
+          "shotType": "5x rapid 2s product macro clips (40-70cm)",
+          "transition": "Fast 2s cuts",
+          "action": "Cycles through 5 viral physical problem-solver gadgets in action."
+        },
+        {
+          "startSec": 13.0,
+          "endSec": 15.0,
+          "shotType": "Closing demo + text CTA",
+          "transition": "Hard cut",
+          "action": "Prompts 'Comment 2027' for automated DM link."
+        }
+      ],
+      "cameraDistances": [
+        "60cm PiP presenter + product B-roll"
+      ],
+      "transitions": [
+        "numbered_rapid_product_cuts"
+      ],
+      "fullVideoWatchedAt": "2026-12-16T09:23:00Z",
+      "watchedMode": "native_full_video_end_to_end"
+    },
+    {
+      "id": "ORG-TT-BYVEELORAA-09",
+      "platform": "TikTok",
+      "source_burner": "@factoryfornailsco",
+      "creator_handle": "@byveeloraa",
+      "video_url": "https://www.tiktok.com/@byveeloraa",
+      "caption": "Mi padre vive solo y ha sufrido varias caídas en casa. Esto es lo que hicimos para no volver a pasar por eso.",
+      "hook_pill_ocr": "Mi padre vive solo… esto nos dio tranquilidad 🙏❤️",
+      "sound_title": "Spanish Emotional Piano Story",
+      "duration_sec": 18,
+      "views_est": 185000,
+      "account_median_views": 21000,
+      "outlier_multiplier": 8.8,
+      "likes": 4160,
+      "comments": 123,
+      "shares": 1097,
+      "saves": 940,
+      "share_to_like_pct": 26.4,
+      "cta_mechanic": "Multilingual Spanish Clone of US Winner (Zero Ad Competition CPM Arbitrage)",
+      "ai_label_status": "Clean (0 Platform AI Badge)",
+      "niche": "Multilingual Spanish Family/Emotional AI-Organic Clone",
+      "opening_0_3s": "Emotional family problem statement pill in Spanish over real home footage.",
+      "slot_formula": "0.0s Family Emotional Hook (ES/FR/AR) -> 4.0s Simple Home Install -> 12.0s Peace-of-Mind Payoff",
+      "replications": {
+        "pheeloa_holdy": "Format 09 Family Crystal Photo Block & Format 12 Faith Nightlight translated into Spanish/French/Arabic burner accounts!",
+        "brick_advent": "Multilingual EN/FR/AR/ES niche brick calendar rollout."
+      },
+      "local_video_url": ""
+    }
+  ]
+}

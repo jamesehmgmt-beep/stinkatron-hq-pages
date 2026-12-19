@@ -144,9 +144,79 @@
       padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
       display: none; z-index: 50;
     }
+    .subtab-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .pill-btn {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { color: var(--ink); border-color: #CBD5E1; }
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .cluster-stack { display: flex; flex-direction: column; gap: 16px; }
+    .cluster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .formula-callout {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .beat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .beat-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .beat-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--blue-bg);
+      border: 1px solid #C7D2FE;
+      border-radius: 6px;
+      padding: 2px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .beat-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .beat-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
     @media (max-width: 960px) {
       .metrics, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .topbar { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      .wrap { padding: 16px 12px; }
+      .beat-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -188,11 +258,23 @@
       liveApi: isLocalStudio,
       formats: null,
       dna: null,
+      clustersData: null,
+      radarView: "clusters", // clusters | dna
+      clusterFilter: "all",
       concepts: [],
       factory: null,
       motion: null,
       search: "",
     };
+
+    try {
+      const sp = new URLSearchParams(location.search);
+      const qTab = sp.get("tab");
+      if (qTab && ["formats", "factory", "radar", "motion"].includes(qTab)) {
+        state.tab = qTab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === qTab));
+      }
+    } catch {}
 
     const ttLink = document.getElementById("trendtrackLink");
     if (isLocalStudio) {
@@ -248,10 +330,20 @@
         document.getElementById("modeBadge").textContent = "Live on stinkatron.com";
       }
 
+      try {
+        const clRes = await fetch("./organic-format-clusters.json?v=" + Date.now());
+        if (clRes.ok) state.clustersData = await clRes.json();
+      } catch (_) {}
+
       document.getElementById("kpiSkills").textContent = state.formats?.skills_count || 0;
       document.getElementById("kpiVariants").textContent = state.factory?.rendered_count || 0;
-      document.getElementById("kpiDna").textContent = state.dna?.count || 0;
-      document.getElementById("kpiDnaSub").textContent = `${state.dna?.speech_decoded_count || 0} speech · ${state.dna?.cuts_decoded_count || 0} cut-maps`;
+      const clSummary = state.clustersData?.summary;
+      document.getElementById("kpiDna").textContent = clSummary
+        ? `${clSummary.totalFormatClusters} Clusters`
+        : (state.dna?.count || 0);
+      document.getElementById("kpiDnaSub").textContent = clSummary
+        ? `${clSummary.totalVideosWatchedEndToEnd} full-video watched · 0 MP4s stored`
+        : `${state.dna?.speech_decoded_count || 0} speech · ${state.dna?.cuts_decoded_count || 0} cut-maps`;
       render();
     }
 
@@ -393,48 +485,165 @@
       `;
     }
 
+    function normalizeCreativeBeats(rawBeats) {
+      return (Array.isArray(rawBeats) ? rawBeats : []).map((b, idx) => {
+        if (typeof b === "string") return { time: `Shot ${idx + 1}`, action: b, shotType: "", transition: "" };
+        const t = b.time || b.timestamp || (b.startSec !== undefined && b.endSec !== undefined ? `${b.startSec}s–${b.endSec}s` : `Shot ${idx + 1}`);
+        return {
+          time: String(t),
+          action: String(b.action || b.visual || b.description || ""),
+          shotType: String(b.shotType || b.cameraDistance || b.camera || ""),
+          transition: String(b.transition || ""),
+        };
+      });
+    }
+
     function renderRadar() {
+      const clustersAll = state.clustersData?.clusters || [];
+      const clSummary = state.clustersData?.summary || {};
+      const q = (state.search || "").trim().toLowerCase();
+
+      const filteredClusters = clustersAll
+        .filter(cl => state.clusterFilter === "all" || cl.clusterId === state.clusterFilter)
+        .map(cl => {
+          const vids = (cl.videos || []).filter(v => {
+            if (!q) return true;
+            const btxt = (v.shotByShotBeats || []).map(b => `${b.action || ""} ${b.shotType || ""} ${b.transition || ""}`).join(" ");
+            return `${cl.clusterName} ${cl.archetype} ${v.creatorHandle} ${v.hookText} ${v.slotFormula} ${btxt}`.toLowerCase().includes(q);
+          });
+          return { ...cl, videos: vids };
+        })
+        .filter(cl => cl.videos.length > 0);
+
       const items = (state.dna?.items || []).filter(it => {
-        if (!state.search) return true;
-        const q = state.search.toLowerCase();
+        if (!q) return true;
         return (it.creator_handle + " " + it.viral_product_detected + " " + it.spoken_transcript + " " + it.hook_pill_ocr + " " + it.core_angle).toLowerCase().includes(q);
       });
       const prods = state.dna?.viral_products || [];
+
       return `
         <div class="card" style="margin-bottom:18px;">
-          <div class="section-head"><h2>Viral Products &amp; AI-Organic Hooks Detected (${prods.length})</h2><span class="pill pill-green">Decode-and-Drop JSON DNA</span></div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            ${prods.map(p => `<span class="pill"><strong>${esc(p.product)}</strong>&nbsp;· ${p.peak_outlier}x peak · ${p.avg_share_like}% S/L</span>`).join("")}
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2>Organic Format Clusters &amp; Viral DNA Radar</h2>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">
+                ${clustersAll.length} repeatable format clusters · ${clSummary.totalVideosWatchedEndToEnd || 0} videos watched end-to-end · 0 stored MP4s needed (exact shot-by-shot beats)
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="pill-btn ${state.radarView === "clusters" ? "active" : ""}" data-radar-view="clusters">Grouped Format Clusters (${clustersAll.length})</button>
+              <button type="button" class="pill-btn ${state.radarView === "dna" ? "active" : ""}" data-radar-view="dna">Decoded DNA Cards (${(state.dna?.items || []).length})</button>
+              <button type="button" class="btn" id="btnRefreshClusters">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${state.radarView === "clusters" ? `
+                <button type="button" class="pill-btn ${state.clusterFilter === "all" ? "active" : ""}" data-cl-filter="all">All Clusters (${clustersAll.length})</button>
+                ${clustersAll.map(cl => `
+                  <button type="button" class="pill-btn ${state.clusterFilter === cl.clusterId ? "active" : ""}" data-cl-filter="${esc(cl.clusterId)}">${esc(cl.clusterName.split(/\s*(?:->|→)\s*/)[0].trim())} (${cl.videoCount})</button>
+                `).join("")}
+              ` : prods.map(p => `<span class="pill"><strong>${esc(p.product)}</strong>&nbsp;· ${p.peak_outlier}x · ${p.avg_share_like}% S/L</span>`).join("")}
+            </div>
+            <input type="text" id="dnaSearch" value="${esc(state.search)}" placeholder="Search clusters, shot beats, hooks, or creators..." style="max-width:320px;">
           </div>
         </div>
 
-        <div class="section-head">
-          <h2>Decoded Creative DNA (${items.length})</h2>
-          <input type="text" id="dnaSearch" value="${esc(state.search)}" placeholder="Filter by product, spoken word, hook, or angle..." style="max-width:340px;">
-        </div>
+        ${state.radarView === "clusters" ? `
+          <div class="cluster-stack">
+            ${filteredClusters.length ? filteredClusters.map(cl => `
+              <section class="cluster-card">
+                <div class="section-head" style="margin-bottom:0;align-items:flex-start;">
+                  <div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                      <span class="pill pill-accent">${esc(cl.clusterId)}</span>
+                      <span class="pill pill-green">${cl.videos.length} ${cl.videos.length === 1 ? "Video" : "Videos"}</span>
+                      ${cl.avgOutlierMultiplier ? `<span class="pill">Avg ${cl.avgOutlierMultiplier}x Outlier</span>` : ""}
+                      ${cl.avgDurationSec ? `<span class="pill">Avg ${cl.avgDurationSec}s</span>` : ""}
+                    </div>
+                    <h2 style="font-size:16.5px;">${esc(cl.clusterName)}</h2>
+                  </div>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;max-width:460px;justify-content:flex-end;">
+                    ${(cl.commonTransitions || []).slice(0, 3).map(t => `<span class="pill pill-accent">Cut: ${esc(String(t).replace(/_/g, " "))}</span>`).join("")}
+                    ${(cl.cameraDistanceBands || []).slice(0, 3).map(d => `<span class="pill">Lens: ${esc(d)}</span>`).join("")}
+                  </div>
+                </div>
 
-        <div class="grid-3">
-          ${items.map(it => `
-            <div class="card dna-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <strong>${esc(it.creator_handle)}</strong>
-                <span class="pill pill-accent">${it.outlier_multiplier}x · ${it.share_to_like_pct}% S/L</span>
+                <div class="formula-callout">
+                  ${cl.repeatableSlotFormula ? `<div><strong>Slot Formula:</strong> ${esc(cl.repeatableSlotFormula)}</div>` : ""}
+                  ${cl.pheeloaReplicationBlueprint ? `<div style="margin-top:5px;color:var(--muted);"><strong>Pheeloa 1:1 Adaptation:</strong> ${esc(cl.pheeloaReplicationBlueprint)}</div>` : ""}
+                </div>
+
+                <div class="grid-3">
+                  ${cl.videos.map(v => {
+                    const beats = normalizeCreativeBeats(v.shotByShotBeats);
+                    return `
+                      <article class="card" style="padding:14px;display:flex;flex-direction:column;gap:9px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <strong>${esc(v.creatorHandle)} <span style="font-weight:500;color:var(--muted);">· ${esc(v.platform)}</span></strong>
+                          <span class="pill pill-green">${v.outlierMultiplier}x · ${v.durationSec}s</span>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                          <span class="pill pill-accent">${beats.length} Shot Beats</span>
+                          <span class="pill">0 Stored MP4</span>
+                        </div>
+                        ${v.hookText ? `<div style="padding:8px 10px;border-radius:8px;background:var(--canvas);border:1px solid var(--border);font-size:12.5px;font-weight:600;">“${esc(v.hookText)}”</div>` : ""}
+                        <ol class="beat-list">
+                          ${beats.map(bt => `
+                            <li class="beat-row">
+                              <span class="beat-time">${esc(bt.time)}</span>
+                              <div>
+                                <div style="font-weight:500;color:var(--ink);">${esc(bt.action)}</div>
+                                ${(bt.shotType || bt.transition) ? `
+                                  <div class="beat-tags">
+                                    ${bt.shotType ? `<span class="beat-tag">${esc(bt.shotType)}</span>` : ""}
+                                    ${bt.transition ? `<span class="beat-tag">${esc(bt.transition)}</span>` : ""}
+                                  </div>
+                                ` : ""}
+                              </div>
+                            </li>
+                          `).join("")}
+                        </ol>
+                        <div style="margin-top:auto;padding-top:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                          <span style="font-size:11.5px;color:var(--subtle);">${esc(v.id)}</span>
+                          ${v.videoUrl ? `<a class="btn" style="padding:5px 10px;font-size:12px;" href="${esc(v.videoUrl)}" target="_blank" rel="noopener">Source Video ↗</a>` : ""}
+                        </div>
+                      </article>
+                    `;
+                  }).join("")}
+                </div>
+              </section>
+            `).join("") : `
+              <div class="card" style="text-align:center;color:var(--muted);padding:28px;">
+                ${clustersAll.length ? "No format clusters match your search." : "Format clusters are loading or queued — click Refresh or switch to Decoded DNA Cards."}
               </div>
-              ${it.storyboard_thumb_url ? `<img class="dna-strip" src="${esc(it.storyboard_thumb_url)}" alt="Storyboard" loading="lazy">` : ""}
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <span class="pill pill-green">${esc(it.viral_product_detected)}</span>
-                <span class="pill">${it.cuts_count} cuts · ${it.duration_sec}s</span>
-                ${it.has_lights_off_drop ? `<span class="pill pill-accent">Lights-Off @ ${it.lights_off_sec}s</span>` : ""}
+            `}
+          </div>
+        ` : `
+          <div class="grid-3">
+            ${items.map(it => `
+              <div class="card dna-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong>${esc(it.creator_handle)}</strong>
+                  <span class="pill pill-accent">${it.outlier_multiplier}x · ${it.share_to_like_pct}% S/L</span>
+                </div>
+                ${it.storyboard_thumb_url ? `<img class="dna-strip" src="${esc(it.storyboard_thumb_url)}" alt="Storyboard" loading="lazy">` : ""}
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="pill pill-green">${esc(it.viral_product_detected)}</span>
+                  <span class="pill">${it.cuts_count} cuts · ${it.duration_sec}s</span>
+                  ${it.has_lights_off_drop ? `<span class="pill pill-accent">Lights-Off @ ${it.lights_off_sec}s</span>` : ""}
+                </div>
+                <div style="font-size:12.5px;"><strong>Hook Pill:</strong> ${esc(it.hook_pill_ocr || "(visual hook)")}</div>
+                <div class="transcript-box"><strong>Whisper (${esc(it.spoken_language)}):</strong> ${esc(it.spoken_transcript || "(music / non-verbal audio)")}</div>
+                <div style="font-size:12px;color:var(--muted);"><strong>Holdy Remix:</strong> ${esc(it.remix_holdy)}</div>
+                <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
+                  <a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">Source Video ↗</a>
+                </div>
               </div>
-              <div style="font-size:12.5px;"><strong>Hook Pill:</strong> ${esc(it.hook_pill_ocr || "(visual hook)")}</div>
-              <div class="transcript-box"><strong>Whisper (${esc(it.spoken_language)}):</strong> ${esc(it.spoken_transcript || "(music / non-verbal audio)")}</div>
-              <div style="font-size:12px;color:var(--muted);"><strong>Holdy Remix:</strong> ${esc(it.remix_holdy)}</div>
-              <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
-                <a class="btn" href="${esc(it.source_url)}" target="_blank" rel="noopener">Source Video ↗</a>
-              </div>
-            </div>
-          `).join("")}
-        </div>
+            `).join("")}
+          </div>
+        `}
       `;
     }
 
@@ -507,6 +716,24 @@
 
     function bindEvents() {
       document.getElementById("dnaSearch")?.addEventListener("input", e => { state.search = e.target.value; render(); });
+      document.querySelectorAll("[data-radar-view]").forEach(btn => {
+        btn.addEventListener("click", () => { state.radarView = btn.dataset.radarView; render(); });
+      });
+      document.querySelectorAll("[data-cl-filter]").forEach(btn => {
+        btn.addEventListener("click", () => { state.clusterFilter = btn.dataset.clFilter; render(); });
+      });
+      document.getElementById("btnRefreshClusters")?.addEventListener("click", async () => {
+        try {
+          const r = await fetch("./organic-format-clusters.json?v=" + Date.now());
+          if (r.ok) {
+            state.clustersData = await r.json();
+            notify(`Loaded ${state.clustersData.clusters?.length || 0} format clusters`);
+            render();
+          }
+        } catch (_) {
+          notify("Could not refresh clusters");
+        }
+      });
       document.getElementById("btnCreateConcept")?.addEventListener("click", async () => {
         if (!state.liveApi) return notify("Open local http://127.0.0.1:4290 to create live concepts");
         const title = document.getElementById("conTitle").value.trim();
